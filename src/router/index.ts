@@ -55,6 +55,11 @@ const router = createRouter({
       component: () => import('@/views/staff/StaffStockPlaceholderView.vue'),
     },
     {
+      path: '/account',
+      name: 'account',
+      component: () => import('@/views/account/DashboardView.vue'),
+    },
+    {
       path: '/access-denied',
       name: 'access-denied',
       component: () => import('@/views/AccessDeniedView.vue'),
