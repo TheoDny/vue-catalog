@@ -1,0 +1,55 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { useGuestCartStore } from '@/stores/guestCart'
+import { useSessionStore } from '@/stores/session'
+
+const session = useSessionStore()
+const guestCart = useGuestCartStore()
+const router = useRouter()
+const search = defineModel<string>('search', { default: '' })
+
+const accountTo = computed(() => {
+  if (session.isGuest) return '/login'
+  if (session.isCustomer) return '/account'
+  return '/staff/stock'
+})
+
+const accountLabel = computed(() => {
+  if (session.isGuest) return 'Account'
+  if (session.isStaff) return 'Staff workspace'
+  return session.me?.firstName ?? 'Account'
+})
+
+const cartCount = computed(() => guestCart.itemCount)
+
+function onSearchSubmit(): void {
+  const q = search.value.trim()
+  void router.push({ path: '/catalog', query: q ? { q, page: '1' } : { page: '1' } })
+}
+</script>
+
+<template>
+  <header class="border-b bg-card">
+    <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+      <RouterLink to="/" class="text-lg font-semibold text-primary">MyCatalog</RouterLink>
+      <form class="flex flex-1" @submit.prevent="onSearchSubmit">
+        <Input
+          v-model="search"
+          type="search"
+          placeholder="Search products and brands"
+          class="w-full"
+        />
+      </form>
+      <Button variant="ghost" as-child>
+        <RouterLink :to="accountTo">{{ accountLabel }}</RouterLink>
+      </Button>
+      <Button variant="ghost" as-child>
+        <RouterLink to="/cart">Cart · {{ cartCount }}</RouterLink>
+      </Button>
+    </div>
+    <slot name="nav" />
+  </header>
+</template>
