@@ -3,11 +3,13 @@ import { ApiError } from '@/api/errors'
 import { requiredStaffRole } from '@/router/guards'
 import {
   isAllowedStaffPhoto,
+  passwordChangeRevokesOtherSessions,
   shouldReloadMeOnConflict,
   staffCanEditEmail,
   staffIdentityFields,
   staffInitials,
   staffNamePatch,
+  staffPasswordSchema,
 } from '@/lib/staffProfile'
 import type { Me } from '@/api/types'
 
@@ -60,5 +62,26 @@ describe('staff profile identity', () => {
   it('crops to a 256 square', async () => {
     const { PHOTO_CROP_SIZE } = await import('@/lib/staffProfile')
     expect(PHOTO_CROP_SIZE).toBe(256)
+  })
+
+  it('rejects password confirmation mismatch before PATCH', () => {
+    expect(
+      staffPasswordSchema.safeParse({
+        currentPassword: 'old',
+        password: 'newpassword',
+        passwordConfirmation: 'other',
+      }).success,
+    ).toBe(false)
+    expect(
+      staffPasswordSchema.safeParse({
+        currentPassword: 'old',
+        password: 'newpassword',
+        passwordConfirmation: 'newpassword',
+      }).success,
+    ).toBe(true)
+  })
+
+  it('does not revoke other sessions after password 204', () => {
+    expect(passwordChangeRevokesOtherSessions()).toBe(false)
   })
 })
