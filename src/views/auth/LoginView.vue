@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label'
 import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
 import { credentialsBanner } from '@/lib/authErrors'
 import { postLoginPath } from '@/lib/authRedirect'
-import { toastAdjustments } from '@/lib/toasts'
+import { notifyCartMerge } from '@/lib/cartMerge'
 import { loginPayload, loginSchema } from '@/schemas/auth'
 import { useGuestCartStore } from '@/stores/guestCart'
 import { useSessionStore } from '@/stores/session'
@@ -34,7 +34,7 @@ const onSubmit = handleSubmit(async (values) => {
   try {
     const response = await login(loginPayload(values.email, values.password, guestCart.lines))
     session.setMe(response.me)
-    if (response.adjustments?.length) toastAdjustments(response.adjustments)
+    if (response.adjustments?.length) notifyCartMerge(response.adjustments)
     guestCart.clear()
     const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : null
     await router.push(postLoginPath(response.me, redirect))
