@@ -1,10 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import ConfirmActionDialog from './ConfirmActionDialog.vue'
+import ConfirmChecklist from './ConfirmChecklist.vue'
 
 const checklist = {
-  open: true,
-  title: 'Dispatch order',
   currentState: 'PREPARING',
   resultingState: 'SHIPPED',
   emailWillBeSent: true,
@@ -12,9 +10,9 @@ const checklist = {
   irreversible: true,
 }
 
-describe('ConfirmActionDialog', () => {
+describe('ConfirmChecklist', () => {
   it('requires the five checklist facts as props', () => {
-    const wrapper = mount(ConfirmActionDialog, { props: checklist })
+    const wrapper = mount(ConfirmChecklist, { props: checklist })
     expect(wrapper.text()).toContain('Current state: PREPARING')
     expect(wrapper.text()).toContain('Resulting state: SHIPPED')
     expect(wrapper.text()).toContain('An email will be sent.')
@@ -23,8 +21,8 @@ describe('ConfirmActionDialog', () => {
   })
 
   it('includes permanently erased for Admin PREORDER cancel', () => {
-    const wrapper = mount(ConfirmActionDialog, {
-      props: { ...checklist, title: 'Cancel PREORDER', erasePermanently: true },
+    const wrapper = mount(ConfirmChecklist, {
+      props: { ...checklist, erasePermanently: true },
     })
     expect(wrapper.text()).toContain('permanently erased')
   })
