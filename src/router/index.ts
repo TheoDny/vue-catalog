@@ -10,6 +10,11 @@ const router = createRouter({
       component: () => import('@/views/storefront/HomeView.vue'),
     },
     {
+      path: '/checkout',
+      name: 'checkout-preview',
+      component: () => import('@/views/checkout/CheckoutPreviewView.vue'),
+    },
+    {
       path: '/cart',
       name: 'cart',
       component: () => import('@/views/storefront/CartView.vue'),
