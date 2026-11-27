@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
+import { Input } from '@/components/ui/input'
 import { useRoute } from 'vue-router'
 import { getStaffOrder, staffMutate } from '@/api/staff'
 import { ConfirmActionDialog } from '@/components/states'
@@ -15,10 +16,15 @@ const query = useQuery({
   queryFn: () => getStaffOrder(id.value),
 })
 const confirm = ref<{ title: string; current: string; next: string; path: string } | null>(null)
+const motive = ref('')
 
 async function run(): Promise<void> {
   if (!confirm.value) return
-  await staffMutate(confirm.value.path, 'POST')
+  await staffMutate(
+    confirm.value.path,
+    'POST',
+    confirm.value.title.startsWith('Cancel') ? { motive: motive.value } : undefined,
+  )
   toastSuccess('saved')
   confirm.value = null
   await query.refetch()
@@ -32,7 +38,9 @@ async function run(): Promise<void> {
       <Button type="button" @click="confirm = { title: 'Start preparation', current: 'PLACED', next: 'PREPARING', path: `/staff/orders/${id}/start-preparation` }">Start preparation</Button>
       <Button type="button" @click="confirm = { title: 'Dispatch order', current: 'PREPARING', next: 'SHIPPED', path: `/staff/orders/${id}/dispatch` }">Dispatch</Button>
       <Button type="button" @click="confirm = { title: 'Mark delivered', current: 'SHIPPED', next: 'DELIVERED', path: `/staff/orders/${id}/mark-delivered` }">Mark delivered</Button>
+      <Button variant="destructive" type="button" @click="confirm = { title: 'Cancel paid order', current: 'PLACED', next: 'CANCELLED', path: `/staff/orders/${id}/cancel` }">Cancel PLACED</Button>
     </div>
+    <Input v-if="confirm?.title === 'Cancel paid order'" v-model="motive" class="mt-3 max-w-md" placeholder="Cancellation motive (min 8 characters)" />
     <ConfirmActionDialog
       :open="!!confirm"
       :title="confirm?.title ?? ''"
