@@ -14,8 +14,8 @@ const nav = computed(() =>
 </script>
 
 <template>
-  <div class="flex min-h-svh bg-page">
-    <aside class="flex w-60 shrink-0 flex-col border-r bg-card px-4 py-6">
+  <div class="flex min-h-svh flex-col bg-page md:flex-row">
+    <aside class="flex w-full shrink-0 flex-col border-b bg-card px-4 py-6 md:w-60 md:border-b-0 md:border-r">
       <p class="text-xs font-medium text-muted-foreground">Staff workspace</p>
       <RouterLink to="/staff/stock" class="mt-1 text-lg font-semibold text-primary">MyCatalog</RouterLink>
       <Button variant="link" class="mt-2 h-auto justify-start px-0" as-child>
