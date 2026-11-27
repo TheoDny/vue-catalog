@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { ApiError } from '@/api/errors'
 import { requiredStaffRole } from '@/router/guards'
 import {
+  canRevokeSession,
   isAllowedStaffPhoto,
+  isCurrentSessionError,
   passwordChangeRevokesOtherSessions,
   shouldReloadMeOnConflict,
   staffCanEditEmail,
@@ -83,5 +85,11 @@ describe('staff profile identity', () => {
 
   it('does not revoke other sessions after password 204', () => {
     expect(passwordChangeRevokesOtherSessions()).toBe(false)
+  })
+
+  it('hides Revoke on the current session and handles CURRENT_SESSION', () => {
+    expect(canRevokeSession({ current: true })).toBe(false)
+    expect(canRevokeSession({ current: false })).toBe(true)
+    expect(isCurrentSessionError(new ApiError(409, 'CURRENT_SESSION', 'no'))).toBe(true)
   })
 })
