@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ConfirmChecklist from '@/components/states/ConfirmChecklist.vue'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -35,16 +36,14 @@ const emit = defineEmits<{
       <AlertDialogHeader>
         <AlertDialogTitle>{{ title }}</AlertDialogTitle>
         <AlertDialogDescription as-child>
-          <div class="space-y-2 text-left text-sm text-muted-foreground">
-            <p>Current state: {{ currentState }}</p>
-            <p>Resulting state: {{ resultingState }}</p>
-            <p>{{ emailWillBeSent ? 'An email will be sent.' : 'No email will be sent.' }}</p>
-            <p>{{ stockWillChange ? 'Stock will change.' : 'Stock will not change.' }}</p>
-            <p>{{ irreversible ? 'This action is irreversible.' : 'This action can be reversed later.' }}</p>
-            <p v-if="erasePermanently" class="font-semibold text-destructive">
-              The order will be permanently erased.
-            </p>
-          </div>
+          <ConfirmChecklist
+            :current-state="currentState"
+            :resulting-state="resultingState"
+            :email-will-be-sent="emailWillBeSent"
+            :stock-will-change="stockWillChange"
+            :irreversible="irreversible"
+            :erase-permanently="erasePermanently"
+          />
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>

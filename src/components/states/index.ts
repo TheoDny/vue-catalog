@@ -1,5 +1,6 @@
 export { default as AccessState } from './AccessState.vue'
 export { default as ConfirmActionDialog } from './ConfirmActionDialog.vue'
+export { default as ConfirmChecklist } from './ConfirmChecklist.vue'
 export { accessCopy, copyForErrorCode } from './accessCopy'
 export { default as EmptyState } from './EmptyState.vue'
 export { default as PageSkeleton } from './PageSkeleton.vue'
