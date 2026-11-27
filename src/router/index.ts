@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { staffGuard } from '@/router/guards'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -38,7 +39,16 @@ const router = createRouter({
       name: 'staff-stock',
       component: () => import('@/views/staff/StaffStockPlaceholderView.vue'),
     },
+    {
+      path: '/access-denied',
+      name: 'access-denied',
+      component: () => import('@/views/AccessDeniedView.vue'),
+    },
   ],
+})
+
+router.beforeEach((to, from, next) => {
+  void staffGuard(to, from, next)
 })
 
 export default router
