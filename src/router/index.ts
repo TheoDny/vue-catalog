@@ -72,7 +72,7 @@ const router = createRouter({
     {
       path: '/staff/stock',
       name: 'staff-stock',
-      component: () => import('@/views/staff/StaffStockPlaceholderView.vue'),
+      component: () => import('@/views/staff/StaffStockView.vue'),
     },
     {
       path: '/account',
