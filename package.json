@@ -8,8 +8,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@remixicon/vue": "^4.9.0",
@@ -35,9 +36,12 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4",
     "@vitejs/plugin-vue": "^6",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
     "tailwindcss": "^4",
     "typescript": "~6.0.2",
     "vite": "^8",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3"
   }
 }
