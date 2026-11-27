@@ -15,6 +15,11 @@ const router = createRouter({
       component: () => import('@/views/checkout/CheckoutPreviewView.vue'),
     },
     {
+      path: '/checkout/confirm',
+      name: 'checkout-confirm',
+      component: () => import('@/views/checkout/ConfirmPreorderView.vue'),
+    },
+    {
       path: '/cart',
       name: 'cart',
       component: () => import('@/views/storefront/CartView.vue'),
