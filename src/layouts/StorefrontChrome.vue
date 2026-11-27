@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
+import { getCart } from '@/api/cart'
 import DeptNav from '@/components/storefront/DeptNav.vue'
 import { useLogout } from '@/composables/useLogout'
+import { cartBadgeCount } from '@/composables/useCartCount'
 import { catalogSearchLocation } from '@/lib/catalogNav'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -27,7 +30,15 @@ const accountLabel = computed(() => {
   return session.me?.firstName ?? 'Account'
 })
 
-const cartCount = computed(() => guestCart.itemCount)
+const sessionCart = useQuery({
+  queryKey: ['cart'],
+  queryFn: getCart,
+  enabled: computed(() => !session.isGuest && session.loaded),
+})
+
+const cartCount = computed(() =>
+  cartBadgeCount(guestCart.itemCount, sessionCart.data.value?.itemCount ?? null, session.isGuest),
+)
 
 function onSearchSubmit(): void {
   void router.push(catalogSearchLocation(search.value))
