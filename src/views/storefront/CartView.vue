@@ -5,6 +5,7 @@ import { RouterLink } from 'vue-router'
 import { deleteCartLine, getCart, validateGuestCart } from '@/api/cart'
 import { EmptyState, emptyCopy, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
+import { canShowCheckoutCta } from '@/lib/cartCheckout'
 import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
 import { applyValidatedCart } from '@/lib/cartRevalidate'
 import { toastAdjustments } from '@/lib/toasts'
@@ -67,6 +68,12 @@ watch(
           <p class="font-semibold">{{ line.lineTotalTtc.toFixed(2) }} €</p>
           <Button variant="ghost" size="sm" type="button" @click="deleteCartLine(line.productId)">Remove</Button>
         </article>
+        <div class="flex items-center justify-between border-t pt-4">
+          <p class="text-lg font-semibold">Total {{ (cartQuery.data.totalTtc ?? cartQuery.data.subtotalTtc ?? 0).toFixed(2) }} €</p>
+          <Button v-if="canShowCheckoutCta(cartQuery.data.lines.length, session.isStaff)" as-child>
+            <RouterLink to="/checkout">Checkout</RouterLink>
+          </Button>
+        </div>
       </div>
     </main>
   </div>
