@@ -74,3 +74,13 @@ export function patchPassword(body: {
 }): Promise<void> {
   return api('/me/password', { method: 'PATCH', body })
 }
+
+export function putMePhoto(file: Blob): Promise<unknown> {
+  const body = new FormData()
+  body.append('file', file, 'photo.jpg')
+  return api('/me/photo', { method: 'PUT', body })
+}
+
+export function deleteMePhoto(): Promise<void> {
+  return api('/me/photo', { method: 'DELETE' })
+}

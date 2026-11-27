@@ -24,3 +24,34 @@ export function staffNamePatch(me: Me, firstName: string, lastName: string): {
 export function shouldReloadMeOnConflict(error: unknown): boolean {
   return error instanceof ApiError && error.code === 'VERSION_CONFLICT'
 }
+
+export const PHOTO_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const
+
+/** Client-side gate before PUT /me/photo. */
+export function isAllowedStaffPhoto(file: File): boolean {
+  return (PHOTO_MIME_TYPES as readonly string[]).includes(file.type)
+}
+
+/** Sidebar/profile initials when photoUrl is null. */
+export function staffInitials(firstName: string, lastName: string): string {
+  const a = firstName.trim().charAt(0)
+  const b = lastName.trim().charAt(0)
+  return `${a}${b}`.toUpperCase() || '?'
+}
+
+export const PHOTO_CROP_SIZE = 256
+
+/** Resize cropper canvas to the 256×256 square the API expects. */
+export function cropCanvasToPhotoBlob(canvas: HTMLCanvasElement): Promise<Blob> {
+  const out = document.createElement('canvas')
+  out.width = PHOTO_CROP_SIZE
+  out.height = PHOTO_CROP_SIZE
+  const ctx = out.getContext('2d')
+  if (!ctx) {
+    return Promise.reject(new Error('canvas'))
+  }
+  ctx.drawImage(canvas, 0, 0, PHOTO_CROP_SIZE, PHOTO_CROP_SIZE)
+  return new Promise((resolve, reject) => {
+    out.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('blob'))), 'image/jpeg', 0.92)
+  })
+}
