@@ -7,8 +7,10 @@ import { getStaffOrder, staffMutate } from '@/api/staff'
 import { ConfirmActionDialog } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { toastSuccess } from '@/lib/toasts'
+import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/StaffResourceView.vue'
 
+const session = useSessionStore()
 const route = useRoute()
 const id = computed(() => String(route.params.orderId))
 const query = useQuery({
@@ -39,6 +41,14 @@ async function run(): Promise<void> {
       <Button type="button" @click="confirm = { title: 'Dispatch order', current: 'PREPARING', next: 'SHIPPED', path: `/staff/orders/${id}/dispatch` }">Dispatch</Button>
       <Button type="button" @click="confirm = { title: 'Mark delivered', current: 'SHIPPED', next: 'DELIVERED', path: `/staff/orders/${id}/mark-delivered` }">Mark delivered</Button>
       <Button variant="destructive" type="button" @click="confirm = { title: 'Cancel paid order', current: 'PLACED', next: 'CANCELLED', path: `/staff/orders/${id}/cancel` }">Cancel PLACED</Button>
+      <Button
+        v-if="session.me?.role === 'ADMIN'"
+        variant="destructive"
+        type="button"
+        @click="confirm = { title: 'Cancel PREORDER', current: 'PREORDER', next: 'erased', path: `/staff/preorders/${id}/cancel` }"
+      >
+        Admin cancel PREORDER
+      </Button>
     </div>
     <Input v-if="confirm?.title === 'Cancel paid order'" v-model="motive" class="mt-3 max-w-md" placeholder="Cancellation motive (min 8 characters)" />
     <ConfirmActionDialog
@@ -49,6 +59,7 @@ async function run(): Promise<void> {
       :email-will-be-sent="true"
       :stock-will-change="false"
       :irreversible="true"
+      :erase-permanently="confirm?.title === 'Cancel PREORDER'"
       @update:open="(v) => { if (!v) confirm = null }"
       @confirm="run"
     />
