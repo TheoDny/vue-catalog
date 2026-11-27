@@ -28,6 +28,11 @@ const router = createRouter({
       name: 'reset-password',
       component: () => import('@/views/auth/ResetPasswordView.vue'),
     },
+    {
+      path: '/invitations/:token',
+      name: 'invitation',
+      component: () => import('@/views/auth/InvitationView.vue'),
+    },
   ],
 })
 
