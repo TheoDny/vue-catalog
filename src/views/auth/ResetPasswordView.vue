@@ -2,14 +2,14 @@
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { confirmPasswordReset } from '@/api/auth'
 import { ApiError } from '@/api/errors'
 import { AccessState, accessCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import AuthSplitLayout from '@/layouts/AuthSplitLayout.vue'
 import { resetConfirmBody } from '@/lib/resetPassword'
 import { toastSuccess } from '@/lib/toasts'
 import { resetPasswordSchema } from '@/schemas/auth'
@@ -40,8 +40,7 @@ const onSubmit = handleSubmit(async (values) => {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
+  <AuthSplitLayout kicker="Account recovery" title="Reset password" aside-title="Choose a new password">
     <AccessState
       v-if="expired"
       v-bind="accessCopy.notFound"
@@ -54,9 +53,7 @@ const onSubmit = handleSubmit(async (values) => {
         </Button>
       </template>
     </AccessState>
-    <main v-else class="mx-auto mt-12 max-w-md rounded-xl border bg-card p-8">
-      <h1 class="text-2xl font-bold">Reset password</h1>
-      <form class="mt-6 space-y-4" @submit="onSubmit">
+    <form v-else class="space-y-4" @submit="onSubmit">
         <div>
           <Label for="password">New password</Label>
           <Input id="password" v-model="password" v-bind="passwordAttrs" type="password" class="mt-1" />
@@ -68,6 +65,5 @@ const onSubmit = handleSubmit(async (values) => {
         </div>
         <Button type="submit" class="w-full">Update password</Button>
       </form>
-    </main>
-  </div>
+  </AuthSplitLayout>
 </template>

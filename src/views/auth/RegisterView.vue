@@ -2,13 +2,13 @@
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { register } from '@/api/auth'
 import { ApiError } from '@/api/errors'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import AuthSplitLayout from '@/layouts/AuthSplitLayout.vue'
 import { emailTakenBanner } from '@/lib/authErrors'
 import { postLoginPath } from '@/lib/authRedirect'
 import { postRegisterPath } from '@/lib/registerFlow'
@@ -57,11 +57,13 @@ const onSubmit = handleSubmit(async (values) => {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
-    <main class="mx-auto mt-12 max-w-md rounded-xl border bg-card p-8">
-      <h1 class="text-2xl font-bold">Create an account</h1>
-      <p v-if="banner" class="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+  <AuthSplitLayout
+    kicker="New customer"
+    title="Create an account"
+    subtitle="Join to save addresses and follow orders."
+    aside-title="Join MyCatalog"
+  >
+      <p v-if="banner" class="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
         {{ banner }}
       </p>
       <form class="mt-6 space-y-4" @submit="onSubmit">
@@ -94,6 +96,5 @@ const onSubmit = handleSubmit(async (values) => {
         Already have an account?
         <RouterLink class="text-primary underline" to="/login">Log in</RouterLink>
       </p>
-    </main>
-  </div>
+  </AuthSplitLayout>
 </template>

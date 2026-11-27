@@ -2,13 +2,13 @@
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { login } from '@/api/auth'
 import { ApiError } from '@/api/errors'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import AuthSplitLayout from '@/layouts/AuthSplitLayout.vue'
 import { credentialsBanner } from '@/lib/authErrors'
 import { postLoginPath } from '@/lib/authRedirect'
 import { notifyCartMerge } from '@/lib/cartMerge'
@@ -50,12 +50,13 @@ const onSubmit = handleSubmit(async (values) => {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
-    <main class="mx-auto mt-12 max-w-md rounded-xl border bg-card p-8">
-      <h1 class="text-2xl font-bold">Log in</h1>
-      <p class="mt-1 text-sm text-muted-foreground">Use the same page for Customer and staff.</p>
-      <p v-if="banner" class="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+  <AuthSplitLayout
+    kicker="Account access"
+    title="Log in"
+    subtitle="Use your email to continue securely."
+    aside-title="Welcome back"
+  >
+      <p v-if="banner" class="rounded-md border border-gold bg-[#fff1d7] px-3 py-2 text-sm">
         {{ banner }}
       </p>
       <form class="mt-6 space-y-4" @submit="onSubmit">
@@ -78,6 +79,5 @@ const onSubmit = handleSubmit(async (values) => {
         Create an account
         <RouterLink class="text-primary underline" to="/register">Register</RouterLink>
       </p>
-    </main>
-  </div>
+  </AuthSplitLayout>
 </template>
