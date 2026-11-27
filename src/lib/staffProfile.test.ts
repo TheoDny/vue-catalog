@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import { ApiError } from '@/api/errors'
 import { requiredStaffRole } from '@/router/guards'
-import { staffCanEditEmail, staffIdentityFields } from '@/lib/staffProfile'
+import {
+  shouldReloadMeOnConflict,
+  staffCanEditEmail,
+  staffIdentityFields,
+  staffNamePatch,
+} from '@/lib/staffProfile'
 import type { Me } from '@/api/types'
 
 const me: Me = {
@@ -25,5 +31,18 @@ describe('staff profile identity', () => {
       role: 'EMPLOYEE',
     })
     expect(staffCanEditEmail()).toBe(false)
+  })
+
+  it('includes version on PATCH /me', () => {
+    expect(staffNamePatch(me, 'Alex', 'Employee')).toEqual({
+      firstName: 'Alex',
+      lastName: 'Employee',
+      version: 1,
+    })
+  })
+
+  it('reloads me on VERSION_CONFLICT', () => {
+    expect(shouldReloadMeOnConflict(new ApiError(409, 'VERSION_CONFLICT', 'stale'))).toBe(true)
+    expect(shouldReloadMeOnConflict(new Error('no'))).toBe(false)
   })
 })
