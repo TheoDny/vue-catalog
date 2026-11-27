@@ -47,21 +47,21 @@ function onSearchSubmit(): void {
 
 <template>
   <header class="border-b bg-card">
-    <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-      <RouterLink to="/" class="text-lg font-semibold text-primary">MyCatalog</RouterLink>
+    <div class="mx-auto flex h-[78px] max-w-[1312px] items-center gap-8 px-4 md:px-8">
+      <RouterLink to="/" class="shrink-0 text-[25px] font-bold text-ink">MyCatalog</RouterLink>
       <form class="flex flex-1" @submit.prevent="onSearchSubmit">
         <Input
           v-model="search"
           type="search"
           placeholder="Search products and brands"
-          class="w-full"
+          class="h-[42px] w-full rounded-full border bg-search px-5"
         />
       </form>
       <Button variant="ghost" as-child>
         <RouterLink :to="accountTo">{{ accountLabel }}</RouterLink>
       </Button>
       <Button v-if="!session.isGuest" variant="ghost" type="button" @click="logout">Log out</Button>
-      <Button variant="ghost" as-child>
+      <Button class="h-10 rounded-full bg-muted px-4 font-bold text-foreground" variant="ghost" as-child>
         <RouterLink to="/cart">Cart · {{ cartCount }}</RouterLink>
       </Button>
     </div>

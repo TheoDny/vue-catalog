@@ -11,7 +11,7 @@ const buyable = isBuyable(props.product.stockQuantity)
 </script>
 
 <template>
-  <article class="rounded-xl border bg-card p-3">
+  <article class="rounded-2xl border bg-card p-3 shadow-sm">
     <RouterLink :to="`/products/${product.id}`">
       <div class="aspect-square overflow-hidden rounded-lg bg-muted">
         <img v-if="product.imageUrl" :src="product.imageUrl" :alt="product.name" class="h-full w-full object-cover" />
