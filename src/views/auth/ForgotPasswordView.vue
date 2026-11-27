@@ -6,7 +6,7 @@ import { requestPasswordReset } from '@/api/auth'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import AuthSplitLayout from '@/layouts/AuthSplitLayout.vue'
 import { forgotPasswordSuccessCopy } from '@/lib/forgotPassword'
 import { forgotPasswordSchema } from '@/schemas/auth'
 
@@ -23,12 +23,14 @@ const onSubmit = handleSubmit(async (values) => {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
-    <main class="mx-auto mt-12 max-w-md rounded-xl border bg-card p-8">
-      <h1 class="text-2xl font-bold">Forgot password</h1>
-      <p v-if="done" class="mt-4 text-sm">{{ forgotPasswordSuccessCopy }}</p>
-      <form v-else class="mt-6 space-y-4" @submit="onSubmit">
+  <AuthSplitLayout
+    kicker="Account recovery"
+    title="Forgot password"
+    subtitle="We will email a 5-minute reset link."
+    aside-title="Reset access"
+  >
+      <p v-if="done" class="text-sm">{{ forgotPasswordSuccessCopy }}</p>
+      <form v-else class="space-y-4" @submit="onSubmit">
         <div>
           <Label for="email">Email</Label>
           <Input id="email" v-model="email" v-bind="emailAttrs" type="email" class="mt-1" />
@@ -36,6 +38,5 @@ const onSubmit = handleSubmit(async (values) => {
         </div>
         <Button type="submit" class="w-full">Send reset link</Button>
       </form>
-    </main>
-  </div>
+  </AuthSplitLayout>
 </template>

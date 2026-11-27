@@ -10,7 +10,7 @@ import { AccessState, accessCopy, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import AuthSplitLayout from '@/layouts/AuthSplitLayout.vue'
 import { emailTakenBanner } from '@/lib/authErrors'
 import { invitationPreviewCopy } from '@/lib/invitation'
 import { invitationSchema } from '@/schemas/auth'
@@ -61,17 +61,20 @@ const onSubmit = handleSubmit(async (values) => {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
-    <PageSkeleton v-if="invitationQuery.isPending" class="mx-auto mt-12 max-w-md" />
+  <AuthSplitLayout
+    kicker="Staff invitation"
+    title="Accept invitation"
+    subtitle="Create your staff account."
+    aside-title="Join the workspace"
+  >
+    <PageSkeleton v-if="invitationQuery.isPending" />
     <AccessState
       v-else-if="invitationQuery.isError"
       v-bind="accessCopy.notFound"
       description="The 7-day invitation link is invalid. Request a resend from a Manager or Admin."
     />
-    <main v-else-if="preview" class="mx-auto mt-12 max-w-md rounded-xl border bg-card p-8">
-      <h1 class="text-2xl font-bold">Accept invitation</h1>
-      <p class="mt-2 text-sm">Email <span class="font-medium">{{ preview.email }}</span> (read-only)</p>
+    <template v-else-if="preview">
+      <p class="text-sm">Email <span class="font-medium">{{ preview.email }}</span> (read-only)</p>
       <p class="text-sm text-muted-foreground">Role {{ preview.roleLabel }}</p>
       <p v-if="banner" class="mt-4 text-sm text-destructive">{{ banner }}</p>
       <form class="mt-6 space-y-4" @submit="onSubmit">
@@ -94,6 +97,6 @@ const onSubmit = handleSubmit(async (values) => {
         </div>
         <Button type="submit" class="w-full">Join workspace</Button>
       </form>
-    </main>
-  </div>
+    </template>
+  </AuthSplitLayout>
 </template>
