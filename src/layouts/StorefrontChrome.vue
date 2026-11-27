@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
+import DeptNav from '@/components/storefront/DeptNav.vue'
 import { useLogout } from '@/composables/useLogout'
+import { catalogSearchLocation } from '@/lib/catalogNav'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useGuestCartStore } from '@/stores/guestCart'
@@ -28,8 +30,7 @@ const accountLabel = computed(() => {
 const cartCount = computed(() => guestCart.itemCount)
 
 function onSearchSubmit(): void {
-  const q = search.value.trim()
-  void router.push({ path: '/catalog', query: q ? { q, page: '1' } : { page: '1' } })
+  void router.push(catalogSearchLocation(search.value))
 }
 </script>
 
@@ -53,6 +54,8 @@ function onSearchSubmit(): void {
         <RouterLink to="/cart">Cart · {{ cartCount }}</RouterLink>
       </Button>
     </div>
-    <slot name="nav" />
+    <slot name="nav">
+      <DeptNav />
+    </slot>
   </header>
 </template>
