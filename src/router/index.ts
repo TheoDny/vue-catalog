@@ -95,6 +95,11 @@ const router = createRouter({
       component: () => import('@/views/account/OrdersView.vue'),
     },
     {
+      path: '/account/orders/:orderId',
+      name: 'account-order-detail',
+      component: () => import('@/views/account/OrderDetailView.vue'),
+    },
+    {
       path: '/access-denied',
       name: 'access-denied',
       component: () => import('@/views/AccessDeniedView.vue'),
