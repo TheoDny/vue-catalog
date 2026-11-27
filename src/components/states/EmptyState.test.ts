@@ -33,5 +33,6 @@ describe('EmptyState', () => {
     expect(wrapper.text()).toContain('Your cart is empty')
     expect(wrapper.text()).not.toContain('nothing here')
     expect(wrapper.text()).toContain('Open catalog')
+    expect(wrapper.find('.rounded-full').exists()).toBe(true)
   })
 })
