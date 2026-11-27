@@ -3,7 +3,7 @@ import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { ref, watch } from 'vue'
 import { z } from 'zod'
-import { deleteMePhoto, patchMe } from '@/api/account'
+import { deleteMePhoto, patchMe, patchPassword } from '@/api/account'
 import StaffAvatar from '@/components/staff/StaffAvatar.vue'
 import StaffPhotoCropDialog from '@/components/staff/StaffPhotoCropDialog.vue'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,7 @@ import {
   staffCanEditEmail,
   staffIdentityFields,
   staffNamePatch,
+  staffPasswordSchema,
 } from '@/lib/staffProfile'
 import { toastSuccess } from '@/lib/toasts'
 import StaffLayout from '@/layouts/StaffLayout.vue'
@@ -57,6 +58,12 @@ watch(
   },
   { immediate: true },
 )
+
+const password = useForm({ validationSchema: toTypedSchema(staffPasswordSchema) })
+const savePassword = password.handleSubmit(async (values) => {
+  await patchPassword(values)
+  toastSuccess('saved')
+})
 
 const saveProfile = profile.handleSubmit(async (values) => {
   if (!session.me) return
@@ -127,6 +134,22 @@ const saveProfile = profile.handleSubmit(async (values) => {
               Staff email is set at invitation and cannot be changed here.
             </p>
             <Button class="ml-auto block" type="submit">Save information</Button>
+          </form>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Change password</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form class="space-y-3" @submit="savePassword">
+            <Input v-model="password.values.currentPassword" type="password" placeholder="Current password" />
+            <Input v-model="password.values.password" type="password" placeholder="New password" />
+            <Input v-model="password.values.passwordConfirmation" type="password" placeholder="Confirm new password" />
+            <p v-if="password.errors.value.passwordConfirmation" class="text-sm text-destructive">
+              {{ password.errors.value.passwordConfirmation }}
+            </p>
+            <Button class="ml-auto block" type="submit">Update password</Button>
           </form>
         </CardContent>
       </Card>
