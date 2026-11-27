@@ -59,6 +59,16 @@ export function passwordChangeRevokesOtherSessions(): boolean {
   return false
 }
 
+/** Current session ends only via sidebar Log out — no Revoke button. */
+export function canRevokeSession(item: { current: boolean }): boolean {
+  return !item.current
+}
+
+/** API `409 CURRENT_SESSION` when revoke targeted the active cookie. */
+export function isCurrentSessionError(error: unknown): boolean {
+  return error instanceof ApiError && error.code === 'CURRENT_SESSION'
+}
+
 /** Resize cropper canvas to the 256×256 square the API expects. */
 export function cropCanvasToPhotoBlob(canvas: HTMLCanvasElement): Promise<Blob> {
   const out = document.createElement('canvas')
