@@ -11,9 +11,8 @@ const categoriesQuery = useQuery({
 </script>
 
 <template>
-  <nav class="border-t bg-card">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-2 text-sm">
-      <RouterLink to="/catalog" class="font-medium">Browse all</RouterLink>
+  <nav class="h-12 border-t bg-nav">
+    <div class="mx-auto flex h-full max-w-[1312px] flex-wrap items-center gap-6 px-4 text-sm md:px-8">
       <RouterLink
         v-for="item in categoriesQuery.data?.items ?? []"
         :key="item.id"
@@ -21,6 +20,7 @@ const categoriesQuery = useQuery({
       >
         {{ item.name }}
       </RouterLink>
+      <RouterLink to="/catalog" class="ml-auto font-medium">Browse all →</RouterLink>
     </div>
   </nav>
 </template>

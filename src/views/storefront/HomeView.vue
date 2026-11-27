@@ -15,30 +15,42 @@ const homeQuery = useQuery({ queryKey: ['home'], queryFn: getHome })
 <template>
   <div class="min-h-svh bg-page">
     <StorefrontChrome />
-    <main class="mx-auto max-w-6xl px-4 py-8">
+    <main class="mx-auto max-w-[1312px] px-4 py-6 md:px-8">
       <PageSkeleton v-if="homeQuery.isPending" />
       <template v-else-if="homeQuery.data">
-        <div class="flex flex-wrap gap-3">
-          <RouterLink
-            v-for="cat in homeQuery.data.topLevelCategories"
-            :key="cat.id"
-            :to="catalogCategoryLocation(cat.slug)"
-            class="rounded-full border px-4 py-1 text-sm"
-          >
-            {{ cat.name }}
-          </RouterLink>
-        </div>
-        <Carousel v-if="homeQuery.data.carousel.length" class="mt-8">
+        <Carousel v-if="homeQuery.data.carousel.length" class="mt-2">
           <CarouselContent>
             <CarouselItem v-for="slide in homeQuery.data.carousel" :key="slide.id">
               <RouterLink v-if="slide.href.startsWith('/')" :to="slide.href">
-                <img :src="slide.imageUrl" alt="" class="h-64 w-full rounded-xl object-cover" />
+                <img :src="slide.imageUrl" alt="" class="h-[286px] w-full rounded-3xl object-cover" />
               </RouterLink>
+              <div
+                v-else
+                class="flex h-[286px] items-end rounded-3xl bg-gradient-to-br from-hero-from to-hero-to p-12 text-white"
+              >
+                <p class="text-4xl font-bold">{{ slide.href }}</p>
+              </div>
             </CarouselItem>
           </CarouselContent>
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
+        <section class="mt-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold">Shop by category</h2>
+            <RouterLink to="/catalog" class="text-sm font-bold">View all categories →</RouterLink>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-4">
+            <RouterLink
+              v-for="cat in homeQuery.data.topLevelCategories"
+              :key="cat.id"
+              :to="catalogCategoryLocation(cat.slug)"
+              class="flex h-32 min-w-[240px] flex-1 items-center rounded-2xl border bg-card px-6 shadow-sm"
+            >
+              <h3 class="text-xl font-bold">{{ cat.name }}</h3>
+            </RouterLink>
+          </div>
+        </section>
         <section class="mt-10">
           <h2 class="text-2xl font-bold">Our selections</h2>
           <p class="mt-1 text-muted-foreground">{{ homeQuery.data.selections.description }}</p>

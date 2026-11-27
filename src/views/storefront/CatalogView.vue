@@ -46,7 +46,7 @@ function pushFilters(next: ReturnType<typeof parseCatalogQuery>): void {
 <template>
   <div class="min-h-svh bg-page">
     <StorefrontChrome />
-    <main class="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-[16rem_1fr]">
+    <main class="mx-auto grid max-w-[1312px] gap-8 px-4 py-8 md:grid-cols-[16rem_1fr] md:px-8">
       <aside class="space-y-4">
         <h2 class="font-semibold">Filters</h2>
         <Button variant="ghost" class="px-0" type="button" @click="pushFilters(clearFiltersKeepQ(filters))">

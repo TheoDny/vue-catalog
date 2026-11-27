@@ -32,14 +32,14 @@ const html = computed(() =>
 <template>
   <div class="min-h-svh bg-page">
     <StorefrontChrome />
-    <PageSkeleton v-if="productQuery.isPending" class="mx-auto max-w-6xl px-4 py-8" />
+    <PageSkeleton v-if="productQuery.isPending" class="mx-auto max-w-[1312px] px-4 py-8 md:px-8" />
     <AccessState v-else-if="productQuery.isError" v-bind="accessCopy.notFound">
       <template #action>
         <Button as-child><RouterLink to="/">Return home</RouterLink></Button>
         <Button variant="outline" as-child><RouterLink to="/catalog">Open catalog</RouterLink></Button>
       </template>
     </AccessState>
-    <main v-else-if="productQuery.data" class="mx-auto max-w-6xl px-4 py-8">
+    <main v-else-if="productQuery.data" class="mx-auto max-w-[1312px] px-4 py-8 md:px-8">
       <p class="text-sm text-muted-foreground">{{ productQuery.data.brand }}</p>
       <h1 class="text-3xl font-bold">{{ productQuery.data.name }}</h1>
       <p class="mt-2 text-xl font-semibold">{{ productQuery.data.priceTtc.toFixed(2) }} €</p>
