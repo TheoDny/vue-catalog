@@ -55,7 +55,22 @@ export function cancelOrder(orderId: string, motive: string): Promise<void> {
   return api(`/account/orders/${orderId}/cancel`, { method: 'POST', body: { motive } })
 }
 
-export function getMeSessions(): Promise<{ items: { id: string; current: boolean; userAgentLabel: string; lastSeenAt: string }[] }> {
+export interface SessionItem {
+  id: string
+  current: boolean
+  deviceType?: string
+  browserName?: string
+  browserVersion?: string
+  operatingSystem?: string
+  userAgentLabel: string
+  ipAddress?: string
+  startedAt?: string
+  lastSeenAt: string
+  acceptLanguage?: string
+  timeZone?: string
+}
+
+export function getMeSessions(): Promise<{ items: SessionItem[] }> {
   return api('/me/sessions')
 }
 

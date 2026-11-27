@@ -4,6 +4,7 @@ import { useForm } from 'vee-validate'
 import { ref, watch } from 'vue'
 import { z } from 'zod'
 import { deleteMePhoto, patchMe, patchPassword } from '@/api/account'
+import SessionList from '@/components/account/SessionList.vue'
 import StaffAvatar from '@/components/staff/StaffAvatar.vue'
 import StaffPhotoCropDialog from '@/components/staff/StaffPhotoCropDialog.vue'
 import { Button } from '@/components/ui/button'
@@ -27,6 +28,7 @@ const identity = () => (session.me ? staffIdentityFields(session.me) : null)
 const cropOpen = ref(false)
 const cropSrc = ref('')
 const photoError = ref('')
+const sessionError = ref('')
 
 function onPhotoFile(event: Event): void {
   const file = (event.target as HTMLInputElement).files?.[0]
@@ -154,6 +156,18 @@ const saveProfile = profile.handleSubmit(async (values) => {
         </CardContent>
       </Card>
     </div>
+    <Card class="mt-4">
+      <CardHeader>
+        <CardTitle>Active sessions</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p class="text-xs text-muted-foreground">
+          Review connected devices. The current session can only be ended with Log out.
+        </p>
+        <p v-if="sessionError" class="mt-2 text-sm text-destructive">{{ sessionError }}</p>
+        <SessionList v-model:error="sessionError" class="mt-4" />
+      </CardContent>
+    </Card>
     <StaffPhotoCropDialog v-model:open="cropOpen" v-model:src="cropSrc" />
   </StaffLayout>
 </template>
