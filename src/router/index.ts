@@ -7,7 +7,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: () => import('@/views/HomePlaceholderView.vue'),
+      component: () => import('@/views/storefront/HomeView.vue'),
     },
     {
       path: '/login',
