@@ -60,6 +60,11 @@ const router = createRouter({
       component: () => import('@/views/account/DashboardView.vue'),
     },
     {
+      path: '/account/information',
+      name: 'account-information',
+      component: () => import('@/views/account/InformationView.vue'),
+    },
+    {
       path: '/access-denied',
       name: 'access-denied',
       component: () => import('@/views/AccessDeniedView.vue'),
