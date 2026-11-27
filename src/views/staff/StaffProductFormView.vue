@@ -56,7 +56,14 @@ async function save(): Promise<void> {
       <Label>TTC price</Label><Input v-model.number="form.priceTtc" type="number" min="0.01" step="0.01" />
       <Label>Description HTML</Label><Textarea v-model="form.descriptionHtml" />
       <Button type="submit">Save</Button>
-      <slot name="publish" />
+      <div v-if="!isNew" class="flex gap-2">
+        <Button type="button" variant="outline" @click="staffMutate(`/staff/products/${id}/publish`, 'POST').then(() => toastSuccess('published'))">
+          Publish
+        </Button>
+        <Button type="button" variant="ghost" @click="staffMutate(`/staff/products/${id}/unpublish`, 'POST').then(() => toastSuccess('saved'))">
+          Unpublish
+        </Button>
+      </div>
     </form>
   </StaffResourceView>
 </template>
