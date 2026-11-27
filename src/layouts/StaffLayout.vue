@@ -36,6 +36,9 @@ const nav = computed(() =>
         </RouterLink>
       </template>
       <div class="mt-auto border-t pt-4 text-sm">
+        <Button variant="ghost" class="mb-2 h-auto w-full justify-start px-0 font-semibold" as-child>
+          <RouterLink to="/staff/profile">Profile</RouterLink>
+        </Button>
         <p class="font-medium">{{ session.me?.firstName }} {{ session.me?.lastName }}</p>
         <p class="text-muted-foreground">{{ session.me?.role }}</p>
         <Button variant="ghost" class="mt-2 px-0" type="button" @click="logout">Log out</Button>

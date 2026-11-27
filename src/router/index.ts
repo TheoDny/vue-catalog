@@ -150,6 +150,11 @@ const router = createRouter({
       component: () => import('@/views/staff/StaffProductFormView.vue'),
     },
     {
+      path: '/staff/profile',
+      name: 'staff-profile',
+      component: () => import('@/views/staff/StaffProfileView.vue'),
+    },
+    {
       path: '/staff/stock',
       name: 'staff-stock',
       component: () => import('@/views/staff/StaffStockView.vue'),
