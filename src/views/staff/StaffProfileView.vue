@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
-import { watch } from 'vue'
+import { ref, watch } from 'vue'
 import { z } from 'zod'
-import { patchMe } from '@/api/account'
+import { deleteMePhoto, patchMe } from '@/api/account'
+import StaffAvatar from '@/components/staff/StaffAvatar.vue'
+import StaffPhotoCropDialog from '@/components/staff/StaffPhotoCropDialog.vue'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
+  isAllowedStaffPhoto,
   shouldReloadMeOnConflict,
   staffCanEditEmail,
   staffIdentityFields,
@@ -20,6 +23,27 @@ import { useSessionStore } from '@/stores/session'
 
 const session = useSessionStore()
 const identity = () => (session.me ? staffIdentityFields(session.me) : null)
+const cropOpen = ref(false)
+const cropSrc = ref('')
+const photoError = ref('')
+
+function onPhotoFile(event: Event): void {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  if (!isAllowedStaffPhoto(file)) {
+    photoError.value = 'JPEG, PNG or WebP only.'
+    return
+  }
+  photoError.value = ''
+  cropSrc.value = URL.createObjectURL(file)
+  cropOpen.value = true
+}
+
+async function removePhoto(): Promise<void> {
+  await deleteMePhoto()
+  await session.load()
+  toastSuccess('saved')
+}
 
 const profileSchema = z.object({
   firstName: z.string().min(1),
@@ -60,6 +84,25 @@ const saveProfile = profile.handleSubmit(async (values) => {
         </CardHeader>
         <CardContent>
           <form class="space-y-4" @submit="saveProfile">
+            <div class="flex items-center gap-4">
+              <StaffAvatar
+                :photo-url="session.me?.photoUrl"
+                :first-name="session.me?.firstName"
+                :last-name="session.me?.lastName"
+                size-class="size-16 text-xl"
+              />
+              <div>
+                <Label class="h-10 cursor-pointer rounded-md border px-4 py-2 text-sm font-bold">
+                  Change photo
+                  <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" @change="onPhotoFile" />
+                </Label>
+                <p class="mt-2 text-[11px] text-muted-foreground">JPEG, PNG or WebP · cropped to 256 × 256</p>
+                <Button v-if="session.me?.photoUrl" class="mt-2" variant="ghost" size="sm" type="button" @click="removePhoto">
+                  Remove
+                </Button>
+                <p v-if="photoError" class="mt-1 text-sm text-destructive">{{ photoError }}</p>
+              </div>
+            </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <Label>First name</Label>
@@ -88,5 +131,6 @@ const saveProfile = profile.handleSubmit(async (values) => {
         </CardContent>
       </Card>
     </div>
+    <StaffPhotoCropDialog v-model:open="cropOpen" v-model:src="cropSrc" />
   </StaffLayout>
 </template>

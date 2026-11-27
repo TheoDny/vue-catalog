@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { ApiError } from '@/api/errors'
 import { requiredStaffRole } from '@/router/guards'
 import {
+  isAllowedStaffPhoto,
   shouldReloadMeOnConflict,
   staffCanEditEmail,
   staffIdentityFields,
+  staffInitials,
   staffNamePatch,
 } from '@/lib/staffProfile'
 import type { Me } from '@/api/types'
@@ -44,5 +46,19 @@ describe('staff profile identity', () => {
   it('reloads me on VERSION_CONFLICT', () => {
     expect(shouldReloadMeOnConflict(new ApiError(409, 'VERSION_CONFLICT', 'stale'))).toBe(true)
     expect(shouldReloadMeOnConflict(new Error('no'))).toBe(false)
+  })
+
+  it('rejects non JPEG/PNG/WebP before PUT', () => {
+    expect(isAllowedStaffPhoto(new File(['x'], 'a.gif', { type: 'image/gif' }))).toBe(false)
+    expect(isAllowedStaffPhoto(new File(['x'], 'a.png', { type: 'image/png' }))).toBe(true)
+  })
+
+  it('uses initials when photoUrl is null', () => {
+    expect(staffInitials(me.firstName, me.lastName)).toBe('AE')
+  })
+
+  it('crops to a 256 square', async () => {
+    const { PHOTO_CROP_SIZE } = await import('@/lib/staffProfile')
+    expect(PHOTO_CROP_SIZE).toBe(256)
   })
 })

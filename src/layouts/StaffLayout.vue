@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useLogout } from '@/composables/useLogout'
 import { visibleNav } from '@/lib/staffNav'
+import StaffAvatar from '@/components/staff/StaffAvatar.vue'
 import { Button } from '@/components/ui/button'
 import { useSessionStore } from '@/stores/session'
 
@@ -39,8 +40,17 @@ const nav = computed(() =>
         <Button variant="ghost" class="mb-2 h-auto w-full justify-start px-0 font-semibold" as-child>
           <RouterLink to="/staff/profile">Profile</RouterLink>
         </Button>
-        <p class="font-medium">{{ session.me?.firstName }} {{ session.me?.lastName }}</p>
-        <p class="text-muted-foreground">{{ session.me?.role }}</p>
+        <div class="flex items-center gap-2">
+          <StaffAvatar
+            :photo-url="session.me?.photoUrl"
+            :first-name="session.me?.firstName"
+            :last-name="session.me?.lastName"
+          />
+          <div class="min-w-0">
+            <p class="truncate font-medium">{{ session.me?.firstName }} {{ session.me?.lastName }}</p>
+            <p class="text-muted-foreground">{{ session.me?.role }}</p>
+          </div>
+        </div>
         <Button variant="ghost" class="mt-2 px-0" type="button" @click="logout">Log out</Button>
       </div>
     </aside>
