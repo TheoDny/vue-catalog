@@ -6,8 +6,9 @@ defineProps<{
 </script>
 
 <template>
-  <div class="rounded-xl border bg-card px-6 py-10 text-center" data-testid="empty-state">
-    <h2 class="text-xl font-semibold text-foreground">{{ title }}</h2>
+  <div class="rounded-xl border bg-card px-8 py-10 text-center" data-testid="empty-state">
+    <span class="mx-auto flex size-20 items-center justify-center rounded-full bg-muted text-2xl text-muted-foreground" aria-hidden="true">+</span>
+    <h2 class="mt-5 text-xl font-bold text-foreground">{{ title }}</h2>
     <p class="mt-2 text-sm text-muted-foreground">{{ description }}</p>
     <div class="mt-5 flex justify-center">
       <slot name="action" />
