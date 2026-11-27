@@ -105,6 +105,11 @@ const router = createRouter({
       component: () => import('@/views/staff/StaffRestockDecisionView.vue'),
     },
     {
+      path: '/staff/restocks/:restockId',
+      name: 'staff-restock-detail',
+      component: () => import('@/views/staff/StaffRestockDetailView.vue'),
+    },
+    {
       path: '/staff/movements',
       name: 'staff-movements',
       component: () => import('@/views/staff/StaffMovementsView.vue'),
