@@ -42,6 +42,17 @@ describe('api client', () => {
     expect(init.credentials).toBe('include')
   })
 
+  it('treats register success as HTTP 201', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ me: { role: 'CUSTOMER' }, adjustments: [], transferredPreorderId: null }), {
+        status: 201,
+      }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    const body = await api('/auth/register', { method: 'POST', body: {} })
+    expect(body).toMatchObject({ me: { role: 'CUSTOMER' } })
+  })
+
   it('throws ApiError with CSRF code from the JSON envelope', async () => {
     vi.stubGlobal(
       'fetch',
