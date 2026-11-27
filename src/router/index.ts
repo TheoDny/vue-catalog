@@ -33,6 +33,11 @@ const router = createRouter({
       name: 'invitation',
       component: () => import('@/views/auth/InvitationView.vue'),
     },
+    {
+      path: '/staff/stock',
+      name: 'staff-stock',
+      component: () => import('@/views/staff/StaffStockPlaceholderView.vue'),
+    },
   ],
 })
 
