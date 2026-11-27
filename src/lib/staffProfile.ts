@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import { ApiError } from '@/api/errors'
 import type { Me } from '@/api/types'
 
@@ -40,6 +41,23 @@ export function staffInitials(firstName: string, lastName: string): string {
 }
 
 export const PHOTO_CROP_SIZE = 256
+
+/** Staff password change. Mismatch is rejected before PATCH /me/password. */
+export const staffPasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1),
+    password: z.string().min(8),
+    passwordConfirmation: z.string().min(1),
+  })
+  .refine((v) => v.password === v.passwordConfirmation, {
+    path: ['passwordConfirmation'],
+    message: 'Passwords do not match',
+  })
+
+/** PATCH /me/password 204 does not revoke other sessions in the UI. */
+export function passwordChangeRevokesOtherSessions(): boolean {
+  return false
+}
 
 /** Resize cropper canvas to the 256×256 square the API expects. */
 export function cropCanvasToPhotoBlob(canvas: HTMLCanvasElement): Promise<Blob> {
