@@ -1,0 +1,48 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
+import { useLogout } from '@/composables/useLogout'
+import { visibleNav } from '@/lib/staffNav'
+import { Button } from '@/components/ui/button'
+import { useSessionStore } from '@/stores/session'
+
+const session = useSessionStore()
+const { logout } = useLogout()
+const nav = computed(() =>
+  session.me ? visibleNav(session.me.role) : { operations: [], catalog: [], admin: [] },
+)
+</script>
+
+<template>
+  <div class="flex min-h-svh bg-page">
+    <aside class="flex w-60 shrink-0 flex-col border-r bg-card px-4 py-6">
+      <p class="text-xs font-medium text-muted-foreground">Staff workspace</p>
+      <RouterLink to="/staff/stock" class="mt-1 text-lg font-semibold text-primary">MyCatalog</RouterLink>
+      <Button variant="link" class="mt-2 h-auto justify-start px-0" as-child>
+        <RouterLink to="/">Open storefront ↗</RouterLink>
+      </Button>
+      <p class="mt-6 text-xs font-bold tracking-wide text-muted-foreground">OPERATIONS</p>
+      <RouterLink v-for="item in nav.operations" :key="item.to" :to="item.to" class="mt-1 text-sm hover:text-primary">
+        {{ item.label }}
+      </RouterLink>
+      <p class="mt-6 text-xs font-bold tracking-wide text-muted-foreground">CATALOG</p>
+      <RouterLink v-for="item in nav.catalog" :key="item.to" :to="item.to" class="mt-1 text-sm hover:text-primary">
+        {{ item.label }}
+      </RouterLink>
+      <template v-if="nav.admin.length">
+        <p class="mt-6 text-xs font-bold tracking-wide text-muted-foreground">ADMIN</p>
+        <RouterLink v-for="item in nav.admin" :key="item.to" :to="item.to" class="mt-1 text-sm hover:text-primary">
+          {{ item.label }}
+        </RouterLink>
+      </template>
+      <div class="mt-auto border-t pt-4 text-sm">
+        <p class="font-medium">{{ session.me?.firstName }} {{ session.me?.lastName }}</p>
+        <p class="text-muted-foreground">{{ session.me?.role }}</p>
+        <Button variant="ghost" class="mt-2 px-0" type="button" @click="logout">Log out</Button>
+      </div>
+    </aside>
+    <div class="min-w-0 flex-1 p-8">
+      <slot />
+    </div>
+  </div>
+</template>
