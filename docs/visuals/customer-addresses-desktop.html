@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Delivery addresses — desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-desktop bg-page-3 flex flex-col overflow-hidden" aria-label="Delivery addresses desktop">
+    <div class="h-8 shrink-0"></div>
+    <header class="topbar h-[84px] px-16 shrink-0">
+      <p class="text-[26px] font-bold text-logo">MyCatalog</p>
+      <div class="search-field w-[590px] ml-6 rounded-full">Search products and brands</div>
+      <span class="ml-auto font-medium text-[14px] text-strong">Account</span>
+      <span class="font-medium text-[14px] text-strong ml-8">Cart · 2</span>
+    </header>
+    <nav class="dept-nav h-[54px] px-16 shrink-0" aria-label="Departments">
+      <span class="text-nav-body">Grocery</span>
+      <span class="text-nav-body">Home &amp; Kitchen</span>
+      <span class="text-nav-body">Electronics</span>
+    </nav>
+
+    <div class="flex-1 min-h-0 px-16 pt-6">
+      <p class="text-sm font-medium text-account-kicker uppercase tracking-wide">Account / Delivery addresses</p>
+      <div class="flex items-end justify-between">
+        <div>
+          <h1 class="text-4xl font-bold text-strong mt-2">Delivery addresses</h1>
+          <p class="text-base text-muted mt-2">Choose where your orders arrive and manage your default address.</p>
+        </div>
+        <span class="inline-flex items-center justify-center w-[244px] h-12 rounded-md bg-accent text-white font-bold text-[14px]">＋ Add address</span>
+      </div>
+
+      <div class="flex gap-8 mt-6">
+        <aside class="card rounded-2xl w-sidebar h-[542px] p-6 shrink-0">
+          <p class="text-xs font-bold text-label uppercase">My account</p>
+          <p class="mt-5 font-medium text-base text-nav-body">Overview</p>
+          <p class="mt-5 font-medium text-base text-nav-body">Account information</p>
+          <div class="relative flex items-center h-[46px] px-3 mt-3 rounded-md bg-nav-on overflow-hidden">
+            <span class="absolute left-0 top-0 bottom-0 w-1 bg-accent rounded"></span>
+            <span class="font-bold text-nav-on">Delivery addresses</span>
+          </div>
+          <p class="mt-4 font-medium text-base text-nav-body">Active sessions</p>
+          <p class="mt-4 font-medium text-base text-nav-body">My orders</p>
+          <div class="border-b-soft mt-6"></div>
+          <p class="mt-5 font-medium text-base text-logout">Log out</p>
+        </aside>
+
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-4 rounded-xl bg-banner border-banner h-[86px] px-6">
+            <span class="flex items-center justify-center size-9 rounded-full bg-accent text-white shrink-0">✓</span>
+            <div>
+              <p class="text-[14px] font-bold text-banner">Address snapshots stay frozen</p>
+              <p class="text-sm text-banner-sub mt-1">Updating an address never changes the delivery details saved with previous orders.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 mt-6">
+            <article class="card rounded-2xl shadow-lg h-[282px] p-6 border-addr">
+              <span class="inline-flex items-center justify-center h-[26px] px-3 rounded-full bg-current text-nav-on text-[11px] font-bold">DEFAULT</span>
+              <h2 class="text-lg font-bold text-strong mt-5">Camille Bernard</h2>
+              <p class="text-[14px] text-muted mt-2">18 rue des Martyrs</p>
+              <p class="text-[14px] text-muted">75009 Paris · France</p>
+              <div class="border-b-soft mt-5"></div>
+              <div class="flex items-baseline gap-3 mt-4">
+                <span class="text-sm font-bold text-primary">Edit</span>
+                <span class="text-xs text-label">Default address cannot be deleted</span>
+              </div>
+            </article>
+            <article class="card rounded-2xl shadow-lg h-[282px] p-6">
+              <h2 class="text-lg font-bold text-strong mt-6">Camille Bernard</h2>
+              <p class="text-[14px] font-medium text-nav-body mt-5">24 avenue Jean Jaurès, Floor 3</p>
+              <p class="text-[14px] text-muted">69007 Lyon · France</p>
+              <div class="border-b-soft mt-8"></div>
+              <div class="flex gap-4 mt-4">
+                <span class="text-sm font-bold text-primary">Edit</span>
+                <span class="text-sm font-bold text-primary">Set as default</span>
+                <span class="text-sm font-bold text-logout">Delete</span>
+              </div>
+            </article>
+            <article class="card rounded-2xl shadow-lg h-[282px] p-6">
+              <h2 class="text-lg font-bold text-strong mt-6">Luc Bernard</h2>
+              <p class="text-[14px] font-medium text-nav-body mt-5">6 allée des Tilleuls</p>
+              <p class="text-[14px] text-muted">44000 Nantes · France</p>
+              <div class="border-b-soft mt-8"></div>
+              <div class="flex gap-4 mt-4">
+                <span class="text-sm font-bold text-primary">Edit</span>
+                <span class="text-sm font-bold text-primary">Set as default</span>
+              </div>
+              <p class="text-xs text-label mt-3">Last remaining address cannot be deleted</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account information — desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-desktop bg-page-3 flex flex-col overflow-hidden" aria-label="Account information desktop">
+    <div class="h-8 shrink-0"></div>
+    <header class="topbar h-[84px] px-16 shrink-0">
+      <p class="text-[26px] font-bold text-logo">MyCatalog</p>
+      <div class="search-field w-[590px] ml-6 rounded-full">Search products and brands</div>
+      <span class="ml-auto font-medium text-[14px] text-strong">Account</span>
+      <span class="font-medium text-[14px] text-strong ml-8">Cart · 2</span>
+    </header>
+    <nav class="dept-nav h-[54px] px-16 shrink-0" aria-label="Departments">
+      <span class="text-nav-body">Grocery</span>
+      <span class="text-nav-body">Home &amp; Kitchen</span>
+      <span class="text-nav-body">Electronics</span>
+    </nav>
+
+    <div class="flex-1 min-h-0 px-16 pt-6">
+      <p class="text-sm font-bold text-account-kicker uppercase tracking-wide">My account</p>
+      <h1 class="text-4xl font-bold text-strong mt-2">Account information</h1>
+      <p class="text-base text-muted mt-2">Manage your personal details and account security in one place.</p>
+
+      <div class="flex gap-8 mt-6">
+        <aside class="card rounded-2xl w-sidebar h-[570px] p-6 shrink-0">
+          <p class="text-xs font-bold text-label uppercase">My account</p>
+          <p class="mt-5 font-medium text-base text-nav-body">Overview</p>
+          <div class="relative flex items-center h-[46px] px-3 mt-3 rounded-md bg-nav-on overflow-hidden">
+            <span class="absolute left-0 top-0 bottom-0 w-1 bg-accent rounded"></span>
+            <span class="font-bold text-nav-on">Account information</span>
+          </div>
+          <p class="mt-4 font-medium text-base text-nav-body">Delivery addresses</p>
+          <p class="mt-4 font-medium text-base text-nav-body">Active sessions</p>
+          <p class="mt-4 font-medium text-base text-nav-body">My orders</p>
+          <div class="border-b-soft mt-6"></div>
+          <p class="mt-5 font-medium text-base text-logout">Log out</p>
+        </aside>
+
+        <section class="card rounded-2xl shadow-lg w-[492px] h-[570px] p-8 shrink-0">
+          <h2 class="text-[20px] font-bold text-strong">Personal information</h2>
+          <p class="text-sm text-muted mt-1">Used for your account and order communications.</p>
+          <div class="border-b-soft mt-4 mb-4"></div>
+          <p class="text-xs font-bold text-nav-body">First name</p>
+          <div class="border-input rounded h-12 px-4 flex items-center mt-2 text-[14px] text-nav-body">Camille</div>
+          <p class="text-xs font-bold text-nav-body mt-4">Last name</p>
+          <div class="border-input rounded h-12 px-4 flex items-center mt-2 text-[14px] text-nav-body">Bernard</div>
+          <p class="text-xs font-bold text-nav-body mt-4">Email address</p>
+          <div class="border-input rounded h-12 px-4 flex items-center mt-2 text-[14px] text-nav-body">camille.bernard@example.fr</div>
+          <p class="text-[11px] text-label mt-2">Must be unique. Existing sale-order email snapshots stay unchanged.</p>
+          <p class="text-xs font-bold text-nav-body mt-3">Current password to save account information</p>
+          <div class="border-input rounded h-12 px-4 flex items-center justify-between mt-2">
+            <span class="text-[18px] tracking-[3px] text-nav-body">••••••••••</span>
+            <span class="text-xs font-bold text-primary">Show</span>
+          </div>
+          <div class="flex items-center gap-4 mt-6">
+            <span class="inline-flex items-center justify-center w-[220px] h-[46px] rounded-md bg-accent text-white font-bold text-[14px]">Save account information</span>
+            <span class="text-[11px] text-muted">Applies immediately</span>
+          </div>
+        </section>
+
+        <section class="card rounded-2xl shadow-lg w-[498px] h-[570px] p-8">
+          <h2 class="text-[20px] font-bold text-strong">Change password</h2>
+          <p class="text-sm text-muted mt-1">Choose a unique password you do not use elsewhere.</p>
+          <div class="border-b-soft mt-4 mb-4"></div>
+          <p class="text-xs font-bold text-nav-body">Current password</p>
+          <div class="border-input rounded h-12 px-4 flex items-center justify-between mt-2">
+            <span class="text-[18px] tracking-[3px] text-nav-body">••••••••••</span>
+            <span class="text-xs font-bold text-primary">Show</span>
+          </div>
+          <p class="text-xs font-bold text-nav-body mt-4">New password</p>
+          <div class="border-input rounded h-12 px-4 flex items-center mt-2">
+            <span class="text-[18px] tracking-[3px] text-nav-body">••••••••••••</span>
+          </div>
+          <p class="text-[11px] text-label mt-2">Current password is required to change password.</p>
+          <p class="text-xs font-bold text-nav-body mt-4">Confirm new password</p>
+          <div class="border-input rounded h-12 px-4 flex items-center mt-2">
+            <span class="text-[18px] tracking-[3px] text-nav-body">••••••••••••</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-40 h-[46px] rounded-md bg-accent text-white font-bold text-[14px] mt-8">Update password</span>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shopping cart — mobile</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-mobile bg-page-2 flex flex-col">
+    <header class="topbar h-16 px-4 justify-between border-b">
+      <p class="text-xl font-bold text-primary">MyCatalog</p>
+      <span class="font-bold text-sm text-primary">Cart · 4</span>
+    </header>
+
+    <div class="px-4 pt-5">
+      <p class="text-[11px] font-bold text-muted uppercase">Cart</p>
+      <h1 class="text-[26px] font-bold mt-2">Choose what to buy</h1>
+      <p class="text-[11px] text-muted mt-1">Unchecked items stay in your cart.</p>
+    </div>
+
+    <div class="mx-4 mt-4 h-10 rounded bg-select flex items-center px-3">
+      <span class="checkbox-on"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true"><path d="M1 4l2 2 4-4" stroke="#fff" stroke-width="1.5"/></svg></span>
+      <span class="ml-2 font-bold text-sm text-primary">Select all available</span>
+      <span class="ml-1 text-[8px] text-muted">Uncheck to clear</span>
+      <span class="ml-auto font-bold text-[11px] text-primary">3 / 4</span>
+    </div>
+
+    <div class="px-4 mt-3 flex flex-col gap-3">
+      <article class="card rounded-lg h-[112px] px-3 py-4">
+        <div class="flex items-start gap-2">
+          <span class="checkbox-on"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true"><path d="M1 4l2 2 4-4" stroke="#fff" stroke-width="1.5"/></svg></span>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <h3 class="text-sm font-bold">Organic pantry box</h3>
+              <span class="text-danger font-bold text-[11px]">Remove</span>
+            </div>
+            <p class="text-[9px] uppercase text-muted mt-1">North Field</p>
+            <p class="text-[11px] text-muted">€8.90 live · Only 3 left</p>
+            <div class="flex items-center justify-between mt-2">
+              <div class="w-[118px] h-[34px] rounded border bg-white flex items-center">
+                <span class="flex-1 text-center font-bold">−</span>
+                <span class="flex-1 text-center font-bold text-sm">2</span>
+                <span class="flex-1 text-center font-bold">+</span>
+              </div>
+              <span class="text-muted text-[11px]">Max 3</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rounded-lg h-[98px] px-3 py-4">
+        <div class="flex items-start gap-2">
+          <span class="checkbox"></span>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <h3 class="text-sm font-bold">Stoneware serving set</h3>
+              <span class="text-danger font-bold text-[11px]">Remove</span>
+            </div>
+            <p class="text-[9px] uppercase text-muted mt-1">Hearth</p>
+            <p class="text-[11px] text-muted">€32.00 live</p>
+            <div class="w-[118px] h-7 rounded border bg-white flex items-center mt-2 text-[11px] font-bold">
+              <span class="flex-1 text-center">−</span>
+              <span class="flex-1 text-center">1</span>
+              <span class="flex-1 text-center">+</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-lg h-[122px] px-3 py-4 bg-cream border-gold">
+        <div class="flex items-start gap-2">
+          <span class="checkbox-on"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true"><path d="M1 4l2 2 4-4" stroke="#fff" stroke-width="1.5"/></svg></span>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <h3 class="text-sm font-bold">Wireless desk speaker</h3>
+              <span class="text-danger font-bold text-[11px]">Remove</span>
+            </div>
+            <p class="text-[9px] uppercase text-muted mt-1">Nomad</p>
+            <p class="text-[11px] text-muted">€54.90 live</p>
+            <span class="inline-flex items-center justify-center w-[155px] h-[22px] rounded-full bg-warn text-warn-2 text-[11px] font-bold mt-1">Changed: quantity 3 → 1</span>
+            <p class="text-[11px] text-muted mt-2">Stock cap reached · − 1 +</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-lg h-[62px] px-3 py-3 bg-unavailable border flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold">Cotton kitchen towels</h3>
+          <p class="text-[9px] uppercase text-muted">Kindred</p>
+          <p class="text-[11px] font-bold text-danger mt-1">Out of stock · cannot select</p>
+        </div>
+        <span class="text-danger font-bold text-[11px]">Remove</span>
+      </article>
+    </div>
+
+    <div class="mt-auto bg-white border-t h-[174px] px-4 pt-5">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-lg font-bold">3 selected · 4 items</h2>
+        <span class="text-xl font-bold">€72.70 TTC</span>
+      </div>
+      <p class="text-[11px] text-muted mt-2">Live display only; the cart stores no price.</p>
+      <span class="mt-4 h-12 rounded-md bg-primary text-white font-bold text-sm flex items-center justify-center">Buy selected items</span>
+      <p class="text-center text-[11px] font-bold text-primary mt-2">Unselected items remain in your cart</p>
+      <p class="text-center text-[8px] text-muted mt-1">Staff may use this cart. They cannot confirm a Customer PREORDER next.</p>
+    </div>
+  </main>
+</body>
+</html>

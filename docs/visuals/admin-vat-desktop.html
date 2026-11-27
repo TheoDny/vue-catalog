@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VAT rates - admin desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="VAT rates - admin desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront &gt;</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item">Stock</p>
+    <p class="nav-item">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <p class="nav-item">Suppliers</p>
+    <p class="nav-item">Categories</p>
+    <p class="nav-item">Homepage</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">TEAM &amp; ADMIN</p>
+    <p class="nav-item">Invitations</p>
+    <p class="nav-item">Roles</p>
+    <p class="nav-item bg-active text-primary font-bold">VAT rates</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">A</span>
+        <div class="min-w-0 grow">
+          <p class="m-0 text-xs font-bold text-strong truncate">Alex Admin</p>
+          <p class="m-0 text-[11px] text-muted">Admin</p>
+        </div>
+        <span class="text-muted text-lg font-bold">v</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Admin - Account</p>
+    </header>
+
+    <div class="flex-1 min-h-0 overflow-hidden px-11 pt-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <h1 class="m-0 text-[28px] font-bold text-strong">VAT rates</h1>
+          <p class="m-0 mt-2 text-[14px] text-muted">Manage the tax rates available across your product catalog.</p>
+        </div>
+        <span class="w-[182px] h-[42px] rounded flex items-center justify-center bg-primary text-white text-sm font-bold">+  Create VAT rate</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4 mt-4">
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-primary"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">TOTAL RATES</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">4 <span class="text-[10px] font-normal text-label">configured</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-slate-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">ACTIVE</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">3 <span class="text-[10px] font-normal text-label">assignable</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-amber"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">INACTIVE</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">1 <span class="text-[10px] font-normal text-label">kept on products</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-danger-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">PROTECTED</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">3 <span class="text-[10px] font-normal text-label">in use · % locked</span></p>
+          </div>
+        </article>
+      </div>
+
+      <article class="mt-4 w-[1102px] h-[54px] rounded-md bg-vat-warn border-vat-warn px-4 flex items-center gap-3">
+        <span class="size-[22px] rounded-full bg-dot-amber text-white text-sm font-bold flex items-center justify-center shrink-0">i</span>
+        <div>
+          <p class="m-0 text-xs font-bold text-vat-title">Rates in use are protected</p>
+          <p class="m-0 mt-1 text-[11px] text-vat-body">Once used by a product or sale-order line, a rate cannot be deleted or have its percentage changed. Deactivation keeps existing product assignments.</p>
+        </div>
+      </article>
+
+      <div class="flex items-center gap-4 mt-4">
+        <p class="m-0 w-[420px] h-[42px] px-4 flex items-center gap-2 rounded card border-filter text-sm text-label">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <circle cx="5" cy="5" r="4" stroke="#819089" stroke-width="1.5"/>
+            <path d="M8 8l2.5 2.5" stroke="#819089" stroke-width="1.5"/>
+          </svg>
+          Search rate name or percentage
+        </p>
+        <p class="m-0 w-[178px] h-[42px] px-4 flex items-center justify-between rounded card border-filter text-xs text-nav">Status: All <span class="text-muted">v</span></p>
+        <p class="m-0 w-[198px] h-[42px] px-4 flex items-center justify-between rounded card border-filter text-xs text-nav">Usage: All rates <span class="text-muted">v</span></p>
+        <p class="m-0 w-[170px] h-[42px] px-4 flex items-center justify-between rounded card border-filter text-xs text-nav">Sort: Percentage <span class="text-muted">v</span></p>
+        <span class="text-xs font-bold text-primary">Clear</span>
+      </div>
+
+      <section class="mt-4 w-[1102px] h-[550px] card rounded-lg px-3 pt-4">
+        <div class="flex items-center justify-between px-3">
+          <h2 class="m-0 text-xs font-bold text-strong">VAT rate directory</h2>
+          <span class="text-[11px] text-label">4 matching rates</span>
+        </div>
+        <div class="border-t mt-3 pt-3 flex px-3 text-[10px] font-bold text-label">
+          <span class="w-[352px]">RATE</span>
+          <span class="w-[136px]">STATUS</span>
+          <span class="w-[239px]">CURRENT USAGE</span>
+          <span class="w-[167px]">RULES</span>
+          <span class="grow text-right">ACTIONS</span>
+        </div>
+
+        <article class="mt-2 w-[1078px] h-[102px] rounded-[9px] bg-rate-row border-rate px-3 flex items-center">
+          <div class="w-[352px] flex items-center gap-3">
+            <span class="size-14 rounded-full bg-rate-std text-lg font-bold text-primary flex items-center justify-center shrink-0">20%</span>
+            <div>
+              <p class="m-0 text-[14px] font-bold">Standard</p>
+              <p class="m-0 mt-1 text-[11px] text-muted">Default rate for most goods and services</p>
+            </div>
+          </div>
+          <div class="w-[136px]"><span class="inline-flex items-center justify-center w-[68px] h-6 rounded-full bg-active-pill text-[10px] font-bold text-ok">ACTIVE</span></div>
+          <div class="w-[239px]">
+            <p class="m-0 text-xs font-bold">248 products</p>
+            <p class="m-0 mt-1 text-[11px] text-muted">1,846 order lines</p>
+          </div>
+          <div class="w-[167px]">
+            <span class="inline-flex items-center justify-center w-[96px] h-[22px] rounded-full bg-locked-pill text-[10px] font-bold text-amber">LOCKED 20%</span>
+            <p class="m-0 mt-2 text-[10px] text-label">Delete unavailable</p>
+          </div>
+          <div class="grow flex items-center justify-end gap-4">
+            <span class="text-xs font-bold text-primary">Rename</span>
+            <span class="w-[88px] h-8 rounded-7 flex items-center justify-center card border-primary text-[11px] font-bold text-primary">Deactivate</span>
+          </div>
+        </article>
+
+        <article class="mt-2 w-[1078px] h-[102px] rounded-[9px] bg-white border-rate px-3 flex items-center">
+          <div class="w-[352px] flex items-center gap-3">
+            <span class="size-14 rounded-full bg-rate-int text-lg font-bold text-rate-int flex items-center justify-center shrink-0">10%</span>
+            <div>
+              <p class="m-0 text-[14px] font-bold">Intermediate</p>
+              <p class="m-0 mt-1 text-[11px] text-muted">Restaurant, transport, and renovation services</p>
+            </div>
+          </div>
+          <div class="w-[136px]"><span class="inline-flex items-center justify-center w-[68px] h-6 rounded-full bg-active-pill text-[10px] font-bold text-ok">ACTIVE</span></div>
+          <div class="w-[239px]">
+            <p class="m-0 text-xs font-bold">63 products</p>
+            <p class="m-0 mt-1 text-[11px] text-muted">391 order lines</p>
+          </div>
+          <div class="w-[167px]">
+            <span class="inline-flex items-center justify-center w-[96px] h-[22px] rounded-full bg-locked-pill text-[10px] font-bold text-amber">LOCKED 10%</span>
+            <p class="m-0 mt-2 text-[10px] text-label">Delete unavailable</p>
+          </div>
+          <div class="grow flex items-center justify-end gap-4">
+            <span class="text-xs font-bold text-primary">Rename</span>
+            <span class="w-[88px] h-8 rounded-7 flex items-center justify-center card border-primary text-[11px] font-bold text-primary">Deactivate</span>
+          </div>
+        </article>
+
+        <article class="mt-2 w-[1078px] h-[102px] rounded-[9px] bg-rate-alt border-rate px-3 flex items-center">
+          <div class="w-[352px] flex items-center gap-3">
+            <span class="size-14 rounded-full bg-rate-red text-[16px] font-bold text-muted flex items-center justify-center shrink-0">5.5%</span>
+            <div>
+              <p class="m-0 text-[14px] font-bold">Reduced</p>
+              <p class="m-0 mt-1 text-[11px] text-muted">Inactive; existing product assignments remain</p>
+            </div>
+          </div>
+          <div class="w-[136px]"><span class="inline-flex items-center justify-center w-[78px] h-6 rounded-full bg-rate-red text-[10px] font-bold text-muted">INACTIVE</span></div>
+          <div class="w-[239px]">
+            <p class="m-0 text-xs font-bold">18 products</p>
+            <p class="m-0 mt-1 text-[11px] text-muted">126 order lines</p>
+          </div>
+          <div class="w-[167px]">
+            <span class="inline-flex items-center justify-center w-[102px] h-[22px] rounded-full bg-locked-pill text-[10px] font-bold text-amber">LOCKED 5.5%</span>
+            <p class="m-0 mt-2 text-[10px] text-label">Delete unavailable</p>
+          </div>
+          <div class="grow flex items-center justify-end gap-4">
+            <span class="text-xs font-bold text-primary">Rename</span>
+            <span class="w-[76px] h-8 rounded-7 flex items-center justify-center bg-primary text-white text-[11px] font-bold">Activate</span>
+          </div>
+        </article>
+
+        <article class="mt-2 w-[1078px] h-[102px] rounded-[9px] bg-white border-rate-on px-3 flex items-center">
+          <div class="w-[352px] flex items-center gap-3">
+            <span class="size-14 rounded-full bg-rate-sp text-[16px] font-bold text-rate-sp flex items-center justify-center shrink-0">2.1%</span>
+            <div>
+              <p class="m-0 text-[14px] font-bold">Special</p>
+              <p class="m-0 mt-1 text-[11px] text-muted">Eligible medicines and press publications</p>
+            </div>
+          </div>
+          <div class="w-[136px]"><span class="inline-flex items-center justify-center w-[68px] h-6 rounded-full bg-active-pill text-[10px] font-bold text-ok">ACTIVE</span></div>
+          <div class="w-[239px]">
+            <p class="m-0 text-xs font-bold">Not in use</p>
+            <p class="m-0 mt-1 text-[11px] text-muted">0 products - 0 order lines</p>
+          </div>
+          <div class="w-[167px]">
+            <span class="inline-flex items-center justify-center w-[82px] h-[22px] rounded-full bg-rate-std text-[10px] font-bold text-primary">EDITABLE</span>
+            <p class="m-0 mt-2 text-[10px] text-muted">Percentage and delete allowed</p>
+          </div>
+          <div class="grow flex flex-col items-end">
+            <p class="m-0 text-[11px] font-bold text-primary">Rename &nbsp; Edit % &nbsp; Deactivate</p>
+            <p class="m-0 mt-1 text-[10px] font-bold text-danger">Delete</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

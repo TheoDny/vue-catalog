@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Restocks — staff desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="Restocks — staff desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront ↗</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item">Stock</p>
+    <p class="nav-item bg-active text-primary font-bold">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">E</span>
+        <div class="min-w-0 grow"><p class="m-0 text-xs font-bold text-strong truncate">Alex Employee</p><p class="m-0 text-[11px] text-muted">Employee</p></div>
+        <span class="text-muted text-lg font-bold">⌄</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Employee · Account</p>
+    </header>
+    <div class="flex-1 min-h-0 overflow-y-auto px-11 py-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <h1 class="m-0 text-3xl font-bold text-strong">Restocks</h1>
+          <p class="m-0 mt-2 text-[14px] text-muted">Build supplier requests, record decisions, and track incoming units.</p>
+        </div>
+        <span class="h-10 px-4 flex items-center rounded-7 bg-primary text-white text-sm font-bold">+ Create restock</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4 mt-5">
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-primary"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">DRAFT</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">3 <span class="text-[10px] font-normal text-label">editable</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-amber"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">SENT</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">4 <span class="text-[10px] font-normal text-label">awaiting decision</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-slate-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">ACCEPTED</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">12 <span class="text-[10px] font-normal text-label">incl. partial</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-danger-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">REFUSED</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">2 <span class="text-[10px] font-normal text-label">terminal</span></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="flex items-center gap-3 mt-5">
+        <p class="m-0 grow h-10 px-4 flex items-center rounded-7 card text-sm text-label">Search reference or supplier</p>
+        <p class="m-0 h-10 px-3 flex items-center rounded-7 card text-xs text-nav">Status: Action needed ⌄</p>
+        <p class="m-0 h-10 px-3 flex items-center rounded-7 card text-xs text-nav">Supplier: All ⌄</p>
+        <p class="m-0 h-10 px-3 flex items-center rounded-7 card text-xs text-nav">Date: Last 90 days ⌄</p>
+        <span class="text-xs font-bold text-primary">Clear</span>
+      </div>
+
+      <div class="flex items-center justify-between mt-6">
+        <h2 class="m-0 text-lg font-bold">Needs attention</h2>
+        <p class="m-0 text-[11px] text-label">7 active restocks - newest first</p>
+      </div>
+      <article class="card rounded-lg p-4 mt-3">
+        <div class="flex items-center gap-3">
+          <span class="badge h-6 px-2 bg-skel text-nav text-[10px]">DRAFT</span>
+          <p class="m-0 text-[14px] font-bold">RST-2026-031</p>
+        </div>
+        <div class="flex items-end justify-between mt-2">
+          <div>
+            <p class="m-0 text-sm font-bold">Nordic Home Supply</p>
+            <p class="m-0 text-[11px] text-muted">Created by Alex Employee - Saved 12 Oct, 21:18</p>
+          </div>
+          <div class="flex gap-16">
+            <div><p class="m-0 text-[11px] font-bold text-label">REQUEST</p><p class="m-0 text-sm">6 lines - 84 units</p></div>
+            <div><p class="m-0 text-[11px] font-bold text-label">NEXT STEP</p><p class="m-0 text-xs text-nav">Review lines, then send</p></div>
+          </div>
+          <div class="flex gap-2">
+            <span class="h-9 px-4 flex items-center rounded-7 text-xs font-bold text-primary">Edit draft</span>
+            <span class="h-9 px-4 flex items-center rounded-7 bg-primary text-white text-xs font-bold">Send</span>
+          </div>
+        </div>
+      </article>
+      <article class="card rounded-lg p-4 mt-3">
+        <div class="flex items-center gap-3">
+          <span class="badge h-6 px-2 bg-info text-blue text-[10px]">SENT</span>
+          <p class="m-0 text-[14px] font-bold">RST-2026-029</p>
+        </div>
+        <div class="flex items-end justify-between mt-2">
+          <div>
+            <p class="m-0 text-sm font-bold">Atelier Lumiere Distribution</p>
+            <p class="m-0 text-[11px] text-muted">Sent by Priya Shah - 11 Oct, 15:32</p>
+          </div>
+          <div class="flex gap-16">
+            <div><p class="m-0 text-[11px] font-bold text-label">REQUEST</p><p class="m-0 text-sm">9 lines - 126 units</p></div>
+            <div><p class="m-0 text-[11px] font-bold text-label">NEXT STEP</p><p class="m-0 text-xs text-nav">Record accepted quantities</p></div>
+          </div>
+          <span class="h-9 px-4 flex items-center rounded-7 bg-primary text-white text-xs font-bold">Enter decision</span>
+        </div>
+      </article>
+
+      <div class="flex items-center justify-between mt-6">
+        <h2 class="m-0 text-lg font-bold">Recently decided</h2>
+        <p class="m-0 text-[11px] font-bold text-primary">View all terminal restocks →</p>
+      </div>
+      <div class="card rounded-lg divide-y mt-3">
+        <div class="flex items-center gap-4 px-4 py-3">
+          <span class="badge h-6 px-2 bg-ok text-ok text-[10px]">ACCEPTED</span>
+          <div class="grow">
+            <p class="m-0 text-sm font-bold">RST-2026-028 - Greenline Wholesale</p>
+            <p class="m-0 text-[11px] text-muted">Decided by Alex Employee - 10 Oct, 10:24</p>
+          </div>
+          <span class="text-xs">5 lines</span>
+          <span class="text-xs font-bold text-ok">72 / 72 units accepted</span>
+          <span class="text-xs font-bold text-primary">View →</span>
+        </div>
+        <div class="flex items-center gap-4 px-4 py-3">
+          <span class="badge h-6 px-2 bg-low text-amber text-[10px]">PARTIALLY ACCEPTED</span>
+          <div class="grow">
+            <p class="m-0 text-sm font-bold">RST-2026-027 - Maison Paper Co.</p>
+            <p class="m-0 text-[11px] text-muted">Decided by Morgan Lee - 9 Oct, 16:45</p>
+          </div>
+          <span class="text-xs">8 lines</span>
+          <span class="text-xs font-bold text-amber">61 / 90 units accepted</span>
+          <span class="text-xs font-bold text-primary">View →</span>
+        </div>
+        <div class="flex items-center gap-4 px-4 py-3">
+          <span class="badge h-6 px-2 bg-danger text-danger text-[10px]">REFUSED</span>
+          <div class="grow">
+            <p class="m-0 text-sm font-bold">RST-2026-025 - Terra Ceramics</p>
+            <p class="m-0 text-[11px] text-muted">Decided by Priya Shah - 8 Oct, 09:12</p>
+          </div>
+          <span class="text-xs">4 lines</span>
+          <span class="text-xs font-bold text-danger">0 / 48 units accepted</span>
+          <span class="text-xs font-bold text-primary">View →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

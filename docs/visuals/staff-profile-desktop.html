@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Staff profile — staff desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="Staff profile — staff desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront ↗</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item">Stock</p>
+    <p class="nav-item">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="card rounded-md p-2 mb-2">
+        <p class="nav-item m-0 w-full bg-active text-primary font-bold">Profile</p>
+      </div>
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">E</span>
+        <div class="min-w-0 grow"><p class="m-0 text-xs font-bold text-strong truncate">Alex Employee</p><p class="m-0 text-[11px] text-muted">Employee</p></div>
+        <span class="text-muted text-lg font-bold">⌃</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Employee · Account</p>
+    </header>
+    <div class="flex-1 min-h-0 overflow-y-auto px-11 py-6">
+      <h1 class="m-0 text-3xl font-bold text-strong">Staff profile</h1>
+      <p class="m-0 mt-2 text-[14px] text-muted">Manage personal information, password, and active sessions</p>
+      <div class="grid grid-cols-2 gap-4 mt-5">
+        <section class="card rounded-xl p-6">
+          <h2 class="m-0 text-xl font-bold">Personal information</h2>
+          <div class="flex items-center gap-4 mt-4">
+            <span class="avatar size-16 text-xl">AE</span>
+            <div>
+              <span class="h-10 px-4 inline-flex items-center rounded card text-sm font-bold">Change photo</span>
+              <p class="m-0 mt-2 text-[11px] text-muted">JPEG, PNG or WebP · cropped to 256 × 256</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <div>
+              <p class="m-0 text-xs font-bold">FIRST NAME</p>
+              <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-sm">Alex</p>
+            </div>
+            <div>
+              <p class="m-0 text-xs font-bold">LAST NAME</p>
+              <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-sm">Employee</p>
+            </div>
+          </div>
+          <p class="m-0 mt-4 text-xs font-bold">EMAIL — READ ONLY</p>
+          <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-sm text-muted">alex.employee@mycatalog.local</p>
+          <span class="mt-6 ml-auto h-10 px-4 flex items-center justify-center rounded bg-primary text-white text-sm font-bold">Save information</span>
+        </section>
+        <section class="card rounded-xl p-6">
+          <h2 class="m-0 text-xl font-bold">Change password</h2>
+          <p class="m-0 mt-5 text-xs font-bold">CURRENT PASSWORD</p>
+          <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-[14px] text-muted">••••••••••••</p>
+          <p class="m-0 mt-4 text-xs font-bold">NEW PASSWORD</p>
+          <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-[14px] text-muted">••••••••••••</p>
+          <p class="m-0 mt-4 text-xs font-bold">CONFIRM NEW PASSWORD</p>
+          <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card"></p>
+          <span class="mt-6 ml-auto h-10 px-4 flex items-center justify-center rounded bg-primary text-white text-sm font-bold">Update password</span>
+        </section>
+      </div>
+      <section class="card rounded-xl p-6 mt-4">
+        <h2 class="m-0 text-xl font-bold">Active sessions</h2>
+        <p class="m-0 mt-2 text-xs text-muted">Review connected devices. The current session can only be ended with Log out.</p>
+        <div class="table-grid grid-cols-4 mt-5 text-[11px] font-bold text-muted">
+          <span class="col-span-2">DEVICE / BROWSER / OS</span><span>IP ADDRESS</span><span>STARTED / LAST SEEN</span>
+        </div>
+        <div class="table-grid grid-cols-4 py-3 border-t items-center">
+          <div class="col-span-2">
+            <div class="flex items-center gap-2">
+              <p class="m-0 text-sm font-bold">Desktop · Chrome 129 · Windows 11</p>
+              <span class="badge h-5 px-2 bg-ok text-primary text-[10px]">CURRENT</span>
+            </div>
+            <p class="m-0 text-[11px] text-muted">UA: Chrome 129 on Windows 11 · en-GB · Europe/Paris</p>
+          </div>
+          <p class="m-0 text-xs">192.0.2.18</p>
+          <div><p class="m-0 text-xs">12 Oct 2026, 20:02</p><p class="m-0 text-[11px] text-muted">Last seen now</p></div>
+        </div>
+        <div class="table-grid grid-cols-4 py-3 border-t items-center">
+          <div class="col-span-2">
+            <p class="m-0 text-sm font-bold">Mobile · Chrome 128 · Android 15</p>
+            <p class="m-0 text-[11px] text-muted">UA: Chrome 128 on Android 15 · en-GB · Europe/Paris</p>
+          </div>
+          <p class="m-0 text-xs">198.51.100.42</p>
+          <div class="flex items-start justify-between">
+            <div><p class="m-0 text-xs">10 Oct 2026, 08:14</p><p class="m-0 text-[11px] text-muted">Last seen 11 Oct, 18:43</p></div>
+            <span class="text-xs font-bold text-danger">Revoke</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

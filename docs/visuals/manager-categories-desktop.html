@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Categories - staff desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="Categories - staff desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront ↗</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item">Stock</p>
+    <p class="nav-item">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <p class="nav-item">Suppliers</p>
+    <p class="nav-item bg-active text-primary font-bold">Categories</p>
+    <p class="nav-item">Homepage</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">TEAM &amp; ADMIN</p>
+    <p class="nav-item">Invitations</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">M</span>
+        <div class="min-w-0 grow">
+          <p class="m-0 text-xs font-bold text-strong truncate">Alex Manager</p>
+          <p class="m-0 text-[11px] text-muted">Manager</p>
+        </div>
+        <span class="text-muted text-lg font-bold">v</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Manager · Account</p>
+    </header>
+
+    <div class="flex-1 min-h-0 overflow-hidden px-11 pt-6">
+      <h1 class="m-0 text-[28px] font-bold text-strong">Categories</h1>
+      <p class="m-0 mt-2 text-[14px] text-muted">Manage all three levels; every node has an optional 0–32 character description</p>
+
+      <section class="mt-5 w-[1102px] h-[720px] card rounded-lg p-[28px]">
+        <div class="flex items-center justify-between">
+          <h2 class="m-0 text-xl font-bold">Category hierarchy</h2>
+          <span class="w-[190px] h-[42px] rounded flex items-center justify-center bg-primary text-white text-[14px] font-medium">Add top category</span>
+        </div>
+
+        <div class="mt-4 w-[1046px] h-[68px] rounded-md bg-legend card px-5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-[104px] h-[28px] rounded-full bg-ng text-[11px] font-bold text-primary flex items-center justify-center">LEVEL 1 · TOP</span>
+            <span class="text-lg text-label">›</span>
+            <span class="w-[124px] h-[28px] rounded-full bg-l2 text-[11px] font-bold text-blue flex items-center justify-center">LEVEL 2 · CATEGORY</span>
+            <span class="text-lg text-label">›</span>
+            <span class="w-[106px] h-[28px] rounded-full bg-l3 text-[11px] font-bold text-l3 flex items-center justify-center">LEVEL 3 · LEAF</span>
+          </div>
+          <div class="text-right">
+            <p class="m-0 text-xs font-bold text-strong">Products can only belong to leaves</p>
+            <p class="m-0 mt-1 text-[11px] text-muted">Indentation shows parents · descriptions are editable per node.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-6 mt-5">
+          <div class="w-[724px] h-[520px] rounded-md bg-tree card p-4 overflow-hidden">
+            <div class="tree-node w-[692px] h-[36px] rounded-7 bg-ng px-4 flex items-center justify-between">
+              <p class="m-0 text-[14px] font-bold">⌄  Grocery <span class="ml-3 text-[10px] font-normal text-tree-desc">Pantry, drinks &amp; snacks</span></p>
+              <span class="text-[11px] font-bold text-primary">Add category</span>
+            </div>
+            <div class="tree-kids mt-1">
+              <div class="tree-node">
+                <div class="w-[636px] h-[30px] rounded bg-l2 px-4 flex items-center justify-between">
+                  <span class="text-sm font-bold">⌄  Food &amp; Pantry</span>
+                  <span class="text-[11px] font-bold text-blue">Add leaf</span>
+                </div>
+                <div class="tree-kids tree-kids-blue mt-1">
+                  <div class="tree-node w-[596px] h-[30px] rounded bg-white border-leaf px-4 flex items-center justify-between">
+                    <span class="text-xs font-bold">Pantry staples</span>
+                    <span class="text-[11px] text-muted">18 products</span>
+                  </div>
+                  <div class="tree-node mt-1 w-[596px] h-[30px] rounded bg-white border-leaf px-4 flex items-center justify-between">
+                    <span class="text-xs font-bold">Snacks &amp; sweets</span>
+                    <span class="text-[11px] text-muted">12 products</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tree-node mt-1">
+                <div class="w-[636px] h-[32px] rounded bg-l2 px-4 flex items-center justify-between">
+                  <span class="text-sm font-bold">⌄  Drinks</span>
+                  <span class="text-[11px] font-bold text-blue">Add leaf</span>
+                </div>
+                <div class="tree-kids tree-kids-blue mt-1">
+                  <div class="tree-node w-[596px] h-[30px] rounded bg-white border-leaf px-4 flex items-center justify-between">
+                    <span class="text-xs font-bold">Coffee &amp; tea <span class="ml-3 font-normal text-[10px] text-slate">Which team are you?</span></span>
+                    <span class="text-[11px] text-muted">8 products</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tree-node mt-1 w-[692px] h-[36px] rounded-7 bg-ng px-4 flex items-center justify-between">
+              <span class="text-[14px] font-bold">⌄  Home &amp; Kitchen</span>
+              <span class="text-[11px] font-bold text-primary">Add category</span>
+            </div>
+            <div class="tree-kids mt-1">
+              <div class="tree-node">
+                <div class="w-[636px] h-[30px] rounded bg-l2 px-4 flex items-center justify-between">
+                  <span class="text-sm font-bold">⌄  Kitchen</span>
+                  <span class="text-[11px] font-bold text-blue">Add leaf</span>
+                </div>
+                <div class="tree-kids tree-kids-blue mt-1">
+                  <div class="tree-node w-[596px] h-[30px] rounded bg-white border-leaf px-4 flex items-center justify-between">
+                    <span class="text-xs font-bold">Cookware</span>
+                    <span class="text-[11px] text-muted">14 products</span>
+                  </div>
+                  <div class="tree-node mt-1 w-[596px] h-[30px] rounded bg-white border-leaf px-4 flex items-center justify-between">
+                    <span class="text-xs font-bold">Storage &amp; organization</span>
+                    <span class="text-[11px] text-muted">9 products</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tree-node mt-1 w-[692px] h-[36px] rounded-7 bg-ng px-4 flex items-center justify-between">
+              <p class="m-0 text-[14px] font-bold">⌄  Electronics <span class="ml-3 text-[10px] font-normal text-tree-desc">Audio, power &amp; accessories</span></p>
+              <span class="text-[11px] font-bold text-primary">Add category</span>
+            </div>
+            <div class="tree-kids mt-1">
+              <div class="tree-node">
+                <div class="w-[636px] h-[30px] rounded bg-l2 px-4 flex items-center justify-between">
+                  <span class="text-sm font-bold">⌄  Audio <span class="ml-3 text-[10px] font-normal text-slate">No description</span></span>
+                  <span class="text-[11px] font-bold text-blue">Add leaf</span>
+                </div>
+                <div class="tree-kids tree-kids-blue mt-1">
+                  <div class="tree-node w-[596px] h-[30px] rounded bg-white border-leaf px-4 flex items-center justify-between">
+                    <span class="text-xs font-bold">Headphones &amp; speakers</span>
+                    <span class="text-[11px] text-muted">7 products</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="w-[298px] h-[520px] card rounded-md px-6 py-5">
+            <h2 class="m-0 text-lg font-bold">Edit selected node</h2>
+            <span class="mt-3 inline-flex items-center justify-center w-[96px] h-[26px] rounded-full bg-l3 text-[10px] font-bold text-l3">LEVEL 3 · LEAF</span>
+            <p class="m-0 mt-4 text-[11px] font-bold text-muted">FULL PARENT PATH</p>
+            <p class="m-0 mt-2 text-xs">Grocery <span class="text-label">›</span> Food &amp; Pantry</p>
+            <p class="m-0 mt-1 text-xs font-bold text-primary">› Pantry staples</p>
+            <div class="border-t mt-3 pt-4">
+              <p class="m-0 text-[10px] font-bold text-muted">NAME <span class="text-danger">*</span></p>
+              <p class="m-0 mt-2 w-[250px] h-[42px] px-3 flex items-center rounded-7 bg-white border-field text-sm">Pantry staples</p>
+              <div class="flex justify-between mt-3">
+                <p class="m-0 text-[10px] font-bold text-muted">DESCRIPTION · OPTIONAL</p>
+                <p class="m-0 text-[10px] text-slate">0 / 32</p>
+              </div>
+              <p class="m-0 mt-2 w-[250px] h-[42px] px-3 flex items-center rounded-7 bg-white border-field text-[11px] text-label">Add a short description</p>
+              <p class="m-0 mt-2 text-[10px] text-muted">Name and description are editable on every level.</p>
+              <p class="m-0 mt-4 text-xs font-bold">18 assigned products</p>
+              <p class="m-0 mt-1 text-[10px] text-muted">Only leaves accept products. Delete is blocked while children or products remain.</p>
+              <span class="mt-4 w-[250px] h-10 rounded flex items-center justify-center bg-primary text-white text-sm font-bold">Save node</span>
+              <span class="mt-3 w-[250px] h-10 rounded flex items-center justify-center bg-skel text-sm font-bold text-muted">Delete leaf · blocked</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

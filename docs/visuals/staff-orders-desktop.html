@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sale orders — staff desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="Sale orders — staff desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront ↗</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item">Stock</p>
+    <p class="nav-item">Restocks</p>
+    <p class="nav-item bg-active text-primary font-bold">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">E</span>
+        <div class="min-w-0 grow"><p class="m-0 text-xs font-bold text-strong truncate">Alex Employee</p><p class="m-0 text-[11px] text-muted">Employee</p></div>
+        <span class="text-muted text-lg font-bold">⌄</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Employee · Account</p>
+    </header>
+    <div class="flex-1 min-h-0 overflow-y-auto px-11 py-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <h1 class="m-0 text-3xl font-bold text-strong">Sale orders</h1>
+          <p class="m-0 mt-2 text-[14px] text-muted">Prioritize payment, fulfilment, and delivery work from one queue.</p>
+        </div>
+        <p class="m-0 text-xs text-muted">Updated 12 Oct 2026 - 22:48</p>
+      </div>
+      <div class="grid grid-cols-4 gap-4 mt-5">
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-amber"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">PREORDER</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">8 <span class="text-[10px] font-normal text-label">awaiting payment</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-primary"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">PLACED</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">12 <span class="text-[10px] font-normal text-label">to prepare</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-slate-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">PREPARING</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">6 <span class="text-[10px] font-normal text-label">in progress</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-danger-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">IN_TRANSIT</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">9 <span class="text-[10px] font-normal text-label">sale order SHIPPED</span></p>
+          </div>
+        </article>
+      </div>
+      <div class="flex items-center gap-3 mt-5">
+        <p class="m-0 grow h-10 px-4 flex items-center rounded-7 card text-sm text-label">Search reference or customer email</p>
+        <p class="m-0 h-10 px-3 flex items-center rounded-7 card text-xs text-nav">Order status: All ⌄</p>
+        <p class="m-0 h-10 px-3 flex items-center rounded-7 card text-xs text-nav">Delivery: All ⌄</p>
+        <p class="m-0 h-10 px-3 flex items-center rounded-7 card text-xs text-nav">Date: Last 30 days ⌄</p>
+        <span class="text-xs font-bold text-primary">Clear</span>
+      </div>
+      <div class="flex items-center justify-between mt-5">
+        <p class="m-0 text-xs font-bold">Newest first</p>
+        <p class="m-0 text-[11px] text-label">35 matching orders</p>
+      </div>
+      <section class="card rounded-lg mt-3 overflow-hidden">
+        <div class="table-grid grid-cols-7 px-4 py-3 text-[10px] font-bold text-label bg-canvas">
+          <span>ORDER / EMAIL</span><span>CREATED</span><span>STATUS</span><span>DELIVERY</span><span>ITEMS</span><span>TTC</span><span class="text-right">NEXT ACTION</span>
+        </div>
+        <div class="table-grid grid-cols-7 px-4 py-3 items-center border-t">
+          <div><p class="m-0 text-sm font-bold">MC-261012-048</p><p class="m-0 text-[11px] text-muted">maya.chen@example.com</p></div>
+          <p class="m-0 text-xs">12 Oct, 21:42</p>
+          <span class="badge h-6 px-2 bg-low text-amber text-[10px]">PREORDER</span>
+          <p class="m-0 text-xs text-label">—</p>
+          <p class="m-0 text-xs">3</p>
+          <p class="m-0 text-sm font-bold">€128.40</p>
+          <p class="m-0 text-xs font-bold text-primary text-right">View PREORDER →</p>
+        </div>
+        <div class="table-grid grid-cols-7 px-4 py-3 items-center border-t">
+          <div><p class="m-0 text-sm font-bold">MC-261012-047</p><p class="m-0 text-[11px] text-muted">oliver.brown@example.com</p></div>
+          <p class="m-0 text-xs">12 Oct, 18:16</p>
+          <span class="badge h-6 px-2 bg-info text-blue text-[10px]">PLACED</span>
+          <p class="m-0 text-xs text-nav">PENDING</p>
+          <p class="m-0 text-xs">2</p>
+          <p class="m-0 text-sm font-bold">€74.90</p>
+          <span class="ml-auto h-8 px-3 flex items-center rounded-7 bg-primary text-white text-xs font-bold">Start preparing</span>
+        </div>
+        <div class="table-grid grid-cols-7 px-4 py-3 items-center border-t">
+          <div><p class="m-0 text-sm font-bold">MC-261011-043</p><p class="m-0 text-[11px] text-muted">sophia.martin@example.com</p></div>
+          <p class="m-0 text-xs">11 Oct, 14:03</p>
+          <span class="badge h-6 px-2 bg-purple-soft text-purple text-[10px]">PREPARING</span>
+          <p class="m-0 text-xs text-nav">PREPARING</p>
+          <p class="m-0 text-xs">5</p>
+          <p class="m-0 text-sm font-bold">€219.00</p>
+          <span class="ml-auto h-8 px-3 flex items-center rounded-7 bg-primary text-white text-xs font-bold">Dispatch</span>
+        </div>
+        <div class="table-grid grid-cols-7 px-4 py-3 items-center border-t">
+          <div><p class="m-0 text-sm font-bold">MC-261010-039</p><p class="m-0 text-[11px] text-muted">liam.wilson@example.com</p></div>
+          <p class="m-0 text-xs">10 Oct, 09:27</p>
+          <span class="badge h-6 px-2 bg-ok text-ok text-[10px]">SHIPPED</span>
+          <p class="m-0 text-xs">IN_TRANSIT</p>
+          <p class="m-0 text-xs">4</p>
+          <p class="m-0 text-sm font-bold">€96.50</p>
+          <p class="m-0 text-xs font-bold text-primary text-right">Mark delivered</p>
+        </div>
+        <div class="table-grid grid-cols-7 px-4 py-3 items-center border-t">
+          <div><p class="m-0 text-sm font-bold">MC-261007-028</p><p class="m-0 text-[11px] text-muted">emma.davis@example.com</p></div>
+          <p class="m-0 text-xs">7 Oct, 16:51</p>
+          <span class="badge h-6 px-2 bg-ok text-primary text-[10px]">DELIVERED</span>
+          <p class="m-0 text-xs text-nav">DELIVERED</p>
+          <p class="m-0 text-xs">2</p>
+          <p class="m-0 text-sm font-bold">€54.00</p>
+          <p class="m-0 text-xs font-bold text-primary text-right">View order →</p>
+        </div>
+        <div class="table-grid grid-cols-7 px-4 py-3 items-center border-t">
+          <div><p class="m-0 text-sm font-bold">MC-261006-024</p><p class="m-0 text-[11px] text-muted">noah.thomas@example.com</p></div>
+          <p class="m-0 text-xs">6 Oct, 11:08</p>
+          <span class="badge h-6 px-2 bg-danger text-danger text-[10px]">CANCELLED</span>
+          <p class="m-0 text-xs text-label">CANCELLED</p>
+          <p class="m-0 text-xs">6</p>
+          <p class="m-0 text-sm font-bold text-muted">€142.75</p>
+          <p class="m-0 text-xs font-bold text-primary text-right">View reason →</p>
+        </div>
+        <div class="flex items-center justify-between px-4 py-3 border-t text-[11px] text-muted">
+          <span>Showing 1-6 of 35</span>
+          <span><span class="text-label">&lt;</span> <strong class="text-strong">2 &gt;</strong></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

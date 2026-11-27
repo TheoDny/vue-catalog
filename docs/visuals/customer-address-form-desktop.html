@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Add delivery address modal — desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-desktop bg-page-3 flex flex-col overflow-hidden relative" aria-label="Add delivery address modal desktop">
+    <div class="h-8 shrink-0"></div>
+    <header class="topbar h-[84px] px-16 shrink-0">
+      <p class="text-[26px] font-bold text-logo">MyCatalog</p>
+      <div class="search-field w-[590px] ml-6 rounded-full">Search products and brands</div>
+      <span class="ml-auto font-medium text-[14px] text-strong">Account</span>
+      <span class="font-medium text-[14px] text-strong ml-8">Cart · 2</span>
+    </header>
+    <div class="border-b-nav"></div>
+
+    <div class="flex-1 min-h-0 px-16 pt-8">
+      <p class="text-sm font-bold text-account-kicker uppercase tracking-wide">Account / Delivery addresses</p>
+      <h1 class="text-4xl font-bold text-strong mt-2">Delivery addresses</h1>
+      <p class="text-base text-muted mt-2">Choose where your orders arrive and manage your default address.</p>
+
+      <div class="flex gap-8 mt-6">
+        <aside class="card rounded-2xl w-sidebar h-[520px] p-6 shrink-0">
+          <p class="text-xs font-bold text-label uppercase">My account</p>
+          <p class="mt-5 text-base text-nav-body">Overview</p>
+          <p class="mt-5 text-base text-nav-body">Account information</p>
+          <div class="flex items-center h-[46px] px-3 mt-3 rounded-md bg-nav-on">
+            <span class="font-bold text-nav-on">Delivery addresses</span>
+          </div>
+        </aside>
+        <div class="flex-1 min-w-0">
+          <div class="rounded-xl bg-banner border-banner p-5">
+            <p class="text-[14px] font-bold text-banner">Address snapshots stay frozen</p>
+            <p class="text-sm text-banner-sub mt-1">Previous orders keep their original delivery snapshot.</p>
+          </div>
+          <div class="flex gap-6 mt-6">
+            <article class="card rounded-2xl w-80 h-[224px] p-6">
+              <h2 class="text-lg font-bold text-strong">Home</h2>
+              <p class="text-sm text-nav-body mt-4">Camille Bernard</p>
+              <p class="text-sm text-muted mt-2">18 rue des Martyrs</p>
+              <p class="text-sm text-muted">75009 Paris · France</p>
+            </article>
+            <article class="card rounded-2xl w-80 h-[224px] p-6">
+              <h2 class="text-lg font-bold text-strong">Office</h2>
+              <p class="text-sm text-nav-body mt-4">Camille Bernard</p>
+              <p class="text-sm text-muted mt-2">24 avenue Jean Jaurès</p>
+              <p class="text-sm text-muted">69007 Lyon · France</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute inset-0 z-20 bg-scrim"></div>
+    <div class="absolute z-30 left-0 right-0 top-0 bottom-0 flex items-start justify-center pt-8 pointer-events-none">
+      <section class="card rounded-[20px] shadow-2xl w-[720px] h-[860px] p-8 flex flex-col pointer-events-none">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-2xl font-bold text-strong">Add delivery address</h2>
+            <p class="text-sm text-muted mt-1">Previous orders keep their original delivery snapshot.</p>
+          </div>
+          <span class="flex items-center justify-center size-9 rounded-full bg-close text-nav-body text-[20px]">×</span>
+        </div>
+        <div class="border-t-soft mt-5"></div>
+        <p class="text-xs font-bold text-nav-body mt-5">Full name</p>
+        <div class="border-input rounded h-12 px-4 flex items-center mt-2 text-[14px] text-nav-body">Camille Bernard</div>
+        <p class="text-xs font-bold text-nav-body mt-4">Address line 1</p>
+        <div class="border-input rounded h-12 px-4 flex items-center mt-2 text-[14px] text-nav-body">18 rue des Martyrs</div>
+        <p class="text-xs font-bold text-nav-body mt-4">Address line 2 <span class="font-normal text-label">(optional)</span></p>
+        <div class="border-input rounded h-12 px-4 flex items-center mt-2 text-[14px] text-placeholder">Apartment, floor, access code</div>
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div>
+            <p class="text-xs font-bold text-nav-body">City</p>
+            <div class="border-input rounded h-12 px-4 flex items-center mt-2 text-[14px] text-nav-body">Paris</div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-nav-body">Postal code</p>
+            <div class="border-input rounded h-12 px-4 flex items-center mt-2 text-[14px] text-nav-body">75009</div>
+          </div>
+        </div>
+        <p class="text-xs font-bold text-nav-body mt-4">Country</p>
+        <div class="bg-field-muted border rounded h-12 px-4 flex items-center mt-2 text-[14px] font-medium text-muted">France</div>
+        <p class="text-[11px] text-label mt-2">Country is fixed to France and is not selectable.</p>
+        <div class="flex items-center gap-3 mt-6">
+          <span class="inline-flex items-center w-10 h-6 rounded-full bg-accent justify-end px-1">
+            <span class="size-[18px] rounded-full bg-white"></span>
+          </span>
+          <span class="text-[14px] font-medium text-nav-body">Use as my default address</span>
+        </div>
+        <div class="mt-auto border-t-soft pt-6 flex justify-end gap-3">
+          <span class="inline-flex items-center justify-center w-28 h-12 rounded-md border-input font-bold text-[14px] text-nav-body">Cancel</span>
+          <span class="inline-flex items-center justify-center w-32 h-12 rounded-md bg-accent text-white font-bold text-[14px]">Save address</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

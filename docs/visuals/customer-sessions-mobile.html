@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Active sessions account page - mobile</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-mobile bg-page-2 flex flex-col overflow-hidden relative" aria-label="Active sessions mobile">
+    <header class="topbar h-16 px-4 shrink-0 border-b-nav">
+      <p class="text-[21px] font-extrabold text-primary">MyCatalog</p>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="flex items-center justify-center size-8 rounded-full bg-avatar text-primary font-extrabold text-[10px]">AM</span>
+        <span class="font-bold text-xs">Cart · 2</span>
+      </div>
+    </header>
+
+    <div class="flex-1 min-h-0 overflow-hidden px-4 pt-3 pb-12">
+      <p class="text-[10px] text-muted">Home / My account</p>
+      <h1 class="text-[25px] font-extrabold mt-1">Active sessions</h1>
+      <p class="text-[11px] text-muted mt-1">Review and revoke access you do not recognize.</p>
+
+      <div class="card rounded-md h-[42px] px-4 mt-3 flex items-center justify-between">
+        <span class="text-[11px] font-bold">My account · Active sessions</span>
+        <span class="text-primary text-lg">⌄</span>
+      </div>
+
+      <section class="bg-forest rounded-xl mt-4 p-4 text-white">
+        <p class="text-xs font-bold">Current session</p>
+        <p class="text-[10px] text-on-forest mt-1">It has no Revoke action. Use Log out in account</p>
+        <p class="text-[10px] text-on-forest">navigation to end it.</p>
+      </section>
+
+      <article class="card rounded-xl mt-4 p-3 h-[150px]">
+        <div class="flex gap-3">
+          <div class="size-10 rounded-md bg-icon-soft shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-[11px] font-bold">Desktop · Chrome 129 · Windows 11</p>
+              <span class="inline-flex items-center h-[22px] px-2 rounded-full bg-current text-primary text-[9px] font-bold shrink-0">CURRENT</span>
+            </div>
+            <p class="text-[9px] mt-2"><span class="font-bold text-muted uppercase">Started at</span> <span class="text-[11px] ml-2">10 Oct, 08:42</span></p>
+            <p class="text-[9px] mt-1"><span class="font-bold text-muted uppercase">Last seen</span> <span class="text-[11px] ml-2">Now</span></p>
+            <p class="text-[9px] mt-1"><span class="font-bold text-muted uppercase">IP address</span> <span class="text-[11px] ml-2">192.0.2.10</span></p>
+            <p class="text-[9px] text-muted mt-2">Language en-GB · Timezone UTC+2</p>
+          </div>
+        </div>
+        <p class="text-[9px] text-muted text-right mt-1">Use Log out to end</p>
+      </article>
+
+      <article class="card rounded-xl mt-3 p-3 h-[150px] relative">
+        <div class="flex gap-3">
+          <div class="size-10 rounded-md bg-thumb shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <p class="text-[11px] font-bold">Mobile · Safari 18 · iOS 18</p>
+            <p class="text-[9px] mt-2"><span class="font-bold text-muted uppercase">Started at</span> <span class="text-[11px] ml-2">08 Oct, 19:14</span></p>
+            <p class="text-[9px] mt-1"><span class="font-bold text-muted uppercase">Last seen</span> <span class="text-[11px] ml-2">12 Oct, 21:08</span></p>
+            <p class="text-[9px] mt-1"><span class="font-bold text-muted uppercase">IP address</span> <span class="text-[11px] ml-2">198.51.100.24</span></p>
+            <p class="text-[9px] text-muted mt-2">Language en-GB · Timezone UTC+2</p>
+          </div>
+        </div>
+        <span class="absolute right-3 bottom-3 inline-flex items-center justify-center w-20 h-8 rounded border-logout text-logout font-bold text-[11px]">Revoke</span>
+      </article>
+
+      <article class="card rounded-xl mt-3 p-3 h-[150px] relative">
+        <div class="flex gap-3">
+          <div class="size-10 rounded-md bg-laptop shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <p class="text-[11px] font-bold">Laptop · Firefox 131 · macOS 15</p>
+            <p class="text-[9px] mt-2"><span class="font-bold text-muted uppercase">Started at</span> <span class="text-[11px] ml-2">03 Oct, 09:05</span></p>
+            <p class="text-[9px] mt-1"><span class="font-bold text-muted uppercase">Last seen</span> <span class="text-[11px] ml-2">11 Oct, 17:36</span></p>
+            <p class="text-[9px] mt-1"><span class="font-bold text-muted uppercase">IP address</span> <span class="text-[11px] ml-2">203.0.113.42</span></p>
+            <p class="text-[9px] text-muted mt-2">Language en-GB · Timezone UTC+2</p>
+          </div>
+        </div>
+        <span class="absolute right-3 bottom-3 inline-flex items-center justify-center w-20 h-8 rounded border-logout text-logout font-bold text-[11px]">Revoke</span>
+      </article>
+    </div>
+
+    <nav class="absolute bottom-0 left-0 right-0 h-12 bg-white flex items-center justify-around text-[9px] font-bold px-2" aria-label="Account">
+      <span>Account information</span>
+      <span>Addresses</span>
+      <span class="text-primary">Active sessions</span>
+      <span>My orders</span>
+      <span class="text-logout">Log out</span>
+    </nav>
+  </main>
+</body>
+</html>

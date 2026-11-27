@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account information — mobile</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-mobile bg-page-3 flex flex-col overflow-hidden relative" aria-label="Account information mobile">
+    <header class="topbar h-[68px] px-4 shrink-0 border-b-nav">
+      <p class="text-[21px] font-bold text-logo">MyCatalog</p>
+      <span class="ml-auto font-medium text-xs text-nav-body">Search</span>
+      <span class="font-medium text-xs text-nav-body ml-3">Cart · 2</span>
+    </header>
+
+    <div class="flex-1 min-h-0 px-4 pt-4 pb-10">
+      <p class="text-[11px] font-bold text-account-kicker uppercase">My account</p>
+      <h1 class="text-[27px] font-bold text-strong mt-1">Account information</h1>
+      <p class="text-xs text-muted mt-1">Personal details and security in one place.</p>
+
+      <div class="card rounded-md h-11 px-4 mt-4 flex items-center justify-between">
+        <span class="text-sm font-medium text-nav-body">Account navigation</span>
+        <span class="text-[16px] text-nav-body">⌄</span>
+      </div>
+
+      <section class="card rounded-xl mt-4 p-5">
+        <h2 class="text-lg font-bold text-strong">Personal information</h2>
+        <p class="text-[10px] text-muted mt-1">Used for your account and order communications.</p>
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <div>
+            <p class="text-[10px] font-bold text-nav-body">First name</p>
+            <div class="border-input rounded h-9 px-3 flex items-center mt-1 text-xs text-nav-body">Camille</div>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-nav-body">Last name</p>
+            <div class="border-input rounded h-9 px-3 flex items-center mt-1 text-xs text-nav-body">Bernard</div>
+          </div>
+        </div>
+        <p class="text-[10px] font-bold text-nav-body mt-3">Email address</p>
+        <div class="border-input rounded h-9 px-3 flex items-center mt-1 text-xs text-nav-body">camille.bernard@example.fr</div>
+        <p class="text-[9px] text-label mt-2">Must be unique · Changes apply immediately.</p>
+        <p class="text-[9px] text-label">Existing sale-order email snapshots stay unchanged.</p>
+        <p class="text-[10px] font-bold text-nav-body mt-3">Current password to save account information</p>
+        <div class="border-input rounded h-9 px-3 flex items-center justify-between mt-1">
+          <span class="text-[15px] tracking-[2px] text-nav-body">••••••••••</span>
+          <span class="text-[10px] font-bold text-primary">Show</span>
+        </div>
+        <span class="flex items-center justify-center w-full h-[30px] rounded bg-accent text-white font-bold text-[11px] mt-3">Save account information</span>
+      </section>
+
+      <section class="card rounded-xl mt-4 p-5">
+        <h2 class="text-lg font-bold text-strong">Change password</h2>
+        <p class="text-[9px] text-muted mt-1">Current password is required to change password.</p>
+        <p class="text-[10px] font-bold text-nav-body mt-3">Current password</p>
+        <div class="border-input rounded h-8 px-3 flex items-center justify-between mt-1">
+          <span class="text-[14px] tracking-[2px] text-nav-body">••••••••••</span>
+          <span class="text-[10px] font-bold text-primary">Show</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <div>
+            <p class="text-[10px] font-bold text-nav-body">New password</p>
+            <div class="border-input rounded h-[30px] px-3 flex items-center mt-1 text-[14px] tracking-[2px] text-nav-body">••••••••</div>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-nav-body">Confirm password</p>
+            <div class="border-input rounded h-[30px] px-3 flex items-center mt-1 text-[14px] tracking-[2px] text-nav-body">••••••••</div>
+          </div>
+        </div>
+        <span class="flex items-center justify-center w-full h-[30px] rounded bg-accent text-white font-bold text-[11px] mt-3">Update password</span>
+      </section>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0 h-8 bg-white flex justify-center items-end pb-2">
+      <span class="w-[74px] h-1 rounded-full bg-home-bar"></span>
+    </div>
+  </main>
+</body>
+</html>

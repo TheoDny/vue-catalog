@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loading and empty patterns</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas px-16 py-8" aria-label="Loading and empty patterns">
+  <h1 class="m-0 text-3xl font-bold text-strong">Loading and empty patterns</h1>
+  <p class="m-0 mt-2 text-[14px] text-muted">Neutral states preserve the page structure and always explain the next useful action.</p>
+  <div class="grid grid-cols-3 gap-4 mt-6">
+    <section class="col-span-2 card rounded-xl p-6">
+      <h2 class="m-0 text-xl font-bold">Catalog loading</h2>
+      <p class="m-0 mt-2 text-sm text-muted">The navigation and result structure remain stable while data is requested.</p>
+      <div class="flex gap-4 mt-5">
+        <div class="w-48 h-56 rounded-md bg-skel-2"></div>
+        <div class="grow grid grid-cols-3 gap-4">
+          <div><div class="h-36 rounded-md bg-skel"></div><div class="h-3 w-28 mt-3 rounded-full bg-skel-3"></div><div class="h-4 w-36 mt-3 rounded-full bg-skel-3"></div></div>
+          <div><div class="h-36 rounded-md bg-skel"></div><div class="h-3 w-28 mt-3 rounded-full bg-skel-3"></div><div class="h-4 w-36 mt-3 rounded-full bg-skel-3"></div></div>
+          <div><div class="h-36 rounded-md bg-skel"></div><div class="h-3 w-28 mt-3 rounded-full bg-skel-3"></div><div class="h-4 w-36 mt-3 rounded-full bg-skel-3"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="card rounded-xl p-8 flex flex-col items-center text-center">
+      <span class="avatar size-20 bg-ok"></span>
+      <h2 class="m-0 mt-5 text-xl font-bold">Your cart is empty</h2>
+      <p class="m-0 mt-2 text-sm text-muted">Browse the catalog to find products.</p>
+      <span class="mt-5 h-10 px-5 flex items-center rounded bg-primary text-white text-[14px] font-medium">Browse catalog</span>
+    </section>
+  </div>
+  <div class="grid grid-cols-2 gap-4 mt-5">
+    <section class="card rounded-xl p-6">
+      <h2 class="m-0 text-xl font-bold">No current orders</h2>
+      <p class="m-0 mt-2 text-sm text-muted">The empty list keeps its heading and offers a relevant route.</p>
+      <div class="mt-6 pt-8 border-t flex flex-col items-center text-center">
+        <span class="avatar size-16 bg-skel-2 text-2xl text-muted">+</span>
+        <p class="m-0 mt-4 text-base font-bold">No active order yet</p>
+        <p class="m-0 mt-2 text-sm text-muted">Completed orders will remain available in Past orders.</p>
+      </div>
+    </section>
+    <section class="card rounded-xl p-6">
+      <h2 class="m-0 text-xl font-bold">No products match</h2>
+      <p class="m-0 mt-2 text-sm text-muted">Search remains visible and applied filters can be removed.</p>
+      <p class="m-0 mt-5 h-11 px-4 flex items-center rounded-full bg-canvas border text-sm text-muted">wireless kitchen</p>
+      <span class="badge mt-4 h-8 px-4 bg-ok text-primary text-xs font-medium">Grocery ×</span>
+      <span class="mt-6 h-10 px-5 inline-flex items-center rounded card text-[14px] font-medium">Clear all filters</span>
+    </section>
+  </div>
+  <div class="grid grid-cols-4 gap-4 mt-5">
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">No delivery addresses</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">Add an address before payment.</p>
+      <span class="mt-3 h-8 px-3 inline-flex items-center rounded bg-primary text-white text-xs font-bold">Add address</span>
+    </section>
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">No past orders</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">Delivered and cancelled orders will appear here.</p>
+    </section>
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">No stock movements</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">The immutable registry is empty for this filter.</p>
+    </section>
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">No restocks</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">Create a draft from a linked supplier.</p>
+    </section>
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">No linked supplier</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">This product cannot be added to a restock.</p>
+    </section>
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">Our selections is empty</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">Heading stays. Offer a route to the complete catalog.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

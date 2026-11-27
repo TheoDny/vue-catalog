@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyCatalog shipped order detail mobile</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-mobile bg-page-2 flex flex-col overflow-hidden relative" aria-label="MyCatalog shipped order detail mobile">
+    <header class="topbar h-[58px] px-4 shrink-0 border-b-nav">
+      <p class="text-[20px] font-extrabold text-primary">MyCatalog</p>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="flex items-center justify-center w-6 h-6 rounded-full bg-avatar text-primary font-extrabold text-[8px]">AM</span>
+        <span class="font-bold text-[10px]">Cart · 2</span>
+      </div>
+    </header>
+
+    <div class="flex-1 min-h-0 overflow-hidden px-4 pt-3 pb-10">
+      <p class="text-[8px] font-bold text-primary">← Back to my orders</p>
+      <div class="flex items-center justify-between mt-2">
+        <h1 class="text-[21px] font-extrabold">Order MC-260912-184</h1>
+        <span class="inline-flex items-center h-[22px] px-2 rounded-full bg-ship text-ship text-[8px] font-extrabold tracking-pill">SHIPPED</span>
+      </div>
+      <p class="text-[8px] text-muted mt-1">Placed 12 Sep 2026 · Fixed commercial snapshot</p>
+
+      <section class="card rounded-xl mt-3 p-4 h-[118px]">
+        <h2 class="text-[14px] font-bold">Order and delivery progress</h2>
+        <div class="relative mt-4 px-2">
+          <div class="absolute left-2 right-2 top-1/2 h-[3px] bg-progress -translate-y-1/2"></div>
+          <div class="absolute left-2 top-1/2 h-[3px] bg-progress-on -translate-y-1/2" style="width:62%"></div>
+          <div class="relative flex justify-between">
+            <span class="size-3 rounded-full bg-dot-on"></span>
+            <span class="size-3 rounded-full bg-dot-on"></span>
+            <span class="size-3 rounded-full bg-dot-on"></span>
+            <span class="size-3 rounded-full bg-dot-off"></span>
+          </div>
+        </div>
+        <div class="flex justify-between text-[8px] mt-2 px-1">
+          <span>PLACED</span>
+          <span>PREPARING</span>
+          <span class="text-primary font-bold">SHIPPED</span>
+          <span class="text-muted">DELIVERED</span>
+        </div>
+        <div class="flex justify-between text-[8px] text-muted mt-2">
+          <span>PENDING</span>
+          <span>PREPARING</span>
+          <span class="text-primary font-bold">IN_TRANSIT</span>
+          <span>DELIVERED</span>
+        </div>
+        <p class="text-[8px] text-muted mt-1">Sale order and delivery move together · Internal simulated delivery</p>
+      </section>
+
+      <section class="card rounded-xl mt-3 p-4 h-[264px]">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[14px] font-bold">Items and totals</h2>
+          <span class="inline-flex items-center h-5 px-2 rounded-full bg-info-pill text-[8px] text-muted">Immutable snapshot</span>
+        </div>
+        <div class="divide-row mt-2">
+          <div class="flex items-center gap-3 py-2">
+            <div class="size-10 rounded bg-thumb flex items-center justify-center shrink-0"><span class="size-5 rounded-full bg-hazel"></span></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] font-bold">Organic hazelnut spread · 300 g</p>
+              <p class="text-[8px] text-muted">€8.90 TTC · HT €8.09 × 2 · VAT 10%</p>
+            </div>
+            <p class="text-[10px] font-bold">€17.80 TTC</p>
+          </div>
+          <div class="flex items-center gap-3 py-2">
+            <div class="size-10 rounded bg-thumb flex items-center justify-center shrink-0"><span class="w-3 h-6 rounded-sm bg-oat"></span></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] font-bold">Barista oat drink · 1 L</p>
+              <p class="text-[8px] text-muted">€3.45 TTC · HT €3.14 × 4 · VAT 10%</p>
+            </div>
+            <p class="text-[10px] font-bold">€13.80 TTC</p>
+          </div>
+          <div class="flex items-center gap-3 py-2">
+            <div class="size-10 rounded bg-thumb flex items-center justify-center shrink-0"><span class="w-4 h-5 bg-tabs"></span></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] font-bold">Eco dishwasher tablets · 30 pack</p>
+              <p class="text-[8px] text-muted">€17.10 TTC · HT €14.25 × 1 · VAT 20%</p>
+            </div>
+            <p class="text-[10px] font-bold">€17.10 TTC</p>
+          </div>
+        </div>
+        <p class="text-[8px] text-muted text-center mt-2">HT €42.98 · VAT €5.72 · Delivery €0.00</p>
+        <div class="flex items-baseline justify-end gap-4 mt-1">
+          <span class="text-[14px] font-bold">Total TTC</span>
+          <span class="text-base font-extrabold">€48.70</span>
+        </div>
+      </section>
+
+      <section class="card rounded-xl mt-3 p-4 h-[112px]">
+        <h2 class="text-[14px] font-bold">Delivery address &amp; Contact</h2>
+        <p class="text-[10px] font-bold mt-2">Alex Morgan</p>
+        <p class="text-[10px] text-muted mt-1">18 Rue des Fleurs · Building B</p>
+        <p class="text-[10px] text-muted">75011 Paris, France</p>
+        <p class="text-[10px] mt-1">alex.morgan@example.com</p>
+      </section>
+
+      <section class="card rounded-xl mt-3 p-4 h-[122px]">
+        <h2 class="text-[14px] font-bold">Delivery details</h2>
+        <div class="flex gap-3 mt-2">
+          <p class="text-[8px] font-bold text-muted uppercase">Service</p>
+          <p class="text-[10px] font-bold">Internal simulated delivery</p>
+        </div>
+        <div class="flex gap-3 mt-2">
+          <p class="text-[8px] font-bold text-muted uppercase">Latest event</p>
+          <p class="text-[10px] font-bold">IN_TRANSIT · 12 Oct, 17:06</p>
+        </div>
+        <p class="text-[8px] text-muted mt-2">Cancellation is unavailable after the PREPARING step has started.</p>
+      </section>
+    </div>
+
+    <nav class="absolute bottom-0 left-0 right-0 h-9 bg-white flex items-center justify-around text-[10px] font-bold px-2" aria-label="Account">
+      <span>Overview</span>
+      <span>Information</span>
+      <span>Addresses</span>
+      <span>Active sessions</span>
+      <span class="text-primary font-extrabold">My orders</span>
+    </nav>
+  </main>
+</body>
+</html>

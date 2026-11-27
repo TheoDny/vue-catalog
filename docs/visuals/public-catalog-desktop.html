@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyCatalog product catalog on desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-desktop">
+    <div class="h-[34px]"></div>
+    <header class="topbar h-[78px] px-16 gap-8">
+      <p class="text-[25px] font-bold shrink-0">MyCatalog</p>
+      <div class="flex items-center gap-3 w-search h-[42px] ml-search rounded-full bg-search border px-5 text-xs text-muted">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="5.5" stroke="#667a74" stroke-width="2" />
+          <path d="M11 11l3 3" stroke="#667a74" stroke-width="2" />
+        </svg>
+        Search products and brands
+      </div>
+      <div class="ml-auto flex items-center gap-6">
+        <span class="text-sm">Account</span>
+        <span class="w-cart h-10 rounded-full bg-soft flex items-center justify-center font-bold text-sm">Cart · 2</span>
+      </div>
+    </header>
+    <nav class="dept-nav h-12 px-16">
+      <span>Grocery</span>
+      <span>Home &amp; Kitchen</span>
+      <span>Electronics</span>
+      <span class="ml-auto">Browse all</span>
+    </nav>
+
+    <div class="px-16 pt-6 flex items-end justify-between">
+      <div>
+        <h1 class="text-[30px] font-bold">Catalog</h1>
+        <p class="text-muted text-sm mt-1">Explore useful products for everyday life</p>
+      </div>
+      <div class="flex flex-col items-end gap-1">
+        <div class="flex gap-3">
+          <div class="w-[300px] h-11 rounded-md bg-white border px-5 flex items-center text-xs text-muted">Search within catalog</div>
+          <div class="w-[172px] h-11 rounded-md bg-white border px-4 flex items-center justify-between font-bold text-xs">Sort: Name A-Z <span aria-hidden="true">▾</span></div>
+        </div>
+        <p class="text-muted text-[10px]">Name A-Z · Name Z-A · Price ascending · Price descending</p>
+      </div>
+    </div>
+
+    <div class="px-16 mt-4 grid grid-cols-[266px_1fr] gap-8">
+      <aside class="card rounded-2xl h-[670px] p-5">
+        <h2 class="text-lg font-bold">Categories</h2>
+        <p class="font-bold text-xs mt-3">All products</p>
+        <div class="bg-chip rounded-md p-3 mt-3 space-y-3 text-xs">
+          <p class="font-bold">▾ Home &amp; Kitchen</p>
+          <p class="font-bold pl-4">▾ Kitchen</p>
+          <p class="bg-white rounded px-3 py-2 font-bold ml-6">Cookware</p>
+          <p class="pl-6">Food storage</p>
+          <p class="pl-6">Tableware</p>
+        </div>
+        <p class="text-xs mt-4">› Grocery</p>
+        <p class="text-xs mt-3">› Electronics</p>
+        <hr class="border-0 border-t mt-4">
+        <h3 class="font-bold text-[14px] mt-4">Brand</h3>
+        <div class="relative border rounded mt-2 p-2 h-[94px]">
+          <label class="flex items-center gap-2 text-xs py-1"><span class="checkbox"></span> Hearth</label>
+          <label class="flex items-center gap-2 text-xs py-1"><span class="checkbox"></span> Ember</label>
+          <label class="flex items-center gap-2 text-xs py-1"><span class="checkbox"></span> Nomad</label>
+          <span class="absolute right-2 top-2 w-[5px] h-[76px] rounded-full bg-soft-2"></span>
+          <span class="absolute right-2 top-3 w-[5px] h-7 rounded-full bg-muted"></span>
+        </div>
+        <h3 class="font-bold text-[14px] mt-4">Availability</h3>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 mt-2 text-xs">
+          <label class="flex items-center gap-2">
+            <span class="checkbox-on"><svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true"><path d="M1 4l2 2 4-4" stroke="#fff" stroke-width="1.5"/></svg></span>
+            In stock
+          </label>
+        </div>
+        <p class="text-[10px] text-muted mt-2">One choice only. Out-of-stock products stay listed unless this filter is on.</p>
+        <hr class="border-0 border-t mt-4">
+        <h3 class="font-bold text-[14px] mt-3">Price</h3>
+        <div class="flex gap-3 mt-2">
+          <div class="flex-1 h-[34px] rounded border bg-white px-3 flex items-center text-xs text-muted">Min €</div>
+          <div class="flex-1 h-[34px] rounded border bg-white px-3 flex items-center text-xs text-muted">Max €</div>
+        </div>
+        <span class="mt-4 h-8 rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center">Apply filters</span>
+        <span class="mt-2 h-8 rounded-full bg-white border text-[11px] font-bold flex items-center justify-center">Clear all filters</span>
+        <p class="text-[10px] text-muted mt-2">Clear all filters keeps the current search term.</p>
+      </aside>
+
+      <section>
+        <div class="flex items-center gap-3">
+          <h2 class="text-[14px] font-bold">Cookware</h2>
+          <span class="text-muted text-xs">72 products</span>
+          <span class="ml-auto h-[34px] px-4 rounded-full bg-chip text-[11px] font-bold flex items-center">Home &amp; Kitchen / Kitchen / Cookware ×</span>
+        </div>
+        <div class="grid grid-cols-4 gap-5 mt-4">
+          <article class="card shadow rounded-xl h-[278px] p-3 flex flex-col">
+            <div class="thumb h-[122px] rounded-md bg-thumb-bowl">
+              <svg viewBox="374 338 212 122" aria-hidden="true">
+                <path d="M426 363h108v65c0 18-14 24-30 24h-48c-16 0-30-6-30-24z" fill="#78998c" />
+                <path d="M534 378h13c24 0 24 35 0 35h-13" fill="none" stroke="#78998c" stroke-width="8" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase text-muted mt-2">Hearth</p>
+            <h3 class="text-[14px] font-bold mt-1">Stoneware mixing bowl</h3>
+            <p class="text-lg font-bold mt-2">€24.00 <span class="text-[10px] font-normal text-muted">TTC</span></p>
+            <span class="mt-auto h-[38px] rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center">Add to cart</span>
+          </article>
+          <article class="card shadow rounded-xl h-[278px] p-3 flex flex-col">
+            <div class="thumb h-[122px] rounded-md bg-thumb-pot">
+              <svg viewBox="630 338 212 122" aria-hidden="true">
+                <ellipse cx="736" cy="424" rx="73" ry="17" fill="#d8c1a5" />
+                <path d="M680 365h112l-13 64h-86z" fill="#c7774d" />
+                <path d="M701 365c4-22 66-22 70 0" fill="none" stroke="#865137" stroke-width="6" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase text-muted mt-2">Ember</p>
+            <h3 class="text-[14px] font-bold mt-1">Enamel casserole pot</h3>
+            <p class="text-lg font-bold mt-2 flex justify-between items-baseline">€64.00 <span class="text-[10px] font-normal text-muted">TTC</span> <span class="text-[10px] font-bold text-warn">Only 3 left</span></p>
+            <span class="mt-auto h-[38px] rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center">Add to cart</span>
+          </article>
+          <article class="card shadow rounded-xl h-[278px] p-3 flex flex-col">
+            <div class="thumb h-[122px] rounded-md bg-thumb-lunch">
+              <svg viewBox="886 338 212 122" aria-hidden="true">
+                <path d="M931 390h122v43c0 12-10 19-22 19h-78c-12 0-22-7-22-19z" fill="#66808c" />
+                <path d="M947 390c3-25 87-25 90 0" fill="none" stroke="#405c68" stroke-width="7" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase text-muted mt-2">Nomad</p>
+            <h3 class="text-[14px] font-bold mt-1">Stainless lunch box</h3>
+            <p class="text-lg font-bold mt-2">€29.50 <span class="text-[10px] font-normal text-muted">TTC</span></p>
+            <span class="mt-auto h-[38px] rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center">Add to cart</span>
+          </article>
+          <article class="card shadow rounded-xl h-[278px] p-3 flex flex-col">
+            <div class="thumb h-[122px] rounded-md bg-thumb-oak">
+              <svg viewBox="1142 338 222 122" aria-hidden="true">
+                <circle cx="1253" cy="399" r="50" fill="#d5cabd" />
+                <circle cx="1253" cy="399" r="32" fill="#eeeae4" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase text-muted mt-2">Mora</p>
+            <h3 class="text-[14px] font-bold mt-1">Oak serving board</h3>
+            <p class="text-lg font-bold mt-2 flex justify-between items-baseline">€38.00 <span class="text-[10px] font-normal text-muted">TTC</span> <span class="text-[10px] font-bold text-danger">Out of stock</span></p>
+            <span class="mt-auto h-[38px] rounded-full bg-unavailable text-muted text-[11px] font-bold flex items-center justify-center">Out of stock</span>
+          </article>
+          <article class="card shadow rounded-xl h-[248px] p-3 flex flex-col">
+            <div class="thumb h-[102px] rounded-md bg-thumb-kindred">
+              <svg viewBox="374 636 212 102" aria-hidden="true">
+                <path d="M437 660h86v66h-86z" fill="#c7a77d" />
+                <circle cx="480" cy="693" r="20" fill="#efe1c8" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase text-muted mt-2">Kindred</p>
+            <h3 class="text-[14px] font-bold mt-1">Bamboo utensil set</h3>
+            <p class="text-lg font-bold mt-2">€18.90 <span class="text-[10px] font-normal text-muted">TTC</span></p>
+            <span class="mt-auto h-[34px] rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center">Add to cart</span>
+          </article>
+          <article class="card shadow rounded-xl h-[248px] p-3 flex flex-col">
+            <div class="thumb h-[102px] rounded-md bg-thumb-glass">
+              <svg viewBox="630 636 212 102" aria-hidden="true">
+                <rect x="687" y="655" width="98" height="69" rx="12" fill="#9ab1a7" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase text-muted mt-2">Hearth</p>
+            <h3 class="text-[14px] font-bold mt-1">Glass storage trio</h3>
+            <p class="text-lg font-bold mt-2">€32.00 <span class="text-[10px] font-normal text-muted">TTC</span></p>
+            <span class="mt-auto h-[34px] rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center">Add to cart</span>
+          </article>
+          <article class="card shadow rounded-xl h-[248px] p-3 flex flex-col">
+            <div class="thumb h-[102px] rounded-md bg-thumb-beech">
+              <svg viewBox="886 636 212 102" aria-hidden="true">
+                <path d="M949 658h86v66h-86z" fill="#d29063" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase text-muted mt-2">Ember</p>
+            <h3 class="text-[14px] font-bold mt-1">Beech chopping board</h3>
+            <p class="text-lg font-bold mt-2">€27.00 <span class="text-[10px] font-normal text-muted">TTC</span></p>
+            <span class="mt-auto h-[34px] rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center">Add to cart</span>
+          </article>
+          <article class="card shadow rounded-xl h-[248px] p-3 flex flex-col">
+            <div class="thumb h-[102px] rounded-md bg-thumb-mug">
+              <svg viewBox="1142 636 222 102" aria-hidden="true">
+                <path d="M1211 657h84v65h-84z" fill="#657e90" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase text-muted mt-2">Nomad</p>
+            <h3 class="text-[14px] font-bold mt-1">Insulated travel mug</h3>
+            <p class="text-lg font-bold mt-2">€25.00 <span class="text-[10px] font-normal text-muted">TTC</span></p>
+            <span class="mt-auto h-[34px] rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center">Add to cart</span>
+          </article>
+        </div>
+        <div class="flex items-center mt-6">
+          <span class="text-muted text-xs">Showing 1–24 of 72</span>
+          <div class="ml-auto flex gap-2">
+            <span class="w-[52px] h-[38px] rounded border bg-white flex items-center justify-center text-xs">First</span>
+            <span class="w-[42px] h-[38px] rounded border bg-white flex items-center justify-center text-xs">‹</span>
+            <span class="w-[42px] h-[38px] rounded bg-ink text-white flex items-center justify-center text-xs">1</span>
+            <span class="w-[42px] h-[38px] rounded border bg-white flex items-center justify-center text-xs">2</span>
+            <span class="w-[42px] h-[38px] rounded border bg-white flex items-center justify-center text-xs">3</span>
+            <span class="w-[66px] h-[38px] rounded border bg-white flex items-center justify-center text-xs">Next ›</span>
+            <span class="w-[52px] h-[38px] rounded border bg-white flex items-center justify-center text-xs">Last</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

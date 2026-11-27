@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Supplier decision — staff desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="Supplier decision — staff desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront ↗</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item">Stock</p>
+    <p class="nav-item bg-active text-primary font-bold">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">E</span>
+        <div class="min-w-0 grow"><p class="m-0 text-xs font-bold text-strong truncate">Alex Employee</p><p class="m-0 text-[11px] text-muted">Employee</p></div>
+        <span class="text-muted text-lg font-bold">⌄</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Employee · Account</p>
+    </header>
+    <div class="flex-1 min-h-0 overflow-y-auto px-11 py-6">
+      <h1 class="m-0 text-3xl font-bold text-strong">Supplier decision</h1>
+      <p class="m-0 mt-2 text-[14px] text-muted">Confirm accepted quantities once</p>
+
+      <section class="card rounded-xl p-6 mt-5">
+        <div class="flex items-center gap-3">
+          <h2 class="m-0 text-xl font-bold">RST-2026-0018</h2>
+          <span class="badge h-7 px-3 bg-info text-blue text-xs">SENT</span>
+        </div>
+        <p class="m-0 mt-2 text-sm text-muted">Supplier: Northstar Supply · Sent by Alex Employee · Oct 12, 2026 at 14:18</p>
+        <div class="table-grid grid-cols-4 mt-5 px-4 h-10 bg-canvas rounded-7 text-xs font-bold text-muted">
+          <span>PRODUCT</span><span>ORDERED</span><span>ACCEPTED</span><span>ORDER COMMENT</span>
+        </div>
+        <div class="table-grid grid-cols-4 px-4 py-4 items-center">
+          <div>
+            <p class="m-0 text-[14px] font-bold">Pantry essentials</p>
+            <p class="m-0 text-xs text-muted">SKU DEMO-GRO-01</p>
+          </div>
+          <p class="m-0 text-base font-bold">12</p>
+          <p class="m-0 h-11 w-28 flex items-center justify-center rounded-7 border-primary text-base font-bold">12</p>
+          <p class="m-0 text-xs text-muted">Priority shelf refill</p>
+        </div>
+        <div class="h-px bg-skel"></div>
+        <div class="table-grid grid-cols-4 px-4 py-4 items-center">
+          <div>
+            <p class="m-0 text-[14px] font-bold">Everyday kitchen set</p>
+            <p class="m-0 text-xs text-muted">SKU DEMO-HOM-04</p>
+          </div>
+          <p class="m-0 text-base font-bold">8</p>
+          <p class="m-0 h-11 w-28 flex items-center justify-center rounded-7 border-primary text-base font-bold">4</p>
+          <p class="m-0 text-xs text-muted">No substitution</p>
+        </div>
+        <div class="h-px bg-skel"></div>
+        <div class="table-grid grid-cols-4 px-4 py-4 items-center">
+          <div>
+            <p class="m-0 text-[14px] font-bold">Wireless audio</p>
+            <p class="m-0 text-xs text-muted">SKU DEMO-ELE-02</p>
+          </div>
+          <p class="m-0 text-base font-bold">6</p>
+          <p class="m-0 h-11 w-28 flex items-center justify-center rounded-7 border-primary text-base font-bold">0</p>
+          <p class="m-0 text-xs text-muted">Back order not accepted</p>
+        </div>
+        <div class="flex items-center justify-between mt-4 p-4 rounded-md bg-low border-warn-2">
+          <div>
+            <p class="m-0 text-xs font-bold text-low">COMPUTED OUTCOME</p>
+            <p class="m-0 mt-2 text-lg font-bold">PARTIALLY ACCEPTED</p>
+          </div>
+          <div class="text-right">
+            <p class="m-0 text-[14px] font-bold">16 units will be added to stock</p>
+            <p class="m-0 mt-1 text-xs text-muted">This decision is final and cannot return to Draft.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card rounded-xl p-6 mt-4 flex items-center justify-between">
+        <p class="m-0 text-sm text-muted">Confirm once after checking every accepted quantity. Stock changes only after confirmation.</p>
+        <div class="flex gap-3">
+          <span class="h-11 px-8 flex items-center rounded card text-[14px] font-medium">Back</span>
+          <span class="h-11 px-5 flex items-center rounded bg-primary text-white text-[14px] font-medium">Confirm decision</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

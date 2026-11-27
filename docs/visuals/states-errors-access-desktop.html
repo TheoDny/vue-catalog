@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Errors and access states</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas px-16 py-8" aria-label="Errors and access states">
+  <h1 class="m-0 text-3xl font-bold text-strong">Errors and access states</h1>
+  <p class="m-0 mt-2 text-[14px] text-muted">Blocking states interrupt the normal task, explain why, and provide a safe recovery path.</p>
+  <div class="grid grid-cols-2 gap-4 mt-6">
+    <section class="rounded-2xl p-8 bg-danger-soft border-danger-soft">
+      <p class="m-0 text-[14px] font-bold text-danger">403 · ACCESS DENIED</p>
+      <h2 class="m-0 mt-4 text-3xl font-bold">You cannot open this area</h2>
+      <p class="m-0 mt-3 text-[14px] text-muted">Your current role does not include this capability.</p>
+      <p class="m-0 mt-1 text-[14px] text-muted">No protected resource data is displayed.</p>
+      <span class="mt-6 h-10 px-5 inline-flex items-center rounded bg-danger-dot text-white text-[14px] font-medium">Go to allowed area</span>
+    </section>
+    <section class="card rounded-2xl p-8">
+      <p class="m-0 text-6xl font-bold text-label">404</p>
+      <h2 class="m-0 mt-2 text-3xl font-bold">This page cannot be found</h2>
+      <p class="m-0 mt-3 text-[14px] text-muted">The address may be invalid, expired, or no longer available.</p>
+      <div class="flex gap-3 mt-6">
+        <span class="h-10 px-5 flex items-center rounded bg-primary text-white text-[14px] font-medium">Return home</span>
+        <span class="h-10 px-5 flex items-center rounded card text-[14px] font-medium">Open catalog</span>
+      </div>
+    </section>
+  </div>
+  <div class="grid grid-cols-3 gap-4 mt-5">
+    <section class="card rounded-xl p-8 flex flex-col items-center text-center">
+      <span class="avatar size-16 bg-low text-2xl text-low">!</span>
+      <h2 class="m-0 mt-5 text-xl font-bold">Session expired</h2>
+      <p class="m-0 mt-2 text-sm text-muted">Log in again to continue safely.</p>
+      <span class="mt-6 h-10 px-6 flex items-center rounded bg-primary text-white text-[14px] font-medium">Go to login</span>
+    </section>
+    <section class="card rounded-xl p-6">
+      <div class="p-4 rounded-md bg-low">
+        <p class="m-0 text-sm font-bold text-low">DATA CHANGED</p>
+        <p class="m-0 mt-1 text-xs text-muted">Refresh before submitting again.</p>
+      </div>
+      <h2 class="m-0 mt-5 text-xl font-bold">Your changes conflict</h2>
+      <p class="m-0 mt-2 text-sm text-muted">Stock or resource state changed since this page loaded.</p>
+      <div class="flex gap-3 mt-6">
+        <span class="h-10 px-4 flex items-center rounded bg-primary text-white text-[14px] font-medium">Refresh data</span>
+        <span class="h-10 px-4 flex items-center rounded card text-[14px] font-medium">Cancel</span>
+      </div>
+    </section>
+    <section class="card rounded-xl p-8 flex flex-col items-center text-center">
+      <span class="avatar size-16 bg-info text-2xl text-blue">+</span>
+      <h2 class="m-0 mt-5 text-xl font-bold">Unable to load this page</h2>
+      <p class="m-0 mt-2 text-sm text-muted">Your existing data was not changed.</p>
+      <span class="mt-6 h-10 px-6 flex items-center rounded card border-blue text-[14px] font-medium text-blue">Try again</span>
+    </section>
+  </div>
+  <div class="grid grid-cols-4 gap-4 mt-5">
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">Hidden product</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">Storefront URL for a hidden product returns not found. No product data is shown.</p>
+    </section>
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">Unknown PREORDER token</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">Expired or unknown unpaid Guest PREORDER token shows not found.</p>
+    </section>
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">Expired invitation</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">The 7-day invitation link is invalid. Request a resend from a Manager or Admin.</p>
+    </section>
+    <section class="card rounded-xl p-4">
+      <h2 class="m-0 text-sm font-bold">Expired password-reset link</h2>
+      <p class="m-0 mt-2 text-[11px] text-muted">The 5-minute reset link was used or expired. Request a new link.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

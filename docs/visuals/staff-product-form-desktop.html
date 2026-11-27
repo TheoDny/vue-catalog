@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Edit product — staff desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="Edit product — staff desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront ↗</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item">Stock</p>
+    <p class="nav-item">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item bg-active text-primary font-bold">Products</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">E</span>
+        <div class="min-w-0 grow">
+          <p class="m-0 text-xs font-bold text-strong truncate">Alex Employee</p>
+          <p class="m-0 text-[11px] text-muted">Employee</p>
+        </div>
+        <span class="text-muted text-lg font-bold">⌄</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Employee · Account</p>
+    </header>
+    <div class="flex-1 min-h-0 overflow-y-auto px-11 py-5">
+      <div class="flex items-start justify-between">
+        <div>
+          <h1 class="m-0 text-3xl font-bold text-strong">Edit product</h1>
+          <p class="m-0 mt-2 text-sm text-muted">Organic Oat Drink 1 L · Employee and higher roles can edit</p>
+          <p class="m-0 mt-2 text-[11px] text-muted">Create vs edit: create starts hidden with stock 0 and an editable SKU. Edit keeps SKU immutable, stock read-only, and lets staff publish or unpublish.</p>
+        </div>
+        <div class="flex gap-3">
+          <span class="h-10 px-5 flex items-center rounded card text-sm font-bold text-ink-soft">Cancel</span>
+          <span class="h-10 px-5 flex items-center rounded bg-primary text-white text-sm font-bold">Save changes</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-5 gap-4 mt-5">
+        <section class="col-span-3 card rounded-lg p-5">
+          <h2 class="m-0 text-lg font-bold">Product details</h2>
+          <p class="m-0 mt-4 text-[10px] font-bold text-ink-soft">NAME *</p>
+          <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-sm">Organic Oat Drink 1 L</p>
+          <div class="grid grid-cols-3 gap-3 mt-4">
+            <div>
+              <p class="m-0 text-[10px] font-bold text-ink-soft">BRAND</p>
+              <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-sm">North Field</p>
+            </div>
+            <div>
+              <p class="m-0 text-[10px] font-bold text-ink-soft">TTC PRICE *</p>
+              <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-sm">€ 3.49</p>
+              <p class="m-0 mt-1 text-[10px] text-muted">Must be greater than €0.</p>
+            </div>
+            <div>
+              <p class="m-0 text-[10px] font-bold text-ink-soft">ACTIVE VAT *</p>
+              <p class="m-0 mt-2 h-10 px-3 flex items-center rounded-7 card text-sm">5.5%  ▾</p>
+            </div>
+          </div>
+          <p class="m-0 mt-4 text-[10px] font-bold text-ink-soft">CATEGORY *</p>
+          <p class="m-0 mt-2 h-10 px-3 flex items-center justify-between rounded-7 card text-sm">Grocery › Drinks › Plant-based <span class="text-muted">▾</span></p>
+          <p class="m-0 mt-2 text-[10px] text-muted">Choose exactly one level-3 leaf category.</p>
+          <div class="flex items-center justify-between mt-4">
+            <p class="m-0 text-[10px] font-bold text-ink-soft">DESCRIPTION *</p>
+            <p class="m-0 text-[10px] text-muted">TipTap</p>
+          </div>
+          <div class="mt-2 card rounded-7 overflow-hidden">
+            <div class="flex gap-3 px-3 py-2 border-b bg-canvas text-xs font-bold">
+              <span>B</span><span class="font-normal">I</span><span class="font-normal">H2</span><span class="font-normal">•</span><span class="font-normal">1.</span><span class="text-primary">Link</span>
+            </div>
+            <div class="px-3 py-3 text-xs space-y-2">
+              <p class="m-0">Creamy organic oat drink for coffee, cereal, and cooking.</p>
+              <p class="m-0 font-bold">Barista-friendly</p>
+              <p class="m-0">Steams cleanly and keeps a stable foam.</p>
+            </div>
+          </div>
+          <p class="m-0 mt-2 text-[10px] text-slate">118 / 1000 plain-text characters</p>
+        </section>
+
+        <section class="col-span-2 space-y-4">
+          <div class="card rounded-lg p-5">
+            <h2 class="m-0 text-lg font-bold">Catalog &amp; stock</h2>
+            <p class="m-0 mt-4 text-[10px] font-bold text-muted">EXACT STOCK · READ-ONLY</p>
+            <p class="m-0 mt-2 text-3xl font-bold">24 units</p>
+            <p class="m-0 mt-2 text-[10px] text-muted">Stock changes only through restocks and sales.</p>
+            <p class="m-0 mt-5 text-[11px] font-bold text-ink-soft">CATALOG VISIBILITY</p>
+            <p class="m-0 mt-3 text-sm font-bold">Visible in catalog</p>
+            <p class="m-0 mt-3 text-[11px] font-bold text-primary">Visibility requirement met</p>
+            <p class="m-0 mt-1 text-[10px] text-sage">At least one image is required when visibility is on.</p>
+            <div class="flex justify-between mt-5">
+              <p class="m-0 text-[10px] font-bold text-muted">PRODUCT ID</p>
+              <p class="m-0 text-[11px] font-bold">PRD-00418</p>
+            </div>
+            <div class="flex justify-between mt-3">
+              <p class="m-0 text-[10px] font-bold text-muted">SKU · REQUIRED / UNIQUE</p>
+              <p class="m-0 text-[11px] font-bold">OAT-1L</p>
+            </div>
+            <p class="m-0 mt-2 text-[10px] text-warn">Immutable after product creation</p>
+            <p class="m-0 mt-1 text-[9px] text-slate">Creation requires an unused SKU; edit view is read-only.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="card rounded-lg p-5 mt-4">
+        <div class="flex items-center justify-between">
+          <h2 class="m-0 text-lg font-bold">Product images</h2>
+          <span class="badge h-6 px-3 bg-ok text-primary text-[10px]">2 OF 3</span>
+        </div>
+        <p class="m-0 mt-2 text-[11px] text-muted">Add 0–3 JPEG, PNG, or WebP images. Drag to reorder; the first image is primary.</p>
+        <p class="m-0 mt-1 text-[10px] text-slate">Use a square or landscape source; images are fitted within 1080 × 1080 without cropping.</p>
+        <div class="grid grid-cols-3 gap-4 mt-4">
+          <article class="card rounded-md p-3">
+            <span class="badge h-5 px-2 bg-primary text-white text-[9px]">PRIMARY</span>
+            <div class="h-20 mt-2 rounded bg-ok flex items-center justify-center text-[9px] font-bold">OAT</div>
+            <p class="m-0 mt-2 text-xs font-bold">oat-drink-front.webp</p>
+            <p class="m-0 text-[10px] text-muted">WebP · 1080 × 1080 · 184 KB</p>
+            <p class="m-0 mt-2 text-[10px] font-bold text-ink-soft">Replace</p>
+            <div class="flex justify-between mt-2 text-[10px]">
+              <span class="text-slate">⠿ Drag to reorder</span>
+              <span class="font-bold text-danger">Remove</span>
+            </div>
+          </article>
+          <article class="card rounded-md p-3">
+            <div class="h-20 mt-5 rounded bg-info"></div>
+            <p class="m-0 mt-2 text-xs font-bold">oat-drink-side.png</p>
+            <p class="m-0 text-[10px] text-muted">PNG · 1080 × 810 · 312 KB</p>
+            <p class="m-0 mt-2 text-[10px] font-bold text-ink-soft">Replace</p>
+            <div class="flex justify-between mt-2 text-[10px]">
+              <span class="text-slate">⠿ Drag to reorder</span>
+              <span class="font-bold text-danger">Remove</span>
+            </div>
+          </article>
+          <article class="card rounded-md p-6 flex flex-col items-center justify-center text-center">
+            <p class="m-0 text-2xl font-bold text-primary">＋</p>
+            <p class="m-0 mt-2 text-xs font-bold">Add final image</p>
+            <p class="m-0 mt-1 text-[10px] text-muted">JPEG, PNG, or WebP · one slot remaining</p>
+          </article>
+        </div>
+        <p class="m-0 mt-4 text-[10px] text-sage">✓ Primary image set &nbsp; ✓ Supported formats &nbsp; ✓ Catalog visibility can remain on</p>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

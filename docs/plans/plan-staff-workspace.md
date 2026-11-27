@@ -1,0 +1,104 @@
+# Implementation plan: staff workspace shell, routing, and role gates
+
+Shared chrome for every staff screen. Individual features have their own plans. Prefer **shadcn-vue** (`src/components/ui/`), especially Sidebar, Button, and Sheet — see [plan-global.md](plan-global.md) Visual rules.
+
+---
+
+## Traceability
+
+| Kind | Location |
+| --- | --- |
+| Git | [git-workflow.md](../git-workflow.md) |
+| Spec | §1.2, §2.2–2.4, §4, §19, §21 |
+| API | `GET /me`; 401/403 from any staff route |
+| Visuals | Sidebar on `staff-stock-desktop.html` and other `staff-*` / `manager-*` / `admin-*` mockups; `states-errors-access-desktop.html` |
+
+Default landing after Employee+ login: **Stock list** `/staff/stock` (§1.2, §2.2).
+
+---
+
+## Git branches
+
+Work in **vue-catalog**. Follow [git-workflow.md](../git-workflow.md): update `develop`, create one `feature/<short-name>` branch per change, Conventional Commits on that branch only, merge `--no-ff` into `develop`, then delete the feature branch. Do not start from `master`/`main` and do not reuse a branch for a different change.
+
+| Sub-feature | Branch to create from `develop` |
+| --- | --- |
+| A — Sidebar information architecture | `feature/staff-shell-sidebar` |
+| B — Router guards | `feature/staff-shell-guards` |
+| C — CSRF and session expiry | `feature/staff-shell-csrf-session` |
+| D — Viewport | `feature/staff-shell-viewport` |
+
+Create with `git checkout -b <branch> develop` after `git checkout develop && git pull`.
+
+## Tests (this plan)
+
+Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue Test Utils** for the shell; unit-test Vue Router guards, nav visibility by role, and fetch CSRF helpers. Mock `GET /me`. **Do not** add Playwright, Cypress, or other browser E2E.
+
+---
+
+## Sub-feature A — Sidebar information architecture
+
+Match `staff-stock-desktop.html`:
+
+1. **MyCatalog** / **Staff workspace**.
+2. **Open storefront ↗** — storefront remains browsable (§4) with cart; confirm PREORDER disabled.
+3. **OPERATIONS:** Stock, Restocks, Sale orders.
+4. **CATALOG:** Products; Manager+ also Categories, Suppliers, Homepage.
+5. **ADMIN** (role-gated): Invitations (Manager+), Staff roles (Admin), VAT (Admin; Employee+ may need VAT read-only on product form only).
+6. Footer: avatar, name, role, **Log out**.
+
+Show/hide items with §19. Manager demoted while a Manager page is open: next mutation/GET `403` → redirect to Stock + access-denied state (§2.4, §21).
+
+### Tests
+
+1. Employee: Operations + Products + profile; no Categories/Suppliers/Homepage/Admin.
+2. Manager+: Categories, Suppliers, Homepage, Invitations; no Staff roles / VAT admin.
+3. Admin: full Admin section.
+
+---
+
+## Sub-feature B — Router guards
+
+1. Boot: `GET /me` with cookie.
+2. Unauthenticated staff URL → login with `redirect` back (then Employee+ still land stock if no redirect? If they requested a protected staff URL, return there after login).
+3. Customer hitting `/staff/*` → **You cannot open this area** (`states-errors-access-desktop.html`) + **Go to allowed area** (catalog/account). Do not leak staff data.
+4. Employee hitting Manager+/Admin routes → same 403 page, no resource names/ids from the forbidden payload.
+
+### Tests
+
+1. Unauthenticated `/staff/*` → login with `redirect`.
+2. Customer `/staff/*` → access-denied; no staff payload fields.
+3. Employee on Manager route → 403 page without resource ids.
+
+---
+
+## Sub-feature C — CSRF and session expiry
+
+1. All `POST/PATCH/PUT/DELETE` send `X-Catalog-Request: 1`.
+2. `401` mid-session → **Session expired** card → **Go to login**.
+3. `409` `VERSION_CONFLICT` → **DATA CHANGED** pattern on `states-errors-access-desktop.html`; reload resource.
+
+### Tests
+
+1. Mutating fetch helper always sets `X-Catalog-Request: 1`.
+2. `401` maps to session-expired + login CTA.
+3. `409` `VERSION_CONFLICT` maps to DATA CHANGED.
+
+---
+
+## Sub-feature D — Viewport
+
+Staff mockups are **desktop**. Do not invent a separate mobile staff visual unless later specified; use the same sidebar/content, stacked if needed. Storefront/customer have explicit mobile mockups.
+
+### Tests
+
+1. Shell renders the same nav items when a narrow viewport is mocked; no extra staff-mobile routes.
+
+---
+
+## Done when
+
+- Employee+, Manager+, Admin see the correct nav subset.
+- Forbidden routes never display private order/account/staff fields (§21).
+- Storefront is reachable without mixing shopper confirm into staff identity.
+- Vitest coverage for each sub-feature above passes (no Playwright).

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyCatalog frontend visual catalog</title>
+  <style>
+    :root{font-family:Segoe UI,Arial,sans-serif;color:#17211D;background:#F7F8F7}
+    *{box-sizing:border-box}
+    body{margin:0}
+    header{position:sticky;top:0;z-index:2;padding:20px 28px;background:#fff;border-bottom:1px solid #D8DFDB}
+    h1{margin:0 0 6px;font-size:24px;color:#0B6B4F}
+    p{margin:0;color:#5E6B65}
+    .tools{display:flex;gap:12px;margin-top:16px}
+    input,select{min-height:42px;padding:0 12px;border:1px solid #D8DFDB;border-radius:8px;background:#fff;color:#17211D}
+    input{min-width:280px;flex:1}
+    main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:28px}
+    .mockup{overflow:hidden;border:1px solid #D8DFDB;border-radius:12px;background:#fff}
+    .mockup[hidden]{display:none}
+    a{display:block;color:inherit;text-decoration:none}
+    img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid #D8DFDB;background:#F7F8F7}
+    .meta{display:flex;justify-content:space-between;gap:16px;padding:14px 16px}
+    small{color:#5E6B65}
+    @media(max-width:600px){header{padding:16px}.tools{flex-direction:column}input{min-width:0;width:100%}main{grid-template-columns:1fr;padding:16px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MyCatalog frontend visual catalog</h1>
+    <p>57 repository-local SVG mockups with matching HTML transcriptions (Tailwind-like utilities) · implementation reference</p>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Filter mockups" aria-label="Filter mockups">
+      <select id="group" aria-label="Filter by group">
+        <option value="">All groups</option>
+        <option value="Admin">Admin</option>
+<option value="Authentication">Authentication</option>
+<option value="Customer">Customer</option>
+<option value="Employee">Employee</option>
+<option value="Manager">Manager</option>
+<option value="Shared states">Shared states</option>
+<option value="Storefront">Storefront</option>
+      </select>
+    </div>
+  </header>
+  <main id="catalog">
+    <article class="mockup" data-group="Storefront" data-title="Home — Desktop">
+  <a href="public-home-desktop.html">
+    <img src="public-home-desktop.svg" alt="Home — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Home — Desktop</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Home — Mobile">
+  <a href="public-home-mobile.html">
+    <img src="public-home-mobile.svg" alt="Home — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Home — Mobile</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Catalog — Desktop">
+  <a href="public-catalog-desktop.html">
+    <img src="public-catalog-desktop.svg" alt="Catalog — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Catalog — Desktop</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Catalog — Mobile">
+  <a href="public-catalog-mobile.html">
+    <img src="public-catalog-mobile.svg" alt="Catalog — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Catalog — Mobile</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Product detail — Desktop">
+  <a href="public-product-detail-desktop.html">
+    <img src="public-product-detail-desktop.svg" alt="Product detail — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Product detail — Desktop</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Product detail — Mobile">
+  <a href="public-product-detail-mobile.html">
+    <img src="public-product-detail-mobile.svg" alt="Product detail — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Product detail — Mobile</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Cart — Desktop">
+  <a href="public-cart-desktop.html">
+    <img src="public-cart-desktop.svg" alt="Cart — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Cart — Desktop</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Cart — Mobile">
+  <a href="public-cart-mobile.html">
+    <img src="public-cart-mobile.svg" alt="Cart — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Cart — Mobile</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Order preview — Desktop">
+  <a href="public-order-preview-desktop.html">
+    <img src="public-order-preview-desktop.svg" alt="Order preview — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Order preview — Desktop</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Order preview — Mobile">
+  <a href="public-order-preview-mobile.html">
+    <img src="public-order-preview-mobile.svg" alt="Order preview — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Order preview — Mobile</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Pending order — Desktop">
+  <a href="public-preorder-desktop.html">
+    <img src="public-preorder-desktop.svg" alt="Pending order — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Pending order — Desktop</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Storefront" data-title="Pending order — Mobile">
+  <a href="public-preorder-mobile.html">
+    <img src="public-preorder-mobile.svg" alt="Pending order — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Pending order — Mobile</strong><small>Storefront · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Log in — Desktop">
+  <a href="auth-login-desktop.html">
+    <img src="auth-login-desktop.svg" alt="Log in — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Log in — Desktop</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Log in — Mobile">
+  <a href="auth-login-mobile.html">
+    <img src="auth-login-mobile.svg" alt="Log in — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Log in — Mobile</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Create an account — Desktop">
+  <a href="auth-register-desktop.html">
+    <img src="auth-register-desktop.svg" alt="Create an account — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Create an account — Desktop</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Create an account — Mobile">
+  <a href="auth-register-mobile.html">
+    <img src="auth-register-mobile.svg" alt="Create an account — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Create an account — Mobile</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Forgot password — Desktop">
+  <a href="auth-forgot-password-desktop.html">
+    <img src="auth-forgot-password-desktop.svg" alt="Forgot password — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Forgot password — Desktop</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Forgot password — Mobile">
+  <a href="auth-forgot-password-mobile.html">
+    <img src="auth-forgot-password-mobile.svg" alt="Forgot password — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Forgot password — Mobile</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Reset password — Desktop">
+  <a href="auth-reset-password-desktop.html">
+    <img src="auth-reset-password-desktop.svg" alt="Reset password — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Reset password — Desktop</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Reset password — Mobile">
+  <a href="auth-reset-password-mobile.html">
+    <img src="auth-reset-password-mobile.svg" alt="Reset password — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Reset password — Mobile</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Accept invitation — Desktop">
+  <a href="auth-invitation-desktop.html">
+    <img src="auth-invitation-desktop.svg" alt="Accept invitation — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Accept invitation — Desktop</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Authentication" data-title="Accept invitation — Mobile">
+  <a href="auth-invitation-mobile.html">
+    <img src="auth-invitation-mobile.svg" alt="Accept invitation — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Accept invitation — Mobile</strong><small>Authentication · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Account overview — Desktop">
+  <a href="customer-dashboard-desktop.html">
+    <img src="customer-dashboard-desktop.svg" alt="Account overview — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Account overview — Desktop</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Account overview — Mobile">
+  <a href="customer-dashboard-mobile.html">
+    <img src="customer-dashboard-mobile.svg" alt="Account overview — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Account overview — Mobile</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Account information — Desktop">
+  <a href="customer-profile-desktop.html">
+    <img src="customer-profile-desktop.svg" alt="Account information — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Account information — Desktop</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Account information — Mobile">
+  <a href="customer-profile-mobile.html">
+    <img src="customer-profile-mobile.svg" alt="Account information — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Account information — Mobile</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Delivery addresses — Desktop">
+  <a href="customer-addresses-desktop.html">
+    <img src="customer-addresses-desktop.svg" alt="Delivery addresses — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Delivery addresses — Desktop</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Delivery addresses — Mobile">
+  <a href="customer-addresses-mobile.html">
+    <img src="customer-addresses-mobile.svg" alt="Delivery addresses — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Delivery addresses — Mobile</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Address modal — Desktop">
+  <a href="customer-address-form-desktop.html">
+    <img src="customer-address-form-desktop.svg" alt="Address modal — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Address modal — Desktop</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Address modal — Mobile">
+  <a href="customer-address-form-mobile.html">
+    <img src="customer-address-form-mobile.svg" alt="Address modal — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Address modal — Mobile</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Active sessions — Desktop">
+  <a href="customer-sessions-desktop.html">
+    <img src="customer-sessions-desktop.svg" alt="Active sessions — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Active sessions — Desktop</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Active sessions — Mobile">
+  <a href="customer-sessions-mobile.html">
+    <img src="customer-sessions-mobile.svg" alt="Active sessions — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Active sessions — Mobile</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="My orders — Desktop">
+  <a href="customer-orders-desktop.html">
+    <img src="customer-orders-desktop.svg" alt="My orders — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>My orders — Desktop</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="My orders — Mobile">
+  <a href="customer-orders-mobile.html">
+    <img src="customer-orders-mobile.svg" alt="My orders — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>My orders — Mobile</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Order detail — Desktop">
+  <a href="customer-order-detail-desktop.html">
+    <img src="customer-order-detail-desktop.svg" alt="Order detail — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Order detail — Desktop</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Customer" data-title="Order detail — Mobile">
+  <a href="customer-order-detail-mobile.html">
+    <img src="customer-order-detail-mobile.svg" alt="Order detail — Mobile mockup" loading="lazy">
+    <span class="meta"><strong>Order detail — Mobile</strong><small>Customer · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Stock — Desktop">
+  <a href="staff-stock-desktop.html">
+    <img src="staff-stock-desktop.svg" alt="Stock — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Stock — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Product form — Desktop">
+  <a href="staff-product-form-desktop.html">
+    <img src="staff-product-form-desktop.svg" alt="Product form — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Product form — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Stock movements — Desktop">
+  <a href="staff-stock-movements-desktop.html">
+    <img src="staff-stock-movements-desktop.svg" alt="Stock movements — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Stock movements — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Restocks — Desktop">
+  <a href="staff-restocks-desktop.html">
+    <img src="staff-restocks-desktop.svg" alt="Restocks — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Restocks — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Restock draft — Desktop">
+  <a href="staff-restock-draft-desktop.html">
+    <img src="staff-restock-draft-desktop.svg" alt="Restock draft — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Restock draft — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Supplier decision — Desktop">
+  <a href="staff-restock-decision-desktop.html">
+    <img src="staff-restock-decision-desktop.svg" alt="Supplier decision — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Supplier decision — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Restock detail — Desktop">
+  <a href="staff-restock-detail-desktop.html">
+    <img src="staff-restock-detail-desktop.svg" alt="Restock detail — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Restock detail — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Sale orders — Desktop">
+  <a href="staff-orders-desktop.html">
+    <img src="staff-orders-desktop.svg" alt="Sale orders — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Sale orders — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Sale order detail — Desktop">
+  <a href="staff-order-detail-desktop.html">
+    <img src="staff-order-detail-desktop.svg" alt="Sale order detail — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Sale order detail — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Manager" data-title="Suppliers — Desktop">
+  <a href="manager-suppliers-desktop.html">
+    <img src="manager-suppliers-desktop.svg" alt="Suppliers — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Suppliers — Desktop</strong><small>Manager · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Manager" data-title="Supplier detail — Desktop">
+  <a href="manager-supplier-detail-desktop.html">
+    <img src="manager-supplier-detail-desktop.svg" alt="Supplier detail — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Supplier detail — Desktop</strong><small>Manager · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Manager" data-title="Categories — Desktop">
+  <a href="manager-categories-desktop.html">
+    <img src="manager-categories-desktop.svg" alt="Categories — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Categories — Desktop</strong><small>Manager · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Manager" data-title="Homepage selections — Desktop">
+  <a href="manager-homepage-desktop.html">
+    <img src="manager-homepage-desktop.svg" alt="Homepage selections — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Homepage selections — Desktop</strong><small>Manager · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Manager" data-title="Staff invitations — Desktop">
+  <a href="manager-invitations-desktop.html">
+    <img src="manager-invitations-desktop.svg" alt="Staff invitations — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Staff invitations — Desktop</strong><small>Manager · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Admin" data-title="Staff roles — Desktop">
+  <a href="admin-roles-desktop.html">
+    <img src="admin-roles-desktop.svg" alt="Staff roles — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Staff roles — Desktop</strong><small>Admin · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Admin" data-title="VAT rates — Desktop">
+  <a href="admin-vat-desktop.html">
+    <img src="admin-vat-desktop.svg" alt="VAT rates — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>VAT rates — Desktop</strong><small>Admin · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Employee" data-title="Staff profile — Desktop">
+  <a href="staff-profile-desktop.html">
+    <img src="staff-profile-desktop.svg" alt="Staff profile — Desktop mockup" loading="lazy">
+    <span class="meta"><strong>Staff profile — Desktop</strong><small>Employee · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Shared states" data-title="Loading and empty patterns">
+  <a href="states-loading-empty-desktop.html">
+    <img src="states-loading-empty-desktop.svg" alt="Loading and empty patterns mockup" loading="lazy">
+    <span class="meta"><strong>Loading and empty patterns</strong><small>Shared states · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Shared states" data-title="Errors and access states">
+  <a href="states-errors-access-desktop.html">
+    <img src="states-errors-access-desktop.svg" alt="Errors and access states mockup" loading="lazy">
+    <span class="meta"><strong>Errors and access states</strong><small>Shared states · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Shared states" data-title="Confirmations and feedback">
+  <a href="states-confirmations-feedback-desktop.html">
+    <img src="states-confirmations-feedback-desktop.svg" alt="Confirmations and feedback mockup" loading="lazy">
+    <span class="meta"><strong>Confirmations and feedback</strong><small>Shared states · HTML</small></span>
+  </a>
+</article>
+<article class="mockup" data-group="Shared states" data-title="Mobile overlays">
+  <a href="states-mobile-overlays.html">
+    <img src="states-mobile-overlays.svg" alt="Mobile overlays mockup" loading="lazy">
+    <span class="meta"><strong>Mobile overlays</strong><small>Shared states · HTML</small></span>
+  </a>
+</article>
+
+  </main>
+  <script>
+    const search = document.querySelector('#search')
+    const group = document.querySelector('#group')
+    const items = [...document.querySelectorAll('.mockup')]
+    function applyFilters() {
+      const term = search.value.trim().toLowerCase()
+      for (const item of items) {
+        const matchesText = item.dataset.title.toLowerCase().includes(term)
+        const matchesGroup = !group.value || item.dataset.group === group.value
+        item.hidden = !(matchesText && matchesGroup)
+      }
+    }
+    search.addEventListener('input', applyFilters)
+    group.addEventListener('change', applyFilters)
+  </script>
+</body>
+</html>
+

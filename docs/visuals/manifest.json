@@ -1,0 +1,344 @@
+[
+  {
+    "File": "public-home-desktop.svg",
+    "Group": "Storefront",
+    "Title": "Home — Desktop",
+    "HtmlFile": "public-home-desktop.html"
+  },
+  {
+    "File": "public-home-mobile.svg",
+    "Group": "Storefront",
+    "Title": "Home — Mobile",
+    "HtmlFile": "public-home-mobile.html"
+  },
+  {
+    "File": "public-catalog-desktop.svg",
+    "Group": "Storefront",
+    "Title": "Catalog — Desktop",
+    "HtmlFile": "public-catalog-desktop.html"
+  },
+  {
+    "File": "public-catalog-mobile.svg",
+    "Group": "Storefront",
+    "Title": "Catalog — Mobile",
+    "HtmlFile": "public-catalog-mobile.html"
+  },
+  {
+    "File": "public-product-detail-desktop.svg",
+    "Group": "Storefront",
+    "Title": "Product detail — Desktop",
+    "HtmlFile": "public-product-detail-desktop.html"
+  },
+  {
+    "File": "public-product-detail-mobile.svg",
+    "Group": "Storefront",
+    "Title": "Product detail — Mobile",
+    "HtmlFile": "public-product-detail-mobile.html"
+  },
+  {
+    "File": "public-cart-desktop.svg",
+    "Group": "Storefront",
+    "Title": "Cart — Desktop",
+    "HtmlFile": "public-cart-desktop.html"
+  },
+  {
+    "File": "public-cart-mobile.svg",
+    "Group": "Storefront",
+    "Title": "Cart — Mobile",
+    "HtmlFile": "public-cart-mobile.html"
+  },
+  {
+    "File": "public-order-preview-desktop.svg",
+    "Group": "Storefront",
+    "Title": "Order preview — Desktop",
+    "HtmlFile": "public-order-preview-desktop.html"
+  },
+  {
+    "File": "public-order-preview-mobile.svg",
+    "Group": "Storefront",
+    "Title": "Order preview — Mobile",
+    "HtmlFile": "public-order-preview-mobile.html"
+  },
+  {
+    "File": "public-preorder-desktop.svg",
+    "Group": "Storefront",
+    "Title": "Pending order — Desktop",
+    "HtmlFile": "public-preorder-desktop.html"
+  },
+  {
+    "File": "public-preorder-mobile.svg",
+    "Group": "Storefront",
+    "Title": "Pending order — Mobile",
+    "HtmlFile": "public-preorder-mobile.html"
+  },
+  {
+    "File": "auth-login-desktop.svg",
+    "Group": "Authentication",
+    "Title": "Log in — Desktop",
+    "HtmlFile": "auth-login-desktop.html"
+  },
+  {
+    "File": "auth-login-mobile.svg",
+    "Group": "Authentication",
+    "Title": "Log in — Mobile",
+    "HtmlFile": "auth-login-mobile.html"
+  },
+  {
+    "File": "auth-register-desktop.svg",
+    "Group": "Authentication",
+    "Title": "Create an account — Desktop",
+    "HtmlFile": "auth-register-desktop.html"
+  },
+  {
+    "File": "auth-register-mobile.svg",
+    "Group": "Authentication",
+    "Title": "Create an account — Mobile",
+    "HtmlFile": "auth-register-mobile.html"
+  },
+  {
+    "File": "auth-forgot-password-desktop.svg",
+    "Group": "Authentication",
+    "Title": "Forgot password — Desktop",
+    "HtmlFile": "auth-forgot-password-desktop.html"
+  },
+  {
+    "File": "auth-forgot-password-mobile.svg",
+    "Group": "Authentication",
+    "Title": "Forgot password — Mobile",
+    "HtmlFile": "auth-forgot-password-mobile.html"
+  },
+  {
+    "File": "auth-reset-password-desktop.svg",
+    "Group": "Authentication",
+    "Title": "Reset password — Desktop",
+    "HtmlFile": "auth-reset-password-desktop.html"
+  },
+  {
+    "File": "auth-reset-password-mobile.svg",
+    "Group": "Authentication",
+    "Title": "Reset password — Mobile",
+    "HtmlFile": "auth-reset-password-mobile.html"
+  },
+  {
+    "File": "auth-invitation-desktop.svg",
+    "Group": "Authentication",
+    "Title": "Accept invitation — Desktop",
+    "HtmlFile": "auth-invitation-desktop.html"
+  },
+  {
+    "File": "auth-invitation-mobile.svg",
+    "Group": "Authentication",
+    "Title": "Accept invitation — Mobile",
+    "HtmlFile": "auth-invitation-mobile.html"
+  },
+  {
+    "File": "customer-dashboard-desktop.svg",
+    "Group": "Customer",
+    "Title": "Account overview — Desktop",
+    "HtmlFile": "customer-dashboard-desktop.html"
+  },
+  {
+    "File": "customer-dashboard-mobile.svg",
+    "Group": "Customer",
+    "Title": "Account overview — Mobile",
+    "HtmlFile": "customer-dashboard-mobile.html"
+  },
+  {
+    "File": "customer-profile-desktop.svg",
+    "Group": "Customer",
+    "Title": "Account information — Desktop",
+    "HtmlFile": "customer-profile-desktop.html"
+  },
+  {
+    "File": "customer-profile-mobile.svg",
+    "Group": "Customer",
+    "Title": "Account information — Mobile",
+    "HtmlFile": "customer-profile-mobile.html"
+  },
+  {
+    "File": "customer-addresses-desktop.svg",
+    "Group": "Customer",
+    "Title": "Delivery addresses — Desktop",
+    "HtmlFile": "customer-addresses-desktop.html"
+  },
+  {
+    "File": "customer-addresses-mobile.svg",
+    "Group": "Customer",
+    "Title": "Delivery addresses — Mobile",
+    "HtmlFile": "customer-addresses-mobile.html"
+  },
+  {
+    "File": "customer-address-form-desktop.svg",
+    "Group": "Customer",
+    "Title": "Address modal — Desktop",
+    "HtmlFile": "customer-address-form-desktop.html"
+  },
+  {
+    "File": "customer-address-form-mobile.svg",
+    "Group": "Customer",
+    "Title": "Address modal — Mobile",
+    "HtmlFile": "customer-address-form-mobile.html"
+  },
+  {
+    "File": "customer-sessions-desktop.svg",
+    "Group": "Customer",
+    "Title": "Active sessions — Desktop",
+    "HtmlFile": "customer-sessions-desktop.html"
+  },
+  {
+    "File": "customer-sessions-mobile.svg",
+    "Group": "Customer",
+    "Title": "Active sessions — Mobile",
+    "HtmlFile": "customer-sessions-mobile.html"
+  },
+  {
+    "File": "customer-orders-desktop.svg",
+    "Group": "Customer",
+    "Title": "My orders — Desktop",
+    "HtmlFile": "customer-orders-desktop.html"
+  },
+  {
+    "File": "customer-orders-mobile.svg",
+    "Group": "Customer",
+    "Title": "My orders — Mobile",
+    "HtmlFile": "customer-orders-mobile.html"
+  },
+  {
+    "File": "customer-order-detail-desktop.svg",
+    "Group": "Customer",
+    "Title": "Order detail — Desktop",
+    "HtmlFile": "customer-order-detail-desktop.html"
+  },
+  {
+    "File": "customer-order-detail-mobile.svg",
+    "Group": "Customer",
+    "Title": "Order detail — Mobile",
+    "HtmlFile": "customer-order-detail-mobile.html"
+  },
+  {
+    "File": "staff-stock-desktop.svg",
+    "Group": "Employee",
+    "Title": "Stock — Desktop",
+    "HtmlFile": "staff-stock-desktop.html"
+  },
+  {
+    "File": "staff-product-form-desktop.svg",
+    "Group": "Employee",
+    "Title": "Product form — Desktop",
+    "HtmlFile": "staff-product-form-desktop.html"
+  },
+  {
+    "File": "staff-stock-movements-desktop.svg",
+    "Group": "Employee",
+    "Title": "Stock movements — Desktop",
+    "HtmlFile": "staff-stock-movements-desktop.html"
+  },
+  {
+    "File": "staff-restocks-desktop.svg",
+    "Group": "Employee",
+    "Title": "Restocks — Desktop",
+    "HtmlFile": "staff-restocks-desktop.html"
+  },
+  {
+    "File": "staff-restock-draft-desktop.svg",
+    "Group": "Employee",
+    "Title": "Restock draft — Desktop",
+    "HtmlFile": "staff-restock-draft-desktop.html"
+  },
+  {
+    "File": "staff-restock-decision-desktop.svg",
+    "Group": "Employee",
+    "Title": "Supplier decision — Desktop",
+    "HtmlFile": "staff-restock-decision-desktop.html"
+  },
+  {
+    "File": "staff-restock-detail-desktop.svg",
+    "Group": "Employee",
+    "Title": "Restock detail — Desktop",
+    "HtmlFile": "staff-restock-detail-desktop.html"
+  },
+  {
+    "File": "staff-orders-desktop.svg",
+    "Group": "Employee",
+    "Title": "Sale orders — Desktop",
+    "HtmlFile": "staff-orders-desktop.html"
+  },
+  {
+    "File": "staff-order-detail-desktop.svg",
+    "Group": "Employee",
+    "Title": "Sale order detail — Desktop",
+    "HtmlFile": "staff-order-detail-desktop.html"
+  },
+  {
+    "File": "manager-suppliers-desktop.svg",
+    "Group": "Manager",
+    "Title": "Suppliers — Desktop",
+    "HtmlFile": "manager-suppliers-desktop.html"
+  },
+  {
+    "File": "manager-supplier-detail-desktop.svg",
+    "Group": "Manager",
+    "Title": "Supplier detail — Desktop",
+    "HtmlFile": "manager-supplier-detail-desktop.html"
+  },
+  {
+    "File": "manager-categories-desktop.svg",
+    "Group": "Manager",
+    "Title": "Categories — Desktop",
+    "HtmlFile": "manager-categories-desktop.html"
+  },
+  {
+    "File": "manager-homepage-desktop.svg",
+    "Group": "Manager",
+    "Title": "Homepage selections — Desktop",
+    "HtmlFile": "manager-homepage-desktop.html"
+  },
+  {
+    "File": "manager-invitations-desktop.svg",
+    "Group": "Manager",
+    "Title": "Staff invitations — Desktop",
+    "HtmlFile": "manager-invitations-desktop.html"
+  },
+  {
+    "File": "admin-roles-desktop.svg",
+    "Group": "Admin",
+    "Title": "Staff roles — Desktop",
+    "HtmlFile": "admin-roles-desktop.html"
+  },
+  {
+    "File": "admin-vat-desktop.svg",
+    "Group": "Admin",
+    "Title": "VAT rates — Desktop",
+    "HtmlFile": "admin-vat-desktop.html"
+  },
+  {
+    "File": "staff-profile-desktop.svg",
+    "Group": "Employee",
+    "Title": "Staff profile — Desktop",
+    "HtmlFile": "staff-profile-desktop.html"
+  },
+  {
+    "File": "states-loading-empty-desktop.svg",
+    "Group": "Shared states",
+    "Title": "Loading and empty patterns",
+    "HtmlFile": "states-loading-empty-desktop.html"
+  },
+  {
+    "File": "states-errors-access-desktop.svg",
+    "Group": "Shared states",
+    "Title": "Errors and access states",
+    "HtmlFile": "states-errors-access-desktop.html"
+  },
+  {
+    "File": "states-confirmations-feedback-desktop.svg",
+    "Group": "Shared states",
+    "Title": "Confirmations and feedback",
+    "HtmlFile": "states-confirmations-feedback-desktop.html"
+  },
+  {
+    "File": "states-mobile-overlays.svg",
+    "Group": "Shared states",
+    "Title": "Mobile overlays",
+    "HtmlFile": "states-mobile-overlays.html"
+  }
+]

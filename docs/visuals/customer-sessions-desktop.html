@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Active sessions account page - desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-desktop bg-page-2 flex flex-col overflow-hidden" aria-label="Active sessions desktop">
+    <div class="h-8 shrink-0"></div>
+    <header class="topbar h-[82px] px-16 shrink-0">
+      <p class="text-[26px] font-extrabold text-primary">MyCatalog</p>
+      <div class="search-field w-[590px] ml-6 rounded-full">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="7" stroke="#667a74" stroke-width="2" />
+          <line x1="12" y1="12" x2="15" y2="15" stroke="#667a74" stroke-width="2" />
+        </svg>
+        Search products and brands
+      </div>
+      <div class="ml-auto flex items-center gap-3">
+        <span class="flex items-center justify-center size-9 rounded-full bg-avatar text-primary font-bold text-xs">AM</span>
+        <span class="font-bold text-[14px]">Alex</span>
+        <span class="font-bold text-[14px] ml-6">Cart · 2</span>
+      </div>
+    </header>
+    <nav class="dept-nav h-12 px-16 shrink-0" aria-label="Departments">
+      <span>Grocery</span>
+      <span>Home &amp; Kitchen</span>
+      <span>Electronics</span>
+      <span class="ml-auto text-primary font-bold">Shop all →</span>
+    </nav>
+
+    <div class="flex-1 min-h-0 px-16 pt-5">
+      <p class="text-xs text-muted">Home / My account / Active sessions</p>
+      <h1 class="text-[32px] font-extrabold mt-2">Active sessions</h1>
+      <p class="text-[14px] text-muted mt-1">Review where your account is signed in and revoke access you no longer recognize.</p>
+
+      <div class="flex gap-6 mt-6">
+        <aside class="card rounded-2xl w-sidebar h-[642px] p-6 flex flex-col shrink-0">
+          <h2 class="text-[20px] font-bold">My account</h2>
+          <p class="mt-5 font-bold text-[14px]">Overview</p>
+          <p class="mt-5 font-bold text-[14px]">Account information</p>
+          <p class="mt-5 font-bold text-[14px]">Delivery addresses</p>
+          <div class="relative flex items-center h-11 px-4 mt-3 rounded-md bg-nav-on overflow-hidden">
+            <span class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded"></span>
+            <span class="font-bold text-primary text-[14px]">Active sessions</span>
+          </div>
+          <p class="mt-5 font-bold text-[14px]">My orders</p>
+          <div class="border-b-soft mt-4"></div>
+          <p class="mt-5 font-bold text-[14px] text-logout">Log out</p>
+          <div class="mt-auto bg-signed rounded-lg p-4">
+            <p class="text-xs text-muted">Signed in as</p>
+            <p class="text-xs font-bold mt-1">alex.morgan@example.com</p>
+            <p class="text-xs text-muted mt-1">Customer</p>
+          </div>
+        </aside>
+
+        <div class="flex-1 min-w-0 flex flex-col gap-5">
+          <section class="bg-forest rounded-2xl shadow h-[112px] px-8 py-5 flex items-center gap-4 text-white">
+            <div class="size-[42px] rounded-md bg-icon-dark shrink-0 flex items-center justify-center">
+              <svg width="22" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="20" height="12" rx="2" stroke="#B8DDC8" stroke-width="2" />
+                <line x1="6" y1="17" x2="16" y2="17" stroke="#B8DDC8" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h2 class="text-[16px] font-bold">Your current session stays protected</h2>
+              <p class="text-sm text-on-forest mt-1">Revoke is available only for other sessions. To end this session, use Log out in account navigation.</p>
+            </div>
+            <p class="text-xs font-bold text-kicker-light shrink-0">3 ACTIVE SESSIONS</p>
+          </section>
+
+          <article class="card rounded-2xl shadow h-[142px] px-8 py-6 flex gap-5">
+            <div class="size-[54px] rounded-xl bg-icon-soft shrink-0"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-3">
+                <h3 class="text-lg font-bold">Desktop · Chrome 129 · Windows 11</h3>
+                <span class="inline-flex items-center h-[26px] px-3 rounded-full bg-current text-primary text-xs font-bold">CURRENT</span>
+              </div>
+              <div class="flex gap-8 mt-3 text-xs">
+                <p><span class="font-bold text-muted uppercase">Started at</span> <span class="text-[14px] ml-2">10 Oct 2026, 08:42</span></p>
+                <p><span class="font-bold text-muted uppercase">Last seen</span> <span class="text-[14px] ml-2">Now</span></p>
+                <p><span class="font-bold text-muted uppercase">IP address</span> <span class="text-[14px] ml-2">192.0.2.10</span></p>
+              </div>
+              <div class="flex justify-between mt-3 text-xs text-muted">
+                <p>UA: Chrome 129 on Windows 11 · en-GB · Europe/Paris</p>
+                <p>End it from Log out</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card rounded-2xl h-[142px] px-8 py-6 flex gap-5">
+            <div class="size-[54px] rounded-xl bg-thumb shrink-0"></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-bold">Mobile · Safari 18 · iOS 18</h3>
+              <div class="flex gap-8 mt-3 text-xs">
+                <p><span class="font-bold text-muted uppercase">Started at</span> <span class="text-[14px] ml-2">08 Oct 2026, 19:14</span></p>
+                <p><span class="font-bold text-muted uppercase">Last seen</span> <span class="text-[14px] ml-2">12 Oct, 21:08</span></p>
+                <p><span class="font-bold text-muted uppercase">IP address</span> <span class="text-[14px] ml-2">198.51.100.24</span></p>
+              </div>
+              <p class="text-xs text-muted mt-3">UA: Safari 18 on iOS 18 · en-GB · Europe/Paris</p>
+            </div>
+            <span class="self-center inline-flex items-center justify-center w-24 h-[42px] rounded-md border-logout text-logout font-bold text-[14px] shrink-0">Revoke</span>
+          </article>
+
+          <article class="card rounded-2xl h-[142px] px-8 py-6 flex gap-5">
+            <div class="size-[54px] rounded-xl bg-laptop shrink-0"></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-bold">Laptop · Firefox 131 · macOS 15</h3>
+              <div class="flex gap-8 mt-3 text-xs">
+                <p><span class="font-bold text-muted uppercase">Started at</span> <span class="text-[14px] ml-2">03 Oct 2026, 09:05</span></p>
+                <p><span class="font-bold text-muted uppercase">Last seen</span> <span class="text-[14px] ml-2">11 Oct, 17:36</span></p>
+                <p><span class="font-bold text-muted uppercase">IP address</span> <span class="text-[14px] ml-2">203.0.113.42</span></p>
+              </div>
+              <p class="text-xs text-muted mt-3">UA: Firefox 131 on macOS 15 · en-GB · Europe/Paris</p>
+            </div>
+            <span class="self-center inline-flex items-center justify-center w-24 h-[42px] rounded-md border-logout text-logout font-bold text-[14px] shrink-0">Revoke</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

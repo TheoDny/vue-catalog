@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Staff invitations - Manager desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-invite-page flex" aria-label="Staff invitations - Manager desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark text-white text-lg leading-none" aria-hidden="true">+</span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront &gt;</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item">Stock</p>
+    <p class="nav-item">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <p class="nav-item">Suppliers</p>
+    <p class="nav-item">Categories</p>
+    <p class="nav-item">Homepage</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">TEAM &amp; ADMIN</p>
+    <p class="nav-item bg-active text-primary font-bold gap-2"><span class="nav-dot"></span>Invitations</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">M</span>
+        <div class="min-w-0 grow"><p class="m-0 text-xs font-bold text-strong truncate">Alex Manager</p><p class="m-0 text-[11px] text-muted">Manager</p></div>
+        <span class="text-muted text-lg font-bold">v</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Manager  -  Account</p>
+    </header>
+    <div class="flex-1 min-h-0 overflow-hidden px-11 pt-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <h1 class="m-0 text-[28px] font-bold text-strong">Staff invitations</h1>
+          <p class="m-0 mt-2 text-[14px] text-muted">Track Employee invitations, follow up before expiry, and keep access links secure.</p>
+        </div>
+        <span class="w-[202px] h-11 rounded-[9px] bg-primary text-white text-[14px] font-bold flex items-center justify-center gap-2"><span class="text-lg leading-none">+</span> New invitation</span>
+      </div>
+
+      <div class="flex gap-5 mt-5">
+        <article class="w-[256px] h-[100px] card rounded-[13px] px-5 py-4">
+          <p class="m-0 flex items-center gap-3 text-[11px] font-bold tracking-label text-pending-kicker"><span class="size-7 rounded-full bg-kpi-clock flex items-center justify-center text-amber">◷</span>PENDING</p>
+          <p class="m-0 mt-3 flex items-baseline gap-2"><span class="text-2xl font-bold">3</span><span class="text-xs text-muted">awaiting response</span></p>
+        </article>
+        <article class="w-[256px] h-[100px] rounded-[13px] bg-white border-expiry px-5 py-4">
+          <p class="m-0 flex items-center gap-3 text-[11px] font-bold tracking-label text-danger"><span class="size-7 rounded-full bg-kpi-exp flex items-center justify-center text-danger font-extrabold">!</span>EXPIRED</p>
+          <p class="m-0 mt-3 flex items-baseline gap-2"><span class="text-2xl font-bold text-danger">1</span><span class="text-xs text-muted">needs a new link</span></p>
+        </article>
+        <article class="w-[256px] h-[100px] card rounded-[13px] px-5 py-4">
+          <p class="m-0 flex items-center gap-3 text-[11px] font-bold tracking-label text-primary"><span class="size-7 rounded-full bg-kpi-ok flex items-center justify-center text-primary font-bold">✓</span>ACCEPTED</p>
+          <p class="m-0 mt-3 flex items-baseline gap-2"><span class="text-2xl font-bold">18</span><span class="text-xs text-muted">joined the team</span></p>
+        </article>
+        <article class="w-[280px] h-[100px] card rounded-[13px] px-5 py-4">
+          <p class="m-0 flex items-center gap-2 text-[11px] font-bold tracking-label text-muted"><span class="size-[14px] rounded-full bg-dot-purple"></span>TOTAL INVITATIONS</p>
+          <p class="m-0 mt-3 flex items-baseline gap-2"><span class="text-2xl font-bold">22</span><span class="text-xs text-muted">across all statuses</span></p>
+        </article>
+      </div>
+      <p class="m-0 mt-3 text-[11px] text-muted">This Manager view can invite Employee only. Admin uses the same page and may also invite Manager. One pending invitation per email. An email that already belongs to an account is refused. Resend invalidates the previous 7-day link.</p>
+
+      <div class="mt-5 w-[1102px] h-[56px] card rounded-lg px-3 flex items-center">
+        <span class="w-[122px] h-9 rounded flex items-center justify-center bg-invite-tab text-sm font-bold text-invite">Pending  -  3</span>
+        <span class="w-[122px] text-sm font-medium text-muted text-center">Expired  -  1</span>
+        <span class="px-4 text-sm font-medium text-muted">Accepted  -  18</span>
+        <span class="px-4 text-sm font-medium text-muted">All  -  22</span>
+        <p class="m-0 ml-auto w-[254px] h-9 px-3 flex items-center gap-2 rounded bg-invite-page card text-xs text-muted">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="5" cy="5" r="4" stroke="#819089" stroke-width="1.5"/><path d="M8 8l2.5 2.5" stroke="#819089" stroke-width="1.5"/></svg>
+          Search by email
+        </p>
+      </div>
+
+      <div class="flex gap-6 mt-5">
+        <section class="w-[758px] h-[542px] card rounded-xl p-5">
+          <h2 class="m-0 text-lg font-bold">Pending follow-up</h2>
+          <p class="m-0 mt-1 text-xs text-muted">Employee invitations are valid for 7 days.</p>
+
+          <article class="mt-4 w-[726px] h-[132px] rounded-[11px] bg-pending-card border-pending px-4 py-4 flex justify-between">
+            <div class="flex gap-3">
+              <span class="size-[34px] rounded-full bg-jc text-xs font-extrabold text-warn-mark-2 flex items-center justify-center shrink-0">JC</span>
+              <div>
+                <p class="m-0 text-[15px] font-bold">jamie.chen@example.com</p>
+                <p class="m-0 mt-2 flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-[74px] h-[22px] rounded-full bg-invite-tab text-[10px] font-bold text-invite">EMPLOYEE</span>
+                  <span class="text-[11px] font-bold text-pending-kicker">EXPIRES TOMORROW</span>
+                </p>
+                <p class="m-0 mt-3 text-xs text-muted">Invited Oct 6, 2026 by Alex Manager</p>
+                <p class="m-0 mt-1 text-xs text-strong">Expires Oct 13, 2026 at 5:00 PM</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="w-[132px] h-10 inline-flex items-center justify-center rounded bg-invite-btn text-white text-sm font-bold">Resend link</span>
+              <p class="m-0 mt-3 text-[10px] text-resend-note">Resending invalidates the old link.</p>
+            </div>
+          </article>
+
+          <article class="mt-3 w-[726px] h-[118px] rounded-[11px] card px-4 py-4 flex justify-between">
+            <div class="flex gap-3">
+              <span class="size-[34px] rounded-full bg-ms text-xs font-extrabold text-ms flex items-center justify-center shrink-0">MS</span>
+              <div>
+                <p class="m-0 text-[15px] font-bold">morgan.smith@example.com</p>
+                <p class="m-0 mt-2 flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-[74px] h-[22px] rounded-full bg-invite-tab text-[10px] font-bold text-invite">EMPLOYEE</span>
+                  <span class="text-[11px] font-bold text-primary">5 DAYS LEFT</span>
+                </p>
+                <p class="m-0 mt-3 text-xs text-muted">Invited Oct 10, 2026 by Alex Manager  -  Expires Oct 17, 2026</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="w-[132px] h-9 inline-flex items-center justify-center rounded bg-white border-invite-btn text-xs font-bold text-invite">Resend link</span>
+              <p class="m-0 mt-3 text-[10px] text-muted">Last sent 2 days ago</p>
+            </div>
+          </article>
+
+          <article class="mt-3 w-[726px] h-[118px] rounded-[11px] card px-4 py-4 flex justify-between">
+            <div class="flex gap-3">
+              <span class="size-[34px] rounded-full bg-ap text-xs font-extrabold text-ap flex items-center justify-center shrink-0">AP</span>
+              <div>
+                <p class="m-0 text-[15px] font-bold">avery.patel@example.com</p>
+                <p class="m-0 mt-2 flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-[74px] h-[22px] rounded-full bg-invite-tab text-[10px] font-bold text-invite">EMPLOYEE</span>
+                  <span class="text-[11px] font-bold text-primary">6 DAYS LEFT</span>
+                </p>
+                <p class="m-0 mt-3 text-xs text-muted">Invited Oct 11, 2026 by Alex Manager  -  Expires Oct 18, 2026</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="w-[132px] h-9 inline-flex items-center justify-center rounded bg-white border-invite-btn text-xs font-bold text-invite">Resend link</span>
+              <p class="m-0 mt-3 text-[10px] text-muted">Last sent yesterday</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="w-[320px] h-[542px] card rounded-xl p-5">
+          <h2 class="m-0 text-lg font-bold">Expiry watch</h2>
+          <p class="m-0 mt-1 text-xs text-muted">Act on links that need attention.</p>
+          <article class="mt-4 w-[288px] h-[126px] rounded-[11px] bg-expiry border-expiry p-4">
+            <p class="m-0 text-[11px] font-bold tracking-label text-danger">EXPIRED  -  OCT 11</p>
+            <p class="m-0 mt-2 text-[15px] font-bold">riley.brooks@example.com</p>
+            <p class="m-0 mt-1 text-xs text-muted">Employee  -  invited by Alex Manager</p>
+            <div class="flex items-center justify-between mt-3">
+              <span class="w-[150px] h-[26px] rounded-7 bg-danger-solid text-white text-[11px] font-bold flex items-center justify-center">Create a fresh link</span>
+              <span class="text-[10px] font-bold text-danger">Old link is invalid</span>
+            </div>
+          </article>
+          <p class="m-0 mt-5 text-[11px] font-bold tracking-label text-muted">HOW RESEND WORKS</p>
+          <p class="m-0 mt-3 flex items-center gap-2 text-xs"><span class="size-4 rounded-full bg-invite-tab text-[10px] font-bold text-invite flex items-center justify-center">1</span> A new secure link is emailed.</p>
+          <p class="m-0 mt-3 flex items-center gap-2 text-xs"><span class="size-4 rounded-full bg-invite-tab text-[10px] font-bold text-invite flex items-center justify-center">2</span> The previous link stops working.</p>
+          <p class="m-0 mt-3 flex items-center gap-2 text-xs"><span class="size-4 rounded-full bg-invite-tab text-[10px] font-bold text-invite flex items-center justify-center">3</span> The 7-day expiry restarts.</p>
+          <div class="border-t mt-5 pt-5">
+            <p class="m-0 text-[11px] font-bold tracking-label text-muted">RECENTLY ACCEPTED</p>
+            <div class="flex gap-2 mt-3">
+              <span class="size-[26px] rounded-full bg-accepted-av text-primary text-xs font-bold flex items-center justify-center shrink-0">✓</span>
+              <div>
+                <p class="m-0 text-xs font-bold">taylor.nguyen@example.com</p>
+                <p class="m-0 text-[11px] text-muted">Accepted Oct 12  -  Employee</p>
+              </div>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <span class="size-[26px] rounded-full bg-accepted-av text-primary text-xs font-bold flex items-center justify-center shrink-0">✓</span>
+              <div>
+                <p class="m-0 text-xs font-bold">casey.lee@example.com</p>
+                <p class="m-0 text-[11px] text-muted">Accepted Oct 9  -  Employee</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

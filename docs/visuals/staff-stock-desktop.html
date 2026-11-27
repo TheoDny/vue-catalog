@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stock — staff desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="Stock — staff desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront ↗</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item bg-active text-primary font-bold">Stock</p>
+    <p class="nav-item">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">E</span>
+        <div class="min-w-0 grow">
+          <p class="m-0 text-xs font-bold text-strong truncate">Alex Employee</p>
+          <p class="m-0 text-[11px] text-muted">Employee</p>
+        </div>
+        <span class="text-muted text-lg font-bold">⌄</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Employee · Account</p>
+    </header>
+    <div class="flex-1 min-h-0 overflow-y-auto px-11 py-6">
+      <h1 class="m-0 text-3xl font-bold text-strong">Stock</h1>
+      <p class="m-0 mt-2 text-[14px] text-muted">Exact quantities and catalog publication</p>
+
+      <div class="grid grid-cols-4 gap-4 mt-6">
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-primary"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">TOTAL PRODUCTS</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">128 <span class="text-[10px] font-normal text-label">across 3 departments</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-amber"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">LOW STOCK</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">9 <span class="text-[10px] font-normal text-label">1–5 units remaining</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-danger-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">OUT OF STOCK</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">4 <span class="text-[10px] font-normal text-label">require replenishment</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-slate-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">HIDDEN PRODUCTS</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">17 <span class="text-[10px] font-normal text-label">not shown to shoppers</span></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="card rounded-md p-3 mt-5 flex items-center gap-3">
+        <p class="m-0 w-[390px] h-9 px-4 flex items-center rounded-7 bg-canvas border text-xs text-muted">Search product, SKU, or brand…</p>
+        <p class="m-0 h-9 px-3 flex items-center rounded-7 card text-xs text-strong">All categories  ⌄</p>
+        <p class="m-0 h-9 px-3 flex items-center rounded-7 card text-xs text-strong">Stock state  ⌄</p>
+        <p class="m-0 h-9 px-3 flex items-center rounded-7 card text-xs text-strong">Visibility  ⌄</p>
+        <p class="m-0 h-9 px-3 flex items-center rounded-7 card text-xs text-strong">Supplier availability  ⌄</p>
+        <p class="m-0 h-9 px-4 flex items-center justify-center rounded-7 bg-primary text-white text-sm font-bold whitespace-nowrap">+ Create product</p>
+      </div>
+
+      <section class="card rounded-md mt-5 overflow-hidden">
+        <div class="table-grid grid-cols-9 px-5 h-12 bg-canvas text-[11px] font-bold text-muted">
+          <span>PRODUCT</span><span>LEAF CATEGORY</span><span>EXACT STOCK</span><span>CATALOG</span><span>TTC</span><span>VAT</span><span>UPDATED</span><span>SUPPLY</span><span class="text-right">ACTIONS</span>
+        </div>
+        <div class="table-grid grid-cols-9 px-5 py-4 items-center divide-y">
+          <div class="flex items-center gap-3">
+            <span class="size-10 rounded-7 bg-ok shrink-0"></span>
+            <div>
+              <p class="m-0 text-sm font-bold text-strong">Pantry essentials</p>
+              <p class="m-0 text-[10px] text-muted">SKU DEMO-GRO-01 · Demo Brand</p>
+            </div>
+          </div>
+          <p class="m-0 text-xs">Pantry staples</p>
+          <span class="badge h-8 px-3 bg-ok text-primary text-sm">14 units</span>
+          <p class="m-0 text-xs font-bold text-primary">Visible</p>
+          <p class="m-0 text-xs font-bold">€8.90</p>
+          <p class="m-0 text-xs">5.5%</p>
+          <p class="m-0 text-[11px] text-muted">12 Oct</p>
+          <p class="m-0 text-xs">2 suppliers</p>
+          <p class="m-0 text-[11px] font-bold text-primary text-right">Edit · Movements</p>
+        </div>
+        <div class="h-px bg-skel"></div>
+        <div class="table-grid grid-cols-9 px-5 py-4 items-center">
+          <div class="flex items-center gap-3">
+            <span class="size-10 rounded-7 bg-info shrink-0"></span>
+            <div>
+              <p class="m-0 text-sm font-bold text-strong">Everyday kitchen set</p>
+              <p class="m-0 text-[10px] text-muted">SKU DEMO-HOM-04 · Demo Brand</p>
+            </div>
+          </div>
+          <p class="m-0 text-xs">Cookware</p>
+          <span class="badge h-8 px-3 bg-low text-low text-sm">3 units</span>
+          <p class="m-0 text-xs font-bold text-primary">Visible</p>
+          <p class="m-0 text-xs font-bold">€32.00</p>
+          <p class="m-0 text-xs">20%</p>
+          <p class="m-0 text-[11px] text-muted">11 Oct</p>
+          <p class="m-0 text-xs">1 supplier</p>
+          <p class="m-0 text-[11px] font-bold text-primary text-right">Restock · Edit</p>
+        </div>
+        <div class="h-px bg-skel"></div>
+        <div class="table-grid grid-cols-9 px-5 py-4 items-center">
+          <div class="flex items-center gap-3">
+            <span class="size-10 rounded-7 bg-rose shrink-0"></span>
+            <div>
+              <p class="m-0 text-sm font-bold text-strong">Smart home starter</p>
+              <p class="m-0 text-[10px] text-muted">SKU DEMO-ELE-08 · Demo Brand</p>
+            </div>
+          </div>
+          <p class="m-0 text-xs">Smart home</p>
+          <span class="badge h-8 px-3 bg-danger text-danger text-sm">0 units</span>
+          <p class="m-0 text-xs font-bold text-muted">Hidden</p>
+          <p class="m-0 text-xs font-bold">€26.50</p>
+          <p class="m-0 text-xs">20%</p>
+          <p class="m-0 text-[11px] text-muted">8 Oct</p>
+          <p class="m-0 text-xs text-danger">No supplier</p>
+          <p class="m-0 text-[11px] font-bold text-primary text-right">Edit · Link supplier</p>
+        </div>
+        <div class="h-px bg-skel"></div>
+        <div class="table-grid grid-cols-9 px-5 py-4 items-center">
+          <div class="flex items-center gap-3">
+            <span class="size-10 rounded-7 bg-info shrink-0"></span>
+            <div>
+              <p class="m-0 text-sm font-bold text-strong">Storage jars</p>
+              <p class="m-0 text-[10px] text-muted">SKU DEMO-HOM-11 · Demo Brand</p>
+            </div>
+          </div>
+          <p class="m-0 text-xs">Storage &amp; organization</p>
+          <span class="badge h-8 px-3 bg-ok text-primary text-sm">24 units</span>
+          <p class="m-0 text-xs font-bold text-primary">Visible</p>
+          <p class="m-0 text-xs font-bold">€15.50</p>
+          <p class="m-0 text-xs">20%</p>
+          <p class="m-0 text-[11px] text-muted">12 Oct</p>
+          <p class="m-0 text-xs">3 suppliers</p>
+          <p class="m-0 text-[11px] font-bold text-primary text-right">Edit · Movements</p>
+        </div>
+        <div class="flex items-center justify-between px-5 py-4">
+          <p class="m-0 text-xs font-bold">Showing 1–4 of 128 products</p>
+          <div class="flex gap-2">
+            <span class="h-9 px-4 flex items-center rounded-7 card text-xs">Back</span>
+            <span class="h-9 px-4 flex items-center rounded-7 card text-xs">Next</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

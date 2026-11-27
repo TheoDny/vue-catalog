@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stock movements — staff desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas flex" aria-label="Stock movements — staff desktop">
+  <aside class="flex flex-col w-sidebar h-full bg-sidebar shrink-0">
+    <div class="flex items-center gap-3 px-5 pt-5">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <div>
+        <p class="m-0 text-lg font-bold text-strong leading-none">MyCatalog</p>
+        <p class="m-0 mt-1 text-[10px] font-bold text-muted tracking-wide uppercase">Staff workspace</p>
+      </div>
+    </div>
+    <p class="m-0 px-6 mt-4 text-xs font-bold text-primary">Open storefront ↗</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">OPERATIONS</p>
+    <p class="nav-item bg-active text-primary font-bold">Stock</p>
+    <p class="nav-item">Restocks</p>
+    <p class="nav-item">Sale orders</p>
+    <p class="m-0 px-6 mt-5 mb-2 text-[10px] font-bold text-label tracking-wide">CATALOG</p>
+    <p class="nav-item">Products</p>
+    <div class="mt-auto px-4 pb-4">
+      <div class="flex items-center gap-2 card rounded-md px-3 py-2">
+        <span class="avatar size-7 text-[11px]">E</span>
+        <div class="min-w-0 grow">
+          <p class="m-0 text-xs font-bold text-strong truncate">Alex Employee</p>
+          <p class="m-0 text-[11px] text-muted">Employee</p>
+        </div>
+        <span class="text-muted text-lg font-bold">⌄</span>
+      </div>
+      <p class="mt-2 w-full h-10 flex items-center justify-center rounded card border-danger text-sm font-bold text-danger">Log out</p>
+    </div>
+  </aside>
+  <div class="flex flex-col flex-1 min-w-0 h-full">
+    <header class="topbar h-18 px-8 shrink-0 justify-end border-b">
+      <p class="m-0 text-sm font-medium text-strong">Employee · Account</p>
+    </header>
+    <div class="flex-1 min-h-0 overflow-y-auto px-11 py-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <h1 class="m-0 text-3xl font-bold text-strong">Stock movements</h1>
+          <p class="m-0 mt-2 text-[14px] text-muted">Global registry across all products · newest entries first</p>
+        </div>
+        <span class="badge h-7 px-3 bg-canvas text-[11px] font-bold text-nav">IMMUTABLE AUDIT LOG</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4 mt-5">
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-primary"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">TOTAL MOVEMENTS</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">24 <span class="text-[10px] font-normal text-label">in this range</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-danger-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">SALE_RESERVED</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">9 <span class="text-[10px] font-normal text-label">reservations</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-amber"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">RELEASES</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">6 <span class="text-[10px] font-normal text-label">PREORDER + cancel</span></p>
+          </div>
+        </article>
+        <article class="card rounded-md p-4 flex items-start gap-3">
+          <span class="dot-kpi bg-slate-dot"></span>
+          <div>
+            <p class="m-0 text-[11px] font-bold text-muted tracking-wide">RESTOCK_ACCEPTED</p>
+            <p class="m-0 mt-2 text-2xl font-bold text-strong">9 <span class="text-[10px] font-normal text-label">inbound units</span></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 mt-5">
+        <div>
+          <p class="m-0 mb-2 text-[10px] font-bold text-label tracking-wide">PRODUCT</p>
+          <p class="m-0 h-10 px-4 flex items-center justify-between rounded-7 card text-xs">All products <span class="text-muted">⌄</span></p>
+        </div>
+        <div>
+          <p class="m-0 mb-2 text-[10px] font-bold text-label tracking-wide">REASON</p>
+          <p class="m-0 h-10 px-4 flex items-center justify-between rounded-7 card text-xs">All movement reasons <span class="text-muted">⌄</span></p>
+        </div>
+        <div>
+          <p class="m-0 mb-2 text-[10px] font-bold text-label tracking-wide">DATE RANGE</p>
+          <div class="flex items-center gap-3">
+            <p class="m-0 grow h-10 px-4 flex items-center rounded-7 card text-xs">Oct 5 – Oct 12, 2026</p>
+            <span class="text-muted">▣</span>
+            <span class="text-xs font-bold text-primary">Clear</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="card rounded-lg p-5 mt-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="m-0 text-xs font-bold tracking-wide">MOVEMENT LEDGER</h2>
+          <p class="m-0 text-[11px] text-muted">24 entries · timestamps shown in local time</p>
+        </div>
+        <p class="m-0 mb-3 text-[11px] font-bold text-label">TODAY · OCT 12</p>
+        <article class="py-3 border-b">
+          <div class="flex items-start justify-between gap-4">
+            <div class="grow">
+              <p class="m-0 text-sm font-bold">Stoneware Dinner Set</p>
+              <p class="m-0 text-[11px] text-muted">SKU KIT-DINE-12 · 09:42:18</p>
+              <span class="badge mt-2 h-5 px-2 bg-info text-blue text-[10px]">PREORDER_RELEASED</span>
+            </div>
+            <div class="w-40"><p class="m-0 text-[10px] font-bold text-label">REFERENCE</p><p class="m-0 text-xs font-medium text-primary">MC-261012-042</p></div>
+            <div class="w-36"><p class="m-0 text-[10px] font-bold text-label">ACTOR</p><p class="m-0 text-xs">Order system</p></div>
+            <div class="w-24"><p class="m-0 text-[10px] font-bold text-label">CHANGE</p><p class="m-0 text-xl font-bold text-success">+2</p></div>
+            <div class="w-32"><p class="m-0 text-[10px] font-bold text-label">RESULTING STOCK</p><p class="m-0 text-lg font-bold">18 units</p></div>
+          </div>
+        </article>
+        <article class="py-3 border-b">
+          <div class="flex items-start justify-between gap-4">
+            <div class="grow">
+              <p class="m-0 text-sm font-bold">Wireless Speaker Mini</p>
+              <p class="m-0 text-[11px] text-muted">SKU AUD-SPK-MINI · 09:18:04</p>
+              <span class="badge mt-2 h-5 px-2 bg-danger text-danger text-[10px]">SALE_RESERVED</span>
+            </div>
+            <div class="w-40"><p class="m-0 text-[10px] font-bold text-label">REFERENCE</p><p class="m-0 text-xs font-medium text-primary">MC-261012-049</p></div>
+            <div class="w-36"><p class="m-0 text-[10px] font-bold text-label">ACTOR</p><p class="m-0 text-xs">Order system</p></div>
+            <div class="w-24"><p class="m-0 text-[10px] font-bold text-label">CHANGE</p><p class="m-0 text-xl font-bold text-danger">−1</p></div>
+            <div class="w-32"><p class="m-0 text-[10px] font-bold text-label">RESULTING STOCK</p><p class="m-0 text-lg font-bold">7 units</p></div>
+          </div>
+        </article>
+        <article class="py-3 border-b">
+          <div class="flex items-start justify-between gap-4">
+            <div class="grow">
+              <p class="m-0 text-sm font-bold">Acacia Serving Board</p>
+              <p class="m-0 text-[11px] text-muted">SKU KIT-BOARD-AC · 08:51:37</p>
+              <span class="badge mt-2 h-5 px-2 bg-ok text-ok text-[10px]">SALE_CANCELLED_RELEASE</span>
+            </div>
+            <div class="w-40"><p class="m-0 text-[10px] font-bold text-label">REFERENCE</p><p class="m-0 text-xs font-medium text-primary">MC-261011-419</p></div>
+            <div class="w-36"><p class="m-0 text-[10px] font-bold text-label">ACTOR</p><p class="m-0 text-xs">Alex Employee</p></div>
+            <div class="w-24"><p class="m-0 text-[10px] font-bold text-label">CHANGE</p><p class="m-0 text-xl font-bold text-success">+1</p></div>
+            <div class="w-32"><p class="m-0 text-[10px] font-bold text-label">RESULTING STOCK</p><p class="m-0 text-lg font-bold">12 units</p></div>
+          </div>
+        </article>
+        <p class="m-0 mt-5 mb-3 text-[11px] font-bold text-label">YESTERDAY · OCT 11</p>
+        <article class="py-3">
+          <div class="flex items-start justify-between gap-4">
+            <div class="grow">
+              <p class="m-0 text-sm font-bold">Insulated Travel Bottle</p>
+              <p class="m-0 text-[11px] text-muted">SKU OUT-BTL-750 · 16:27:12</p>
+              <span class="badge mt-2 h-5 px-2 bg-ok text-ok text-[10px]">RESTOCK_ACCEPTED</span>
+            </div>
+            <div class="w-40"><p class="m-0 text-[10px] font-bold text-label">REFERENCE</p><p class="m-0 text-xs font-medium text-primary">RST-2026-037</p></div>
+            <div class="w-36"><p class="m-0 text-[10px] font-bold text-label">ACTOR</p><p class="m-0 text-xs">Sofia Patel</p></div>
+            <div class="w-24"><p class="m-0 text-[10px] font-bold text-label">CHANGE</p><p class="m-0 text-xl font-bold text-success">+24</p></div>
+            <div class="w-32"><p class="m-0 text-[10px] font-bold text-label">RESULTING STOCK</p><p class="m-0 text-lg font-bold">31 units</p></div>
+          </div>
+        </article>
+        <div class="flex items-center justify-between mt-4 pt-3 border-t">
+          <p class="m-0 text-[11px] text-muted">Immutable · Showing 1–4 of 24 movements</p>
+          <div class="flex gap-4 text-[10px] font-bold"><span class="text-nav">Back</span><span class="text-primary">Next</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

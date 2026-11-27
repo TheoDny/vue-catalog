@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Confirmations and feedback</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+<main class="artboard artboard-desktop bg-canvas px-16 py-6" aria-label="Confirmations and feedback design-system board">
+  <div class="flex items-start justify-between">
+    <div>
+      <h1 class="m-0 text-3xl font-bold text-strong">Confirmations &amp; feedback</h1>
+      <p class="m-0 mt-2 text-xs text-nav">Compact, reusable patterns / specific consequences / explicit actions / accessible recovery</p>
+    </div>
+    <span class="badge h-8 px-4 bg-skel-2 text-[10px] text-muted">DESIGN SYSTEM / DESKTOP</span>
+  </div>
+  <div class="grid grid-cols-2 gap-5 mt-5">
+    <div>
+      <p class="m-0 text-[10px] font-bold tracking-label text-slate">01 / DESTRUCTIVE MODAL</p>
+      <div class="mt-2 p-6 rounded-xl bg-modal-stage flex justify-center">
+        <article class="card rounded-xl p-5 w-96 shadow">
+          <h2 class="m-0 text-lg font-bold">Cancel paid order?</h2>
+          <p class="m-0 mt-1 text-[10px] text-muted">Order MC-261012-048 / EUR 122.90 TTC</p>
+          <p class="m-0 mt-4 text-xs text-nav">This stops preparation, restores stock, and emails the shopper.</p>
+          <p class="m-0 mt-1 text-xs text-nav">The retained order becomes CANCELLED and cannot be resumed.</p>
+          <p class="m-0 mt-4 text-[10px] font-bold tracking-label text-slate">CANCELLATION MOTIVE *</p>
+          <div class="mt-2 p-3 rounded-7 border-danger">
+            <p class="m-0 text-xs">Duplicate order placed by shopper</p>
+            <p class="m-0 mt-1 text-[10px] text-muted">Required / recorded with actor and timestamp</p>
+          </div>
+          <div class="flex justify-between mt-4">
+            <span class="h-10 px-4 flex items-center rounded-7 card text-xs font-bold">Keep order</span>
+            <span class="h-10 px-4 flex items-center rounded-7 bg-danger-dot text-white text-xs font-bold">Cancel order</span>
+          </div>
+          <p class="m-0 mt-3 text-[10px] text-muted text-center">Initial focus: motive / Esc: Keep order / Return: submit when valid</p>
+        </article>
+      </div>
+    </div>
+    <div>
+      <p class="m-0 text-[10px] font-bold tracking-label text-slate">02 / STATE TRANSITION MODAL</p>
+      <div class="mt-2 p-6 rounded-xl bg-modal-stage flex justify-center">
+        <article class="card rounded-xl p-5 w-96 shadow">
+          <h2 class="m-0 text-lg font-bold">Dispatch order</h2>
+          <p class="m-0 mt-1 text-[10px] text-muted">Sale order PREPARING → SHIPPED · Delivery PREPARING → IN_TRANSIT</p>
+          <p class="m-0 mt-4 text-xs text-nav">Confirm the parcel has left the warehouse. The shopper follows progress on the order page. There is no tracking code.</p>
+          <p class="m-0 mt-3 text-xs text-nav">This sets SHIPPED and IN_TRANSIT together and resends the emailed order-access link. Irreversible.</p>
+          <div class="flex justify-between mt-6">
+            <span class="h-10 px-4 flex items-center rounded-7 card text-xs font-bold">Not yet</span>
+            <span class="h-10 px-4 flex items-center rounded-7 bg-primary text-white text-xs font-bold">Dispatch order</span>
+          </div>
+          <p class="m-0 mt-3 text-[10px] text-muted text-center">Initial focus: Dispatch order / Esc: Not yet / Focus remains trapped</p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-cols-3 gap-4 mt-5">
+    <div>
+      <p class="m-0 text-[10px] font-bold tracking-label text-slate">03 / DIRTY-FORM WARNING</p>
+      <article class="card rounded-md mt-2 p-4 border-l-warn">
+        <h3 class="m-0 text-[14px] font-bold">Discard unsaved changes?</h3>
+        <p class="m-0 mt-1 text-[10px] text-muted">Product description has changed.</p>
+        <p class="m-0 mt-3 text-xs text-nav">Leaving now removes your draft edits.</p>
+        <div class="flex gap-2 mt-4">
+          <span class="h-9 px-3 flex items-center rounded-7 card text-xs font-bold">Continue editing</span>
+          <span class="h-9 px-3 flex items-center rounded-7 bg-discard text-white text-xs font-bold">Discard changes</span>
+        </div>
+        <p class="m-0 mt-2 text-[10px] text-muted text-right">Esc keeps editing</p>
+      </article>
+    </div>
+    <div>
+      <p class="m-0 text-[10px] font-bold tracking-label text-slate">04 / INLINE VALIDATION</p>
+      <article class="card rounded-md mt-2 p-4">
+        <div class="flex justify-between"><h3 class="m-0 text-[14px] font-bold">Cancellation motive</h3><span class="text-[10px] text-muted">Required</span></div>
+        <p class="m-0 mt-2 h-11 px-3 flex items-center justify-between rounded-7 border-danger text-xs">Dup <span class="avatar size-4 bg-danger-dot text-white text-[9px]">!</span></p>
+        <p class="m-0 mt-2 text-[11px] font-bold text-danger">Enter at least 8 characters.</p>
+        <p class="m-0 mt-1 text-[10px] text-muted">Keep the value. Move focus here only after submit.</p>
+        <span class="mt-3 h-7 px-3 inline-flex items-center rounded-sm bg-skel text-[10px] font-bold text-muted">Cancel disabled</span>
+      </article>
+    </div>
+    <div>
+      <p class="m-0 text-[10px] font-bold tracking-label text-slate">05 / SUCCESS TOAST</p>
+      <article class="rounded-md mt-2 p-4 bg-toast border-green-soft">
+        <div class="flex justify-between">
+          <div>
+            <p class="m-0 text-[14px] font-bold">Order shipped</p>
+            <p class="m-0 mt-1 text-xs text-nav">MC-261012-048 is now SHIPPED · delivery IN_TRANSIT.</p>
+          </div>
+          <span class="text-nav">×</span>
+        </div>
+        <p class="m-0 mt-3 text-[10px] text-muted">The shopper can follow progress on the order page.</p>
+        <p class="m-0 mt-3 text-xs font-bold text-primary">View order timeline</p>
+        <p class="m-0 mt-3 text-[10px] text-muted">Status announcement / auto-dismiss after 6 s / close available</p>
+      </article>
+    </div>
+  </div>
+  <p class="m-0 mt-5 text-[10px] font-bold tracking-label text-slate">06 / NON-BLOCKING FEEDBACK</p>
+  <section class="card rounded-md mt-2 p-4">
+    <h3 class="m-0 text-[14px] font-bold">Banners stay in context and never cover the primary task</h3>
+    <div class="grid grid-cols-2 gap-4 mt-3">
+      <article class="p-4 rounded bg-banner-info border-blue">
+        <p class="m-0 text-xs font-bold text-blue">Information</p>
+        <p class="m-0 mt-1 text-xs text-nav">The SHIPPED status email was sent in simulation.</p>
+        <p class="m-0 mt-2 text-[11px] font-bold text-blue">View order timeline</p>
+      </article>
+      <article class="p-4 rounded bg-banner-warn border-gold">
+        <p class="m-0 text-xs font-bold text-low">Warning</p>
+        <p class="m-0 mt-1 text-xs text-nav">This visible product has no image and cannot be published.</p>
+        <p class="m-0 mt-2 text-[11px] font-bold text-low">Review product images</p>
+      </article>
+    </div>
+  </section>
+  <p class="m-0 mt-4 text-[10px] text-muted">Content rule: name the object, consequence, requirement, and recovery. Never use "Confirm action" when a specific verb exists.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyCatalog account overview desktop</title>
+  <link rel="stylesheet" href="html-mockup.css">
+</head>
+<body>
+  <main class="artboard artboard-desktop bg-page-2 flex flex-col overflow-hidden" aria-label="MyCatalog account overview desktop">
+    <div class="h-8 shrink-0"></div>
+    <header class="topbar h-[82px] px-16 shrink-0">
+      <p class="text-[26px] font-extrabold text-primary">MyCatalog</p>
+      <div class="search-field w-[590px] ml-6 rounded-full">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="7" stroke="#667a74" stroke-width="2" />
+          <line x1="12" y1="12" x2="15" y2="15" stroke="#667a74" stroke-width="2" />
+        </svg>
+        Search products and brands
+      </div>
+      <div class="ml-auto flex items-center gap-3">
+        <span class="flex items-center justify-center size-9 rounded-full bg-avatar text-primary font-bold text-xs">AM</span>
+        <span class="font-bold text-[14px]">Alex</span>
+        <span class="font-bold text-[14px] ml-6">Cart · 2</span>
+      </div>
+    </header>
+    <nav class="dept-nav h-12 px-16 shrink-0" aria-label="Departments">
+      <span>Grocery</span>
+      <span>Home &amp; Kitchen</span>
+      <span>Electronics</span>
+      <span class="ml-auto text-primary font-bold">Shop all →</span>
+    </nav>
+
+    <div class="flex-1 min-h-0 px-16 pt-5">
+      <p class="text-xs text-muted">Home / My account</p>
+      <h1 class="text-[32px] font-extrabold mt-2">Good afternoon, Alex</h1>
+      <p class="text-[14px] text-muted mt-1">Here is what is happening with your account.</p>
+
+      <div class="flex gap-6 mt-6">
+        <aside class="card rounded-2xl w-sidebar h-[642px] p-6 flex flex-col shrink-0">
+          <h2 class="text-[20px] font-bold">My account</h2>
+          <div class="mt-4 flex items-center h-11 px-4 rounded-md bg-nav-on text-primary font-medium">Overview</div>
+          <div class="flex items-center justify-between h-11 px-4 mt-2 font-medium">Account information <span class="text-primary text-xl">:</span></div>
+          <div class="flex items-center justify-between h-11 px-4 font-medium">Delivery addresses <span class="text-primary text-xl">:</span></div>
+          <div class="flex items-center justify-between h-11 px-4 font-medium">Active sessions <span class="text-primary text-xl">:</span></div>
+          <div class="flex items-center justify-between h-11 px-4 font-medium">My orders <span class="text-primary text-xl">:</span></div>
+          <div class="border-b-soft mt-3"></div>
+          <p class="px-4 mt-4 font-medium text-logout">Log out</p>
+          <div class="mt-auto bg-signed rounded-lg p-4">
+            <p class="text-xs text-muted">Signed in as</p>
+            <p class="text-sm font-bold mt-1">alex.morgan@example.com</p>
+            <p class="text-xs text-muted mt-1">Customer</p>
+          </div>
+        </aside>
+
+        <div class="flex-1 min-w-0 flex flex-col gap-6">
+          <section class="bg-forest rounded-2xl shadow h-[174px] px-8 py-5 text-white relative">
+            <p class="text-xs font-bold text-kicker-light tracking-pill uppercase">Current order</p>
+            <h2 class="text-[22px] font-bold mt-2">Your parcel is on its way</h2>
+            <p class="text-[14px] text-on-forest mt-1">Order MC-260912-184 · 3 items · €54.70 TTC</p>
+            <div class="relative mt-6 max-w-full" style="width:70%">
+              <div class="absolute left-0 right-0 top-1/2 h-[3px] bg-track -translate-y-1/2"></div>
+              <div class="absolute left-0 top-1/2 h-[3px] bg-dot-ship -translate-y-1/2" style="width:66%"></div>
+              <div class="relative flex justify-between">
+                <span class="size-3 rounded-full bg-dot-ship"></span>
+                <span class="size-3 rounded-full bg-dot-ship"></span>
+                <span class="size-3 rounded-full bg-dot-ship"></span>
+                <span class="size-3 rounded-full bg-track"></span>
+              </div>
+            </div>
+            <div class="flex text-[11px] text-on-forest mt-2" style="width:70%">
+              <span class="flex-1">Placed</span>
+              <span class="flex-1 text-center">Preparing</span>
+              <span class="flex-1 text-center text-white font-bold">Shipped</span>
+              <span class="flex-1 text-right text-progress-off">Delivered</span>
+            </div>
+            <div class="absolute right-8 top-1/2 -translate-y-1/2 text-center">
+              <p class="text-xs text-on-forest">Sale order SHIPPED · Delivery IN_TRANSIT</p>
+              <p class="text-xs font-bold text-white mt-1">View order details →</p>
+            </div>
+          </section>
+
+          <div class="grid grid-cols-2 gap-6">
+            <section class="card rounded-2xl shadow h-[206px] p-6">
+              <h2 class="text-[20px] font-bold">Default delivery address</h2>
+              <div class="flex gap-4 mt-4">
+                <div class="size-10 rounded-md bg-icon-soft flex items-center justify-center shrink-0">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 10l6-6 6 6v7H4z" stroke="#146B4A" stroke-width="2" fill="none" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold">Alex Morgan</p>
+                  <p class="text-[14px] text-muted mt-1">18 Rue des Fleurs</p>
+                  <p class="text-[14px] text-muted">75011 Paris, France</p>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-primary mt-6">Manage delivery addresses →</p>
+            </section>
+            <section class="card rounded-2xl shadow h-[206px] p-6">
+              <h2 class="text-[20px] font-bold">Account shortcuts</h2>
+              <div class="grid grid-cols-2 gap-4 mt-4">
+                <div class="flex items-center justify-between h-[54px] px-4 rounded-md bg-shortcut font-bold text-sm">Account information <span class="text-primary text-xl">:</span></div>
+                <div class="flex items-center justify-between h-[54px] px-4 rounded-md bg-shortcut font-bold text-sm">Active sessions <span class="text-primary text-xl">:</span></div>
+                <div class="flex items-center justify-between h-[54px] px-4 rounded-md bg-shortcut font-bold text-sm">My orders <span class="text-primary text-xl">:</span></div>
+                <div class="flex items-center justify-between h-[54px] px-4 rounded-md bg-shortcut font-bold text-sm">Delivery addresses <span class="text-primary text-xl">:</span></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="card rounded-2xl shadow h-[214px] p-6">
+            <div class="flex items-center justify-between">
+              <h2 class="text-[20px] font-bold">Recent order</h2>
+              <p class="text-sm font-bold text-primary">View all orders →</p>
+            </div>
+            <div class="flex items-center gap-5 mt-5">
+              <div class="size-16 rounded-lg bg-thumb flex items-center justify-center shrink-0">
+                <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+                  <path d="M6 16h24l-4 14H10z" fill="#BFD7B7" />
+                  <path d="M14 16c0-8 8-8 8 0" fill="none" stroke="#4C7E59" stroke-width="3" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold">MC-260828-097</p>
+                <p class="text-xs text-muted mt-1">Placed 28 September 2026 · 4 items</p>
+                <p class="text-xs text-muted mt-1">Oat drink, hazelnut spread, soap and 1 more</p>
+              </div>
+              <span class="inline-flex items-center justify-center h-[26px] px-3 rounded-full bg-soft text-primary text-xs font-bold">DELIVERED</span>
+              <p class="text-sm font-bold">€68.35 TTC</p>
+              <span class="inline-flex items-center justify-center w-32 h-[42px] rounded-md border-primary-2 text-primary font-bold text-sm">View details</span>
+            </div>
+            <p class="text-xs text-muted mt-6">Delivered and cancelled orders remain available in Past orders. <span class="text-primary font-bold">Open order history →</span></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
