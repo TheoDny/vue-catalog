@@ -70,6 +70,11 @@ const router = createRouter({
       component: () => import('@/views/account/SessionsView.vue'),
     },
     {
+      path: '/account/addresses',
+      name: 'account-addresses',
+      component: () => import('@/views/account/AddressesView.vue'),
+    },
+    {
       path: '/access-denied',
       name: 'access-denied',
       component: () => import('@/views/AccessDeniedView.vue'),
