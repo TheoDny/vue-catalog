@@ -85,6 +85,11 @@ const router = createRouter({
       component: () => import('@/views/staff/StaffVatView.vue'),
     },
     {
+      path: '/staff/roles',
+      name: 'staff-roles',
+      component: () => import('@/views/staff/StaffRolesView.vue'),
+    },
+    {
       path: '/staff/invitations',
       name: 'staff-invitations',
       component: () => import('@/views/staff/StaffInvitationsView.vue'),
