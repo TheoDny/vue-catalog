@@ -20,6 +20,11 @@ const router = createRouter({
       component: () => import('@/views/checkout/ConfirmPreorderView.vue'),
     },
     {
+      path: '/preorders/:token',
+      name: 'pending-preorder',
+      component: () => import('@/views/checkout/PendingPreorderView.vue'),
+    },
+    {
       path: '/cart',
       name: 'cart',
       component: () => import('@/views/storefront/CartView.vue'),
