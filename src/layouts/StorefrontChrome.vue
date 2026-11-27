@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
+import { useLogout } from '@/composables/useLogout'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useGuestCartStore } from '@/stores/guestCart'
@@ -9,6 +10,7 @@ import { useSessionStore } from '@/stores/session'
 const session = useSessionStore()
 const guestCart = useGuestCartStore()
 const router = useRouter()
+const { logout } = useLogout()
 const search = defineModel<string>('search', { default: '' })
 
 const accountTo = computed(() => {
@@ -46,6 +48,7 @@ function onSearchSubmit(): void {
       <Button variant="ghost" as-child>
         <RouterLink :to="accountTo">{{ accountLabel }}</RouterLink>
       </Button>
+      <Button v-if="!session.isGuest" variant="ghost" type="button" @click="logout">Log out</Button>
       <Button variant="ghost" as-child>
         <RouterLink to="/cart">Cart · {{ cartCount }}</RouterLink>
       </Button>
