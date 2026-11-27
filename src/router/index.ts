@@ -90,6 +90,16 @@ const router = createRouter({
       component: () => import('@/views/staff/StaffCategoriesView.vue'),
     },
     {
+      path: '/staff/products/new',
+      name: 'staff-product-new',
+      component: () => import('@/views/staff/StaffProductFormView.vue'),
+    },
+    {
+      path: '/staff/products/:productId',
+      name: 'staff-product-edit',
+      component: () => import('@/views/staff/StaffProductFormView.vue'),
+    },
+    {
       path: '/staff/stock',
       name: 'staff-stock',
       component: () => import('@/views/staff/StaffStockView.vue'),
