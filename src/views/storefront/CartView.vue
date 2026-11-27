@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/vue-query'
 import { computed, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { getCart, validateGuestCart } from '@/api/cart'
+import { deleteCartLine, getCart, validateGuestCart } from '@/api/cart'
 import { EmptyState, emptyCopy, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
@@ -54,8 +54,19 @@ watch(
           </Button>
         </template>
       </EmptyState>
-      <div v-else class="mt-6" data-testid="cart-lines">
-        <slot />
+      <div v-else class="mt-6 space-y-4" data-testid="cart-lines">
+        <article
+          v-for="line in cartQuery.data.lines"
+          :key="line.productId"
+          class="flex items-center justify-between gap-4 rounded-xl border bg-card p-4"
+        >
+          <div>
+            <RouterLink :to="`/products/${line.productId}`" class="font-medium">{{ line.name }}</RouterLink>
+            <p class="text-sm text-muted-foreground">{{ line.unitPriceTtc.toFixed(2) }} € · qty {{ line.quantity }}</p>
+          </div>
+          <p class="font-semibold">{{ line.lineTotalTtc.toFixed(2) }} €</p>
+          <Button variant="ghost" size="sm" type="button" @click="deleteCartLine(line.productId)">Remove</Button>
+        </article>
       </div>
     </main>
   </div>
