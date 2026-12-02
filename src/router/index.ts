@@ -72,17 +72,17 @@ const router = createRouter({
     {
       path: '/staff/suppliers',
       name: 'staff-suppliers',
-      component: () => import('@/views/staff/StaffSuppliersView.vue'),
+      component: () => import('@/views/staff/supplier/StaffSuppliersView.vue'),
     },
     {
       path: '/staff/suppliers/:supplierId',
       name: 'staff-supplier-detail',
-      component: () => import('@/views/staff/StaffSupplierDetailView.vue'),
+      component: () => import('@/views/staff/supplier/StaffSupplierDetailView.vue'),
     },
     {
       path: '/staff/vat',
       name: 'staff-vat',
-      component: () => import('@/views/staff/StaffVatView.vue'),
+      component: () => import('@/views/staff/vat/StaffVatView.vue'),
     },
     {
       path: '/staff/roles',
@@ -97,12 +97,12 @@ const router = createRouter({
     {
       path: '/staff/homepage',
       name: 'staff-homepage',
-      component: () => import('@/views/staff/StaffHomepageView.vue'),
+      component: () => import('@/views/staff/homepage/StaffHomepageView.vue'),
     },
     {
       path: '/staff/categories',
       name: 'staff-categories',
-      component: () => import('@/views/staff/StaffCategoriesView.vue'),
+      component: () => import('@/views/staff/category/StaffCategoriesView.vue'),
     },
     {
       path: '/staff/orders',
@@ -137,7 +137,7 @@ const router = createRouter({
     {
       path: '/staff/movements',
       name: 'staff-movements',
-      component: () => import('@/views/staff/StaffMovementsView.vue'),
+      component: () => import('@/views/staff/movement/StaffMovementsView.vue'),
     },
     {
       path: '/staff/products',
