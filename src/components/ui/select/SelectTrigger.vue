@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import type { SelectTriggerProps } from 'reka-ui'
 
-import type { HTMLAttributes } from 'vue'
 import { RiArrowDownSLine } from '@remixicon/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from 'cn'
 import { SelectIcon, SelectTrigger, useForwardProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
 
 const props = withDefaults(
-  defineProps<SelectTriggerProps & { class?: HTMLAttributes['class'], size?: 'sm' | 'default' }>(),
+  defineProps<SelectTriggerProps & { class?: HTMLAttributes['class'], size?: 'sm' | 'default' | 'lg'}>(),
   { size: 'default' },
 )
 
