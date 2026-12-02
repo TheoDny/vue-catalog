@@ -107,12 +107,12 @@ const router = createRouter({
     {
       path: '/staff/orders',
       name: 'staff-orders',
-      component: () => import('@/views/staff/StaffOrdersView.vue'),
+      component: () => import('@/views/staff/order/StaffOrdersView.vue'),
     },
     {
       path: '/staff/orders/:orderId',
       name: 'staff-order-detail',
-      component: () => import('@/views/staff/StaffOrderDetailView.vue'),
+      component: () => import('@/views/staff/order/StaffOrderDetailView.vue'),
     },
     {
       path: '/staff/restocks',
