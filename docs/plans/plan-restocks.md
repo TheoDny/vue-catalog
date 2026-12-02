@@ -40,10 +40,11 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 **Visual:** `staff-restocks-desktop.html`
 
-1. Filters: status, search reference/supplier, page 50.
+1. Filters apply only to **Needs attention**: search, multi-select status (DRAFT/SENT), multi-select supplier (`MultiFilterCombobox`). No date window — every action-needed restock is listed.
 2. Columns: reference, supplier name, status, line count, created.
-3. Empty: §21 no restocks + create CTA.
-4. Create: pick **one** supplier → `POST /staff/restocks` `{ supplierId }` → draft screen.
+3. **Recently decided** is always the newest 5 terminal restocks, unfiltered. No “View all terminal restocks”.
+4. Empty: §21 no restocks + create CTA when the API list is empty. When **Needs attention** has no rows (none exist, or filters match none), show `emptyCopy.restocksAttention` and keep **Recently decided**.
+5. Create: pick **one** supplier → `POST /staff/restocks` `{ supplierId }` → draft screen.
 
 ### Tests
 

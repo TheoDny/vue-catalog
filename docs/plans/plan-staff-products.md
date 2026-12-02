@@ -74,7 +74,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 1. SKU: editable **only on create**; show immutable after. Client regex `^[A-Za-z0-9._-]{1,64}$`, trim; `SKU_TAKEN`.
 2. Name, brand, TTC > 0, active VAT select (`GET /staff/vat-rates` — include inactive if current product still uses it, but new assignment active-only).
 3. Leaf category only (tree from `GET /staff/categories`).
-4. TipTap (`@tiptap/vue-3` StarterKit): paragraphs, headings, bold, italic, lists, links. No images/embeds/tables. Plain-text length 1–1000 after strip.
+4. TipTap in `ProductDescriptionEditor` (`@tiptap/vue-3` StarterKit + `@tiptap/extension-text-align`): headings, bold, italic, underline, lists, blockquote, text alignment. No images/embeds/tables/code. Plain-text length 1–1000 after strip.
 5. Images: 0–3; crop UI then `POST .../images` multipart `file`; reorder `PUT .../images/order` `{ imageIds }`; delete. JPEG/PNG/WebP.
 6. `version` on every save. Publish/unpublish: `POST .../publish` and `.../unpublish` `{ version }`.
 
