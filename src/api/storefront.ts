@@ -8,18 +8,32 @@ export interface CategoryNode {
   children?: CategoryNode[]
 }
 
+export interface CategorySummary {
+  id: string
+  name: string
+  description: string
+  slug: string
+}
+
 export interface ProductSummary {
   id: string
   name: string
   brand: string
   priceTtc: number
+  /** Some payloads still send this; catalog JSON uses `primaryImageUrl`. */
   imageUrl?: string | null
+  primaryImageUrl?: string | null
   stockQuantity?: number
   slug?: string
 }
 
+/** Public catalog image URL from either API field name. */
+export function productImageUrl(product: Pick<ProductSummary, 'imageUrl' | 'primaryImageUrl'>): string | undefined {
+  return product.imageUrl ?? product.primaryImageUrl ?? undefined
+}
+
 export interface HomePayload {
-  topLevelCategories: CategoryNode[]
+  topLevelCategories: CategorySummary[]
   carousel: { id: string; imageUrl: string; href: string }[]
   selections: { description: string; products: ProductSummary[] }
 }
@@ -36,6 +50,12 @@ export function getCatalogProducts(query: string): Promise<Page<ProductSummary>>
   return api(`/catalog/products${query}`)
 }
 
-export function getProduct(productId: string): Promise<ProductSummary & { descriptionHtml?: string; categoryPath?: CategoryNode[] }> {
+export function getProduct(productId: string): Promise<
+  ProductSummary & {
+    descriptionHtml?: string
+    categoryPath?: CategoryNode[]
+    images?: { url: string; sortOrder?: number }[]
+  }
+> {
   return api(`/catalog/products/${productId}`)
 }

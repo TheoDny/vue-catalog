@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { catalogCategoryLocation, catalogSearchLocation } from '@/lib/catalogNav'
+import { catalogCategoryLocation, catalogSearchLocation } from '@/lib/storefront/catalogNav'
 
 describe('catalogNav', () => {
   it('search submit goes to /catalog?q= with page 1', () => {

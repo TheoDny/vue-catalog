@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isBuyable, stockMessage } from '@/lib/stockMessage'
+import { isBuyable, stockMessage } from '@/lib/storefront/stockMessage'
 
 describe('stockMessage', () => {
   it('maps 0 to Out of stock and disables add', () => {
