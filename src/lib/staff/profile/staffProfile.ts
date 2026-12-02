@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { ApiError } from '@/api/errors'
+import type { SessionItem } from '@/api/account'
 import type { Me } from '@/api/types'
 
 /** Read-only identity fields for Employee+ profile. Email is never editable. */
@@ -45,9 +46,9 @@ export const PHOTO_CROP_SIZE = 256
 /** Staff password change. Mismatch is rejected before PATCH /me/password. */
 export const staffPasswordSchema = z
   .object({
-    currentPassword: z.string().min(1),
-    password: z.string().min(8),
-    passwordConfirmation: z.string().min(1),
+    currentPassword: z.string().min(1, 'Enter your current password'),
+    password: z.string().min(8, 'Use at least 8 characters'),
+    passwordConfirmation: z.string().min(1, 'Confirm the new password'),
   })
   .refine((v) => v.password === v.passwordConfirmation, {
     path: ['passwordConfirmation'],
@@ -62,6 +63,26 @@ export function passwordChangeRevokesOtherSessions(): boolean {
 /** Current session ends only via sidebar Log out — no Revoke button. */
 export function canRevokeSession(item: { current: boolean }): boolean {
   return !item.current
+}
+
+/** Device row title: `Desktop · Chrome 129 · Windows 11`, falling back to the UA label. */
+export function staffSessionTitle(item: SessionItem): string {
+  const browser = [item.browserName, item.browserVersion].filter(Boolean).join(' ')
+  return [item.deviceType, browser, item.operatingSystem].filter(Boolean).join(' · ') || item.userAgentLabel
+}
+
+/** Format a session ISO timestamp as `12 Oct 2026, 20:02`. */
+export function staffSessionDateTime(value?: string): string {
+  if (!value) return '—'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  return date.toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }
 
 /** API `409 CURRENT_SESSION` when revoke targeted the active cookie. */

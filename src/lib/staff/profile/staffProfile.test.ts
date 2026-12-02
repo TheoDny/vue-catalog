@@ -12,7 +12,10 @@ import {
   staffInitials,
   staffNamePatch,
   staffPasswordSchema,
-} from '@/lib/staffProfile'
+  staffSessionDateTime,
+  staffSessionTitle,
+} from '@/lib/staff/profile/staffProfile'
+import type { SessionItem } from '@/api/account'
 import type { Me } from '@/api/types'
 
 const me: Me = {
@@ -62,7 +65,7 @@ describe('staff profile identity', () => {
   })
 
   it('crops to a 256 square', async () => {
-    const { PHOTO_CROP_SIZE } = await import('@/lib/staffProfile')
+    const { PHOTO_CROP_SIZE } = await import('@/lib/staff/profile/staffProfile')
     expect(PHOTO_CROP_SIZE).toBe(256)
   })
 
@@ -91,5 +94,27 @@ describe('staff profile identity', () => {
     expect(canRevokeSession({ current: true })).toBe(false)
     expect(canRevokeSession({ current: false })).toBe(true)
     expect(isCurrentSessionError(new ApiError(409, 'CURRENT_SESSION', 'no'))).toBe(true)
+  })
+
+  it('joins device, browser version, and OS for the session title', () => {
+    const item: SessionItem = {
+      id: 's1',
+      current: true,
+      deviceType: 'Desktop',
+      browserName: 'Chrome',
+      browserVersion: '129',
+      operatingSystem: 'Windows 11',
+      userAgentLabel: 'Chrome 129 on Windows 11',
+      lastSeenAt: 'now',
+    }
+    expect(staffSessionTitle(item)).toBe('Desktop · Chrome 129 · Windows 11')
+    expect(staffSessionTitle({ ...item, deviceType: undefined, browserName: undefined, browserVersion: undefined, operatingSystem: undefined })).toBe(
+      'Chrome 129 on Windows 11',
+    )
+  })
+
+  it('formats session timestamps for the profile table', () => {
+    expect(staffSessionDateTime('2026-10-12T20:02:00.000Z')).toMatch(/12 Oct 2026/)
+    expect(staffSessionDateTime(undefined)).toBe('—')
   })
 })
