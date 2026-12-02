@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ConfirmChecklist from '@/components/states/ConfirmChecklist.vue'
+import ConfirmChecklist from '@/components/states/ConfirmChecklist.vue';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -9,7 +9,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+} from '@/components/ui/alert-dialog';
 
 defineProps<{
   open: boolean
@@ -47,7 +47,7 @@ const emit = defineEmits<{
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>{{ cancelLabel ?? 'Not yet' }}</AlertDialogCancel>
+        <AlertDialogCancel>{{ cancelLabel ?? 'Cancel' }}</AlertDialogCancel>
         <AlertDialogAction @click="emit('confirm')">{{ confirmLabel ?? 'Confirm' }}</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

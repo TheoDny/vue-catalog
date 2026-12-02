@@ -28,9 +28,54 @@ export const emptyCopy = {
     title: 'No restocks',
     description: 'Create a draft from a linked supplier.',
   },
+  saleOrders: {
+    title: 'No sale orders',
+    description: 'Nothing matches this search, status, delivery, or date range.',
+  },
+  restocksAttention: {
+    title: 'Nothing needs attention',
+    description: 'Drafts and sent restocks appear here. Clear filters if you narrowed the list.',
+  },
+  invitations: {
+    title: 'No invitations yet',
+    description: 'Send an Employee invitation. The invitee sets password, names, and optional photo.',
+  },
+  invitationsFilter: {
+    title: 'No invitations match',
+    description: 'Try another tab or clear the email search.',
+  },
+  vatRates: {
+    title: 'No VAT rates yet',
+    description: 'Create a rate so product forms can assign tax.',
+  },
+  vatRatesFilter: {
+    title: 'No VAT rates match',
+    description: 'Clear search, status, or usage filters to see the full directory.',
+  },
+  staffRoles: {
+    title: 'No staff accounts',
+    description: 'Staff invited from Invitations appear here once they accept.',
+  },
+  staffRolesFilter: {
+    title: 'No staff match',
+    description: 'Clear the name or email search to see the full directory.',
+  },
+
   linkedSupplier: {
     title: 'No linked supplier',
     description: 'This product cannot be added to a restock.',
+  },
+  suppliers: {
+    title: 'No suppliers yet',
+    description: 'Create a supplier so products can be linked and restocked.',
+  },
+  suppliersFilter: {
+    title: 'No suppliers match',
+    description: 'Clear the search to see the full network.',
+  },
+  supplierProducts: {
+    title: 'No products linked',
+    description: 'Link catalog products so this supplier can restock them.',
   },
   selections: {
     title: 'Our selections',
