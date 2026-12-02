@@ -6,8 +6,10 @@ export interface CartLine {
   name: string
   brand?: string
   quantity: number
-  unitPriceTtc: number
-  lineTotalTtc: number
+  /** Some payloads send this; live catalog JSON uses `priceTtc`. */
+  unitPriceTtc?: number
+  lineTotalTtc?: number
+  priceTtc?: number
   imageUrl?: string | null
 }
 
@@ -39,6 +41,6 @@ export function deleteCartLine(productId: string): Promise<CartResponse> {
   return api(`/cart/lines/${productId}`, { method: 'DELETE' })
 }
 
-export function mergeCart(guestCart: GuestCartLine[]): Promise<CartResponse> {
-  return api('/cart/merge', { method: 'POST', body: { guestCart } })
+export function mergeCart(lines: GuestCartLine[]): Promise<CartResponse> {
+  return api('/cart/merge', { method: 'POST', body: { lines } })
 }

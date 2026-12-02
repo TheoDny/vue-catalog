@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { notifyCartMerge } from '@/lib/cartMerge'
+import { notifyCartMerge } from '@/lib/cart/cartMerge'
 
 vi.mock('@/lib/toasts', () => ({
   toastAdjustments: vi.fn(),

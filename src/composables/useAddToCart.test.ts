@@ -31,4 +31,21 @@ describe('addOneToCart', () => {
     await addOneToCart('p1')
     expect(addCartLine).toHaveBeenCalledWith('p1', 1)
   })
+
+  it('posts the selected quantity', async () => {
+    setActivePinia(createPinia())
+    const { addCartLine } = await import('@/api/cart')
+    useSessionStore().setMe({
+      id: '1',
+      email: 'a@b.c',
+      firstName: 'A',
+      lastName: 'B',
+      role: 'CUSTOMER',
+      photoUrl: null,
+      createdAt: '',
+      version: 1,
+    })
+    await addOneToCart('p1', 3)
+    expect(addCartLine).toHaveBeenCalledWith('p1', 3)
+  })
 })
