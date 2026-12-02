@@ -36,7 +36,7 @@ describe('AccessState', () => {
   })
 
   it('maps VERSION_CONFLICT to DATA CHANGED copy', () => {
-    expect(copyForErrorCode('VERSION_CONFLICT', 409).eyebrow).toBe('DATA CHANGED')
+    expect(copyForErrorCode('VERSION_CONFLICT', 409)).toMatchObject({ eyebrow: 'DATA CHANGED' })
     expect(copyForErrorCode('VERSION_CONFLICT').title).toBe('Your changes conflict')
   })
 })
