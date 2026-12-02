@@ -4,3 +4,4 @@ dist
 graft/
 *.local
 .DS_Store
+coverage/
