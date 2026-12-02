@@ -117,22 +117,22 @@ const router = createRouter({
     {
       path: '/staff/restocks',
       name: 'staff-restocks',
-      component: () => import('@/views/staff/StaffRestocksView.vue'),
+      component: () => import('@/views/staff/restock/StaffRestocksView.vue'),
     },
     {
       path: '/staff/restocks/new',
       name: 'staff-restock-draft',
-      component: () => import('@/views/staff/StaffRestockDraftView.vue'),
+      component: () => import('@/views/staff/restock/StaffRestockDraftView.vue'),
     },
     {
       path: '/staff/restocks/:restockId/decision',
       name: 'staff-restock-decision',
-      component: () => import('@/views/staff/StaffRestockDecisionView.vue'),
+      component: () => import('@/views/staff/restock/StaffRestockDecisionView.vue'),
     },
     {
       path: '/staff/restocks/:restockId',
       name: 'staff-restock-detail',
-      component: () => import('@/views/staff/StaffRestockDetailView.vue'),
+      component: () => import('@/views/staff/restock/StaffRestockDetailView.vue'),
     },
     {
       path: '/staff/movements',
