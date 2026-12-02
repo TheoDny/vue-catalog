@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canRequestPasswordReset, forgotPasswordSuccessCopy } from '@/lib/forgotPassword'
+import { canRequestPasswordReset, forgotPasswordSuccessCopy } from '@/lib/auth/forgotPassword'
 
 describe('forgot password', () => {
   it('always uses the same success copy for known and unknown emails', () => {

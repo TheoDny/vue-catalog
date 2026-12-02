@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { postLoginPath } from '@/lib/authRedirect'
+import { postLoginPath } from '@/lib/auth/authRedirect'
 import type { Me } from '@/api/types'
 
 const customer: Me = {

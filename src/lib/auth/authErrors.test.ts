@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ApiError } from '@/api/errors'
-import { credentialsBanner, emailTakenBanner } from '@/lib/authErrors'
+import { credentialsBanner, emailTakenBanner } from '@/lib/auth/authErrors'
 
 describe('credentialsBanner', () => {
   it('uses the same INVALID_CREDENTIALS copy whether the email exists or not', () => {
