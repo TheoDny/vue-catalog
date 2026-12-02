@@ -162,32 +162,32 @@ const router = createRouter({
     {
       path: '/account',
       name: 'account',
-      component: () => import('@/views/account/DashboardView.vue'),
+      component: () => import('@/views/account/dashboard/DashboardView.vue'),
     },
     {
       path: '/account/information',
       name: 'account-information',
-      component: () => import('@/views/account/InformationView.vue'),
+      component: () => import('@/views/account/profile/InformationView.vue'),
     },
     {
       path: '/account/sessions',
       name: 'account-sessions',
-      component: () => import('@/views/account/SessionsView.vue'),
+      component: () => import('@/views/account/session/SessionsView.vue'),
     },
     {
       path: '/account/addresses',
       name: 'account-addresses',
-      component: () => import('@/views/account/AddressesView.vue'),
+      component: () => import('@/views/account/address/AddressesView.vue'),
     },
     {
       path: '/account/orders',
       name: 'account-orders',
-      component: () => import('@/views/account/OrdersView.vue'),
+      component: () => import('@/views/account/order/OrdersView.vue'),
     },
     {
       path: '/account/orders/:orderId',
       name: 'account-order-detail',
-      component: () => import('@/views/account/OrderDetailView.vue'),
+      component: () => import('@/views/account/order/OrderDetailView.vue'),
     },
     {
       path: '/access-denied',
