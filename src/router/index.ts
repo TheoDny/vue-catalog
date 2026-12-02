@@ -140,14 +140,19 @@ const router = createRouter({
       component: () => import('@/views/staff/StaffMovementsView.vue'),
     },
     {
+      path: '/staff/products',
+      name: 'staff-products',
+      redirect: '/staff/stock',
+    },
+    {
       path: '/staff/products/new',
       name: 'staff-product-new',
-      component: () => import('@/views/staff/StaffProductFormView.vue'),
+      component: () => import('@/views/staff/product/StaffProductFormView.vue'),
     },
     {
       path: '/staff/products/:productId',
       name: 'staff-product-edit',
-      component: () => import('@/views/staff/StaffProductFormView.vue'),
+      component: () => import('@/views/staff/product/StaffProductFormView.vue'),
     },
     {
       path: '/staff/profile',
@@ -157,7 +162,7 @@ const router = createRouter({
     {
       path: '/staff/stock',
       name: 'staff-stock',
-      component: () => import('@/views/staff/StaffStockView.vue'),
+      component: () => import('@/views/staff/stock/StaffStockView.vue'),
     },
     {
       path: '/account',
