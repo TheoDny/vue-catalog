@@ -87,12 +87,12 @@ const router = createRouter({
     {
       path: '/staff/roles',
       name: 'staff-roles',
-      component: () => import('@/views/staff/StaffRolesView.vue'),
+      component: () => import('@/views/staff/role/StaffRolesView.vue'),
     },
     {
       path: '/staff/invitations',
       name: 'staff-invitations',
-      component: () => import('@/views/staff/StaffInvitationsView.vue'),
+      component: () => import('@/views/staff/invitation/StaffInvitationsView.vue'),
     },
     {
       path: '/staff/homepage',
@@ -157,7 +157,7 @@ const router = createRouter({
     {
       path: '/staff/profile',
       name: 'staff-profile',
-      component: () => import('@/views/staff/StaffProfileView.vue'),
+      component: () => import('@/views/staff/profile/StaffProfileView.vue'),
     },
     {
       path: '/staff/stock',
