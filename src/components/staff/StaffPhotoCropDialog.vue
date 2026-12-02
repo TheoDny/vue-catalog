@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { cropCanvasToPhotoBlob, PHOTO_CROP_SIZE } from '@/lib/staffProfile'
+import { cropCanvasToPhotoBlob, PHOTO_CROP_SIZE } from '@/lib/staff/profile/staffProfile'
 import { toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canConfirmPreorder } from '@/lib/staffCannotConfirm'
+import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
 
 describe('canConfirmPreorder', () => {
   it('blocks Employee+ from confirming PREORDER', () => {

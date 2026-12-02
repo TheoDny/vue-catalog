@@ -9,11 +9,11 @@ export interface StaffNavItem {
 export const staffNav = {
   operations: [
     { label: 'Stock', to: '/staff/stock', minRole: 'EMPLOYEE' },
+    { label: 'Movements', to: '/staff/movements', minRole: 'EMPLOYEE' },
     { label: 'Restocks', to: '/staff/restocks', minRole: 'EMPLOYEE' },
     { label: 'Sale orders', to: '/staff/orders', minRole: 'EMPLOYEE' },
   ],
   catalog: [
-    { label: 'Products', to: '/staff/products', minRole: 'EMPLOYEE' },
     { label: 'Categories', to: '/staff/categories', minRole: 'MANAGER' },
     { label: 'Suppliers', to: '/staff/suppliers', minRole: 'MANAGER' },
     { label: 'Homepage', to: '/staff/homepage', minRole: 'MANAGER' },

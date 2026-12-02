@@ -1,14 +1,11 @@
-import type { NavigationGuardNext, RouteLocationNormalized } from 'vue-router'
 import type { AccountRole } from '@/api/types'
-import { canSee } from '@/lib/staffNav'
+import { canSee } from '@/lib/staff/_shared/staffNav'
 import { useSessionStore } from '@/stores/session'
+import type { RouteLocationNormalized, RouteLocationRaw } from 'vue-router'
 
 export function requiredStaffRole(path: string): AccountRole | null {
   if (!path.startsWith('/staff')) return null
-  if (
-    path.startsWith('/staff/roles') ||
-    path.startsWith('/staff/vat')
-  ) {
+  if (path.startsWith('/staff/roles') || path.startsWith('/staff/vat')) {
     return 'ADMIN'
   }
   if (
@@ -22,27 +19,36 @@ export function requiredStaffRole(path: string): AccountRole | null {
   return 'EMPLOYEE'
 }
 
+export function isCustomerAccountPath(path: string): boolean {
+  return path === '/account' || path.startsWith('/account/')
+}
+
+/** Global before-each guard. Returns a redirect location, or nothing to continue. */
 export async function staffGuard(
   to: RouteLocationNormalized,
   _from: RouteLocationNormalized,
-  next: NavigationGuardNext,
   session = useSessionStore(),
-): Promise<void> {
-  const minRole = requiredStaffRole(to.path)
-  if (!minRole) {
-    next()
-    return
-  }
+): Promise<void | RouteLocationRaw> {
   if (!session.loaded) {
     await session.load()
   }
-  if (session.isGuest) {
-    next({ path: '/login', query: { redirect: to.fullPath } })
+  if (isCustomerAccountPath(to.path)) {
+    if (session.isGuest) {
+      return { path: '/login', query: { redirect: to.fullPath } }
+    }
+    if (!session.isCustomer) {
+      return { name: 'access-denied' }
+    }
     return
+  }
+  const minRole = requiredStaffRole(to.path)
+  if (!minRole) {
+    return
+  }
+  if (session.isGuest) {
+    return { path: '/login', query: { redirect: to.fullPath } }
   }
   if (!session.me || !canSee(session.me.role, minRole)) {
-    next({ name: 'access-denied' })
-    return
+    return { name: 'access-denied' }
   }
-  next()
 }

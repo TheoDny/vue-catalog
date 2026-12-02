@@ -197,8 +197,6 @@ const router = createRouter({
   ],
 })
 
-router.beforeEach((to, from, next) => {
-  void staffGuard(to, from, next)
-})
+router.beforeEach((to, from) => staffGuard(to, from))
 
 export default router

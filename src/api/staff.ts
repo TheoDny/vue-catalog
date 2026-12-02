@@ -21,8 +21,8 @@ export function getStaffCategories(): Promise<{ items: unknown[] }> {
   return api('/staff/categories')
 }
 
-export function getStaffSuppliers(): Promise<Page<Record<string, unknown>>> {
-  return api('/staff/suppliers')
+export function getStaffSuppliers(query = ''): Promise<Page<Record<string, unknown>>> {
+  return api(`/staff/suppliers${query}`)
 }
 
 export function getStaffSupplier(id: string): Promise<Record<string, unknown>> {
@@ -62,5 +62,35 @@ export function getStaffInvitations(): Promise<{ items: unknown[] }> {
 }
 
 export function getStaffAccounts(): Promise<{ items: unknown[] }> {
-  return api('/staff/accounts')
+  // Always send `q` so PostgreSQL types the LIKE bind as text. A missing param is null
+  // and the backend query becomes `lower(bytea)`, which 500s (surfaced as 401 on /error).
+  return api('/staff/accounts?q=')
+}
+
+export function uploadStaffProductImage(productId: string, file: File): Promise<Record<string, unknown>> {
+  const body = new FormData()
+  body.append('file', file)
+  return api(`/staff/products/${productId}/images`, { method: 'POST', body })
+}
+
+/**
+ * PUT `/staff/products/{id}/images/order` — permutation of images that exist
+ * after deletes/uploads. First id is primary. Never use POST `/images` for this.
+ */
+export function reorderStaffProductImages(
+  productId: string,
+  imageIds: string[],
+): Promise<Record<string, unknown>> {
+  return api(`/staff/products/${productId}/images/order`, { method: 'PUT', body: { imageIds } })
+}
+
+/** PUT `/staff/homepage/carousel/order` — permutation of existing slide ids. */
+export function reorderHomepageCarousel(itemIds: string[]): Promise<Record<string, unknown>> {
+  return api('/staff/homepage/carousel/order', { method: 'PUT', body: { itemIds } })
+}
+
+export function uploadHomepageSlide(file: File, href: string): Promise<Record<string, unknown>> {
+  const body = new FormData()
+  body.append('file', file)
+  return api(`/staff/homepage/carousel?href=${encodeURIComponent(href)}`, { method: 'POST', body })
 }
