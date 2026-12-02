@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useQuery } from '@tanstack/vue-query'
+import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { computed, ref } from 'vue'
@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import AuthSplitLayout from '@/layouts/AuthSplitLayout.vue'
-import { emailTakenBanner } from '@/lib/authErrors'
-import { invitationPreviewCopy } from '@/lib/invitation'
+import { emailTakenBanner } from '@/lib/auth/authErrors'
+import { invitationPreviewCopy } from '@/lib/auth/invitation'
 import { invitationSchema } from '@/schemas/auth'
 import { useSessionStore } from '@/stores/session'
 
@@ -22,14 +22,15 @@ const session = useSessionStore()
 const banner = ref<string | null>(null)
 const token = computed(() => String(route.params.token ?? ''))
 
-const invitationQuery = useQuery({
+const invitationQuery = useReactiveQuery({
   queryKey: computed(() => ['invitation', token.value]),
   queryFn: () => getInvitation(token.value),
+  retry: false,
 })
 
 const preview = computed(() =>
-  invitationQuery.data.value
-    ? invitationPreviewCopy(invitationQuery.data.value.email, invitationQuery.data.value.role)
+  invitationQuery.data
+    ? invitationPreviewCopy(invitationQuery.data.email, invitationQuery.data.role)
     : null,
 )
 

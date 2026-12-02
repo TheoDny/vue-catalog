@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { invitationPreviewCopy } from '@/lib/invitation'
+import { invitationPreviewCopy } from '@/lib/auth/invitation'
 
 describe('invitation preview', () => {
   it('shows returned email read-only and the target role', () => {

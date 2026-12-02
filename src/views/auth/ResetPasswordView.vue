@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import AuthSplitLayout from '@/layouts/AuthSplitLayout.vue'
-import { resetConfirmBody } from '@/lib/resetPassword'
+import { resetConfirmBody } from '@/lib/auth/resetPassword'
 import { toastSuccess } from '@/lib/toasts'
 import { resetPasswordSchema } from '@/schemas/auth'
 

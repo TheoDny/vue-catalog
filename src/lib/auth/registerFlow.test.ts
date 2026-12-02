@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { postRegisterPath } from '@/lib/registerFlow'
+import { postRegisterPath } from '@/lib/auth/registerFlow'
 import type { Me } from '@/api/types'
 
 const me: Me = {

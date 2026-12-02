@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resetConfirmBody } from '@/lib/resetPassword'
+import { resetConfirmBody } from '@/lib/auth/resetPassword'
 
 describe('resetConfirmBody', () => {
   it('reads the route token into JSON token', () => {
