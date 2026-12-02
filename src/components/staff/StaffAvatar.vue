@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { staffInitials } from '@/lib/staffProfile'
+import { staffInitials } from '@/lib/staff/profile/staffProfile';
+import { computed } from 'vue';
 
 const props = defineProps<{
   photoUrl?: string | null
@@ -23,7 +23,7 @@ const initials = computed(() => staffInitials(props.firstName ?? '', props.lastN
   <span
     v-else
     :class="sizeClass ?? 'size-7'"
-    class="inline-flex items-center justify-center rounded-full bg-muted text-[11px] font-bold"
+    class="inline-flex items-center justify-center rounded-full bg-muted text-xs font-bold"
   >
     {{ initials }}
   </span>

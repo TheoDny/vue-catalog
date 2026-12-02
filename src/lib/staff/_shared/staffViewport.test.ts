@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { staffSidebarStacked } from '@/lib/staffViewport'
+import { staffSidebarStacked } from '@/lib/staff/_shared/staffViewport'
 
 describe('staffSidebarStacked', () => {
   it('stacks the sidebar below 768px and keeps it beside content on desktop', () => {
