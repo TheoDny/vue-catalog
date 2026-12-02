@@ -1,3 +1,4 @@
+import { ApiError } from '@/api/errors'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 
 /** Newest terminal restocks shown under "Recently decided" (never filtered). */
@@ -50,10 +51,15 @@ export function restockAcceptedUnits(lines: StaffRow[]): number {
   return lines.reduce((sum, line) => sum + staffNum(line, 'acceptedQuantity'), 0)
 }
 
-/** Optimistic-lock version; `0` is a valid starting version. */
+/** Optimistic-lock version; JPA `@Version` starts at `0`. */
 export function restockVersion(row: StaffRow): number {
-  if (row.version == null || row.version === '') return 1
+  if (row.version == null || row.version === '') return 0
   return staffNum(row, 'version')
+}
+
+/** True when POST `/send` failed because the draft is empty or already left DRAFT. */
+export function isRestockSendConflict(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 409 && error.code === 'CANCEL_NOT_ALLOWED'
 }
 
 /** Format an ISO timestamp as "12 Oct 2026, 15:04". */
