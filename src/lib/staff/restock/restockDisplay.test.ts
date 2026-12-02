@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { ApiError } from '@/api/errors'
 import {
   isRestockActionNeeded,
+  isRestockSendConflict,
   isRestockTerminal,
   restockAttentionList,
   restockDecidedMeta,
@@ -62,6 +64,11 @@ describe('restockDisplay', () => {
     expect(restockNextStep('DRAFT')).toBe('Review lines, then send')
     expect(restockNextStep('SENT')).toBe('Record accepted quantities')
     expect(restockVersion({ version: 0 })).toBe(0)
-    expect(restockVersion({})).toBe(1)
+    expect(restockVersion({})).toBe(0)
+  })
+
+  it('detects POST /send 409 CANCEL_NOT_ALLOWED', () => {
+    expect(isRestockSendConflict(new ApiError(409, 'CANCEL_NOT_ALLOWED', 'No lines.'))).toBe(true)
+    expect(isRestockSendConflict(new ApiError(409, 'VERSION_CONFLICT', 'Stale version.'))).toBe(false)
   })
 })

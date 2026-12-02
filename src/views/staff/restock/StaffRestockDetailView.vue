@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ApiError } from '@/api/errors'
 import { getStaffRestock, getStaffSupplier, staffMutate } from '@/api/staff'
 import { ConfirmActionDialog, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
@@ -8,17 +9,19 @@ import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StaffLayout from '@/layouts/StaffLayout.vue'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import {
-    isRestockTerminal,
-    restockAcceptedUnits,
-    restockOrderedUnits,
-    restockStatusClass,
-    restockVersion,
-    staffDateTime,
+  isRestockSendConflict,
+  isRestockTerminal,
+  restockAcceptedUnits,
+  restockOrderedUnits,
+  restockStatusClass,
+  restockVersion,
+  staffDateTime,
 } from '@/lib/staff/restock/restockDisplay'
 import { toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import { computed, reactive, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
 
 const session = useSessionStore()
 const route = useRoute()
@@ -92,21 +95,51 @@ function addLine(productId = addProductId.value): void {
   addProductId.value = NONE
 }
 
-async function saveDraft(): Promise<void> {
-  await staffMutate(`/staff/restocks/${id.value}`, 'PATCH', {
+function draftPatchBody(): { version: number; lines: { productId: string; orderedQuantity: number; comment?: string }[] } {
+  return {
     version: restockVersion(row.value),
     lines: draftLines.map((line) => ({
       productId: line.productId,
       orderedQuantity: Math.max(1, line.orderedQuantity),
       comment: session.me?.role === 'EMPLOYEE' ? undefined : line.comment,
     })),
-  })
-  toastSuccess('saved')
+  }
+}
+
+async function persistDraft(): Promise<void> {
+  await staffMutate(`/staff/restocks/${id.value}`, 'PATCH', draftPatchBody())
   await query.refetch()
 }
 
+async function saveDraft(): Promise<void> {
+  await persistDraft()
+  toastSuccess('saved')
+}
+
 async function send(): Promise<void> {
-  await staffMutate(`/staff/restocks/${id.value}/send`, 'POST')
+  try {
+    try {
+      await persistDraft()
+    } catch (error) {
+      if (error instanceof ApiError && error.code === 'VERSION_CONFLICT') {
+        await query.refetch()
+        await persistDraft()
+      } else if (!isRestockSendConflict(error)) {
+        throw error
+      }
+    }
+    await staffMutate(`/staff/restocks/${id.value}/send`, 'POST')
+  } catch (error) {
+    await query.refetch()
+    const current = staffStr((query.data ?? {}) as StaffRow, 'status', '').toUpperCase()
+    if (isRestockSendConflict(error) && current !== 'DRAFT') {
+      toastSuccess('saved')
+      confirmSend.value = false
+      return
+    }
+    toast.error(error instanceof ApiError ? error.message : 'Unable to send restock.')
+    return
+  }
   toastSuccess('saved')
   confirmSend.value = false
   await query.refetch()
@@ -248,9 +281,9 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
         <section class="rounded-lg border bg-card px-6 py-5">
           <h2 class="text-base font-bold">Lifecycle</h2>
           <div class="relative mt-8 flex justify-between px-6">
-            <div class="absolute inset-x-16 top-2 h-0.5 bg-muted" />
+            <div class="absolute inset-x-16 top-3 h-0.5 bg-muted" />
             <div
-              class="absolute left-16 top-2 h-0.5 bg-primary"
+              class="absolute left-16 top-3 h-0.5 bg-primary"
               :style="{ width: terminal ? 'calc(100% - 8rem)' : status === 'SENT' ? '50%' : '0' }"
             />
             <div v-for="step in (['DRAFT', 'SENT', 'DECISION'] as const)" :key="step" class="relative z-10 w-45 text-center">
@@ -258,7 +291,7 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
                 class="inline-flex size-4 items-center justify-center rounded-full text-[9px] text-white"
                 :class="stepDone(step) ? (step === 'DECISION' && status.includes('PARTIAL') ? 'bg-[#f5c96d]' : 'bg-primary') : 'bg-muted'"
               >
-                {{ stepDone(step) ? '✓' : '' }}
+                {{ stepDone(step) ? '✓' : '&nbsp;' }}
               </span>
               <p class="mt-3 text-xs font-bold">{{ step }}</p>
               <p class="mt-1 text-xs text-muted-foreground">
