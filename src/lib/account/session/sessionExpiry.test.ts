@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ApiError } from '@/api/errors'
-import { sessionExpiryState } from '@/lib/sessionExpiry'
+import { sessionExpiryState } from '@/lib/account/session/sessionExpiry'
 
 describe('sessionExpiryState', () => {
   it('maps 401 to session-expired plus login copy', () => {
@@ -11,6 +11,6 @@ describe('sessionExpiryState', () => {
 
   it('maps VERSION_CONFLICT to DATA CHANGED', () => {
     const state = sessionExpiryState(new ApiError(409, 'VERSION_CONFLICT', 'stale'))
-    expect(state.eyebrow).toBe('DATA CHANGED')
+    expect(state).toMatchObject({ eyebrow: 'DATA CHANGED' })
   })
 })
