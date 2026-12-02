@@ -89,9 +89,9 @@ Access denial must not expose private order, account, or staff data (§21).
 **Visual:** `states-confirmations-feedback-desktop.html`  
 **Spec:** §18.3 for staff status changes
 
-### Toasts (Sonner)
+### Generic confirmation (`confirm()`)
 
-Cart merge/caps, save/publish, restock accepted, role change, session revoked.
+Use `confirm()` from `@/lib/confirm` for yes/no prompts (like `window.confirm`). `App.vue` mounts `ConfirmDialogHost`. Title defaults to **Are you sure?**; omit `description` to skip that element. Optional `confirmLabel` / `cancelLabel` replace **Confirm** / **Cancel**. Staff status changes still use `ConfirmActionDialog` (five checklist facts).
 
 ### Modal confirmations (staff)
 

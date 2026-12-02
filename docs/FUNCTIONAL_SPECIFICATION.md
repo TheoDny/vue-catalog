@@ -291,11 +291,13 @@ SKU is immutable after product creation.
 The product description:
 
 - is required;
-- is edited in a TipTap rich-text editor (`@tiptap/vue-3` with StarterKit);
+- is edited in a TipTap rich-text editor (`@tiptap/vue-3` with StarterKit and
+  `@tiptap/extension-text-align`);
 - is stored as HTML produced by that editor;
-- allows paragraphs, headings, bold, italic, bullet lists, ordered lists, and
-  links;
-- does not allow images, embeds, tables, or custom HTML outside the schema;
+- allows paragraphs, headings, bold, italic, underline, bullet lists, ordered
+  lists, blockquote, text alignment, and links;
+- does not allow images, embeds, tables, code blocks, or custom HTML outside
+  the schema;
 - has a plain-text length of 1–1000 characters after tags are stripped;
 - is rendered as HTML on product detail and as plain text in search.
 
@@ -643,9 +645,10 @@ The product detail page shows:
 The storefront must render the allowed TipTap schema faithfully:
 
 - paragraphs;
-- heading level used by StarterKit (shown as a section heading);
-- bold and italic;
+- headings;
+- bold, italic, and underline;
 - ordered and unordered lists;
+- blockquote and text alignment;
 - links.
 
 Catalog cards, Home cards, and search snippets use the stripped plain-text

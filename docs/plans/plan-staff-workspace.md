@@ -15,6 +15,8 @@ Shared chrome for every staff screen. Individual features have their own plans. 
 
 Default landing after Employee+ login: **Stock list** `/staff/stock` (§1.2, §2.2).
 
+Staff (and account) screens keep the `views/` vs `lib/` split, nested by domain: `src/views/staff/<domain>/` for pages (`_shared` for `StaffResourceView.vue`), `src/lib/staff/<domain>/` for helpers and tests (`_shared` for nav, record parsers, viewport). Customer account uses the same pattern under `src/views/account/` and `src/lib/account/`. URLs are unchanged.
+
 ---
 
 ## Git branches

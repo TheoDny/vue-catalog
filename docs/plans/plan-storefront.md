@@ -147,7 +147,7 @@ Nobody shows exact stock in filter counts.
 
 1. `404` (unknown or hidden) → not-found storefront state; **Return home** / **Open catalog** (`states-errors-access-desktop.html`). Do not reveal that a hidden SKU exists.
 2. Gallery in `sortOrder`; brand, name, TTC.
-3. Render `descriptionHtml` as HTML for allowed TipTap tags only (paragraphs, heading, bold, italic, lists, links). **Not** escaped plain text.
+3. Render `descriptionHtml` as HTML for the staff editor schema (paragraphs, headings, bold, italic, underline, lists, blockquote, text alignment, links). **Not** escaped plain text.
 4. Category path breadcrumbs → catalog with that slug.
 5. Stock message same table as cards.
 6. Quantity selector + Add to cart **only when buyable**. If stock hits 0 while open, next add fails and refresh detail.
