@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyValidatedCart, shouldFetchSessionCart } from '@/lib/cartRevalidate'
+import { applyValidatedCart, shouldFetchSessionCart } from '@/lib/cart/cartRevalidate'
 
 describe('cart revalidate', () => {
   it('Guest validate replaces local quantities and drops removed products', () => {

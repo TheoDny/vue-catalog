@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import type { GuestCartLine } from '@/api/types'
+import { dropSelectedLines } from '@/lib/cart/guestCartLines'
 
 /**
  * Guest cart persisted on the device (product id + quantity only).
@@ -41,11 +42,15 @@ export const useGuestCartStore = defineStore(
       lines.value = lines.value.filter((line) => line.productId !== productId)
     }
 
+    function removeMany(productIds: string[]): void {
+      lines.value = dropSelectedLines(lines.value, productIds)
+    }
+
     function clear(): void {
       lines.value = []
     }
 
-    return { lines, itemCount, add, setQuantity, remove, clear }
+    return { lines, itemCount, add, setQuantity, remove, removeMany, clear }
   },
   {
     persist: true,

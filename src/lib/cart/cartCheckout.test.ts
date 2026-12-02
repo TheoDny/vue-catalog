@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canShowCheckoutCta } from '@/lib/cartCheckout'
+import { canShowCheckoutCta } from '@/lib/cart/cartCheckout'
 
 describe('canShowCheckoutCta', () => {
   it('hides checkout when the cart is empty or the shopper is staff', () => {
