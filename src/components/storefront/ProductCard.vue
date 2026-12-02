@@ -20,7 +20,7 @@ function addToCart(): void {
 </script>
 
 <template>
-  <article class="flex h-62 min-w-50 flex-col rounded-2xl border bg-card p-2 xl:p-3 shadow-sm">
+  <article class="flex h-62 w-56 xl:w-50 flex-col rounded-2xl border bg-card p-2 xl:p-3 shadow-sm">
     <div class="relative">
       <component
         :is="interactive ? RouterLink : 'div'"
@@ -28,7 +28,7 @@ function addToCart(): void {
         class="min-h-0 flex-1"
       >
         <div class="h-28 overflow-hidden rounded-lg bg-muted">
-          <img v-if="imageUrl" :src="imageUrl" :alt="product.name" class="h-full w-full object-cover" />
+          <img v-if="imageUrl" :src="imageUrl" :alt="product.name" class="h-full w-full object-contain" />
         </div>
         <p class="mt-3 text-xs uppercase tracking-wide text-muted-foreground">{{ product.brand }}</p>
         <h3 class="mt-1 text-base font-bold leading-tight">{{ product.name }}</h3>

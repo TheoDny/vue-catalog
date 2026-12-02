@@ -117,7 +117,7 @@ const iconBg = ['bg-[#e8f0d8] text-[#55713e]', 'bg-[#f3e6d8] text-[#c88757]', 'b
         </Button>
       </template>
     </EmptyState>
-    <div v-else class="mt-4 grid" :class="preview ? 'grid-cols-4 gap-5' : 'grid-cols-2 gap-4 md:grid-cols-4 md:gap-5'">
+    <div v-else class="mt-2 flex flex-wrap justify-evenly gap-x-8 gap-y-4 sm:gap-4 sm:justify-start">
       <ProductCard
         v-for="product in home.selections.products.slice(0, 8)"
         :key="product.id"

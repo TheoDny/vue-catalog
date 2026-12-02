@@ -165,7 +165,7 @@ function pageLink(page: number) {
         </Sheet>
       </div>
 
-      <div class="mt-4 grid gap-2 xl:gap-6 md:grid-cols-[--spacing(66.5)_1fr]">
+      <div class="mt-4 grid gap-4 xl:gap-6 md:grid-cols-[--spacing(66.5)_1fr]">
         <aside v-if="isDesktop" class="rounded-2xl border bg-card p-4">
           <CatalogFiltersPanel
             v-model="draft"
@@ -195,7 +195,7 @@ function pageLink(page: number) {
             class="mt-2 h-192"
             type="auto"
           >
-            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6">
+            <div class="flex flex-wrap justify-evenly gap-4 md:justify-start">
               <ProductCard v-for="product in catalog?.items" :key="product.id" :product="product" />
             </div>
           </ScrollArea>
