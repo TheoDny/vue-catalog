@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getCatalogProducts, getCategories } from '@/api/storefront'
+import { catalogBrandNames, getCatalogProducts, getCategories } from '@/api/storefront'
 import { emptyCopy, EmptyState, PageSkeleton } from '@/components/states'
 import CatalogFiltersPanel from '@/components/storefront/CatalogFilters.vue'
 import ProductCard from '@/components/storefront/ProductCard.vue'
@@ -24,7 +24,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
-const PAGE_SIZE = 24
+const PAGE_SIZE = 27
 const route = useRoute()
 const router = useRouter()
 const priceError = ref<string | null>(null)
@@ -47,10 +47,7 @@ const { data: categoryTree } = useQuery({
 })
 
 const categoryNodes = computed(() => categoryTree.value?.items ?? [])
-const brandsOnPage = computed(() => {
-  const items = catalog.value?.items ?? []
-  return [...new Set(items.map((item) => item.brand).filter(Boolean))]
-})
+const brands = computed(() => catalogBrandNames(catalog.value))
 const showingRange = computed(() => {
   const total = catalog.value?.totalItems ?? 0
   if (!total) return null
@@ -158,7 +155,7 @@ function pageLink(page: number) {
               <CatalogFiltersPanel
                 v-model="draft"
                 :nodes="categoryNodes"
-                :brands="brandsOnPage"
+                :brands="brands"
                 :price-error="priceError"
                 @apply="applyDraft"
                 @clear="pushFilters(clearFiltersKeepQ(filters))"
@@ -173,7 +170,7 @@ function pageLink(page: number) {
           <CatalogFiltersPanel
             v-model="draft"
             :nodes="categoryNodes"
-            :brands="brandsOnPage"
+            :brands="brands"
             :price-error="priceError"
             @apply="applyDraft"
             @clear="pushFilters(clearFiltersKeepQ(filters))"
@@ -195,7 +192,7 @@ function pageLink(page: number) {
           </EmptyState>
           <ScrollArea
             v-else
-            class="mt-2 h-[calc(3*15.5rem+2*1rem)] xl:h-[calc(3*15.5rem+2*1.25rem)]"
+            class="mt-2 h-192"
             type="auto"
           >
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6">

@@ -98,7 +98,7 @@ function apply(): void {
     <Separator class="my-4" />
     <h3 class="text-sm font-bold">Brand</h3>
     <div class="mt-2 max-h-42 overflow-auto rounded-md border p-2">
-      <p v-if="!brands.length" class="py-1 text-xs text-muted-foreground">No brands on this page</p>
+      <p v-if="!brands.length" class="py-1 text-xs text-muted-foreground">No matching brands</p>
       <label v-for="brand in brands" :key="brand" class="flex items-center gap-2 py-1 text-xs font-normal">
         <Checkbox
           :model-value="draft.brand.includes(brand)"

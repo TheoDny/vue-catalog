@@ -46,7 +46,23 @@ export function getHome(): Promise<HomePayload> {
   return api('/home')
 }
 
-export function getCatalogProducts(query: string): Promise<Page<ProductSummary>> {
+export interface BrandFacet {
+  value: string
+  count: number
+}
+
+export interface CatalogPage extends Page<ProductSummary> {
+  facets?: {
+    brands?: BrandFacet[]
+  }
+}
+
+/** Brand checkbox labels from the catalog payload (full filter match, not the current page only). */
+export function catalogBrandNames(page: CatalogPage | undefined): string[] {
+  return (page?.facets?.brands ?? []).map((facet) => facet.value).filter(Boolean)
+}
+
+export function getCatalogProducts(query: string): Promise<CatalogPage> {
   return api(`/catalog/products${query}`)
 }
 

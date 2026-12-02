@@ -107,13 +107,13 @@ If `selections.products` empty: keep heading, CTA to catalog (§5.3, §21). Out 
 1. Title **Catalog**; subtitle per mockup.
 2. In-catalog search + **Sort** control: Name A-Z (default `NAME_ASC`), Name Z-A, Price ascending, Price descending. No relevance.
 3. Sidebar (desktop) / overlay (mobile):
-   - Category tree from `GET /categories`; **All products**. Query `category={slug}` matches **that category only** (not descendants).
-   - Brand: repeatable query `brand` (OR). The list payload has **no** `facets`; checkbox options are the unique `brand` values on the current page `items`.
+   - Category tree from `GET /categories`; **All products**. Query `category={slug}` includes descendants of that node. Repeatable; OR across selected categories.
+   - Brand: repeatable query `brand` (OR). Checkbox options come from `facets.brands` on `GET /catalog/products` (all matching products, not only the current page). The facet list ignores the `brand` query so other brands stay available.
    - Availability: single **In stock** (`availability=IN_STOCK`). Helper: out-of-stock stay listed unless this filter is on.
    - Price Min € / Max € inclusive. Invalid range: show validation, do not send.
 4. Applied filters as removable chips; **Clear all filters** keeps `q`.
 5. Any change of search/category/filter/sort resets `page` to 1.
-6. Grid of 24 `ProductSummary` cards.
+6. Grid of 27 `ProductSummary` cards.
 7. Pagination: previous, next, first, last, visible page numbers. Keep query params.
 8. Empty: §21 empty catalog — explain no match, offer clear search/filters (`states-loading-empty-desktop.html`).
 9. Loading skeletons from the same states mockup.
@@ -130,7 +130,7 @@ Nobody shows exact stock in filter counts.
 
 ### Tests
 
-1. Query builder: default `sort=NAME_ASC`; `category` is a slug (exact match); `brand` is repeatable; filter/sort/search reset `page` to 1; `Clear all` keeps `q`. No `facets` object.
+1. Query builder: default `sort=NAME_ASC`; `category` is a repeatable slug; `brand` is repeatable; filter/sort/search reset `page` to 1; `Clear all` keeps `q`. Brand checkboxes use `facets.brands`.
 2. Invalid price range is rejected client-side and not sent.
 3. Stock helper: 0 → `Out of stock` + disabled add; 1–5 → `Only N left`; omitted → no message.
 4. Empty result uses the catalog empty state.
