@@ -24,7 +24,7 @@ Do not commit on `develop` or `master`. Do not reuse a feature branch. Do not ad
 ## Visual rules
 
 - Public, auth, customer: implement **desktop and mobile** mockups.
-- Staff / manager / admin: **desktop only**; same sidebar stacked if the viewport is narrow.
+- Staff / manager / admin: **desktop first**; below 768px the same nav opens in a left Sheet so the page stays usable.
 - Match English copy and tokens from [`html-mockup.css`](../visuals/html-mockup.css) (`--ink`, `--primary` `#0b6b4f`, `--gold`, `--page`, Inter).
 - Gallery: [`visuals/index.html`](../visuals/index.html). Implement against HTML mockups, not missing SVG files.
 - Do not add screens that are out of spec (§1.5).

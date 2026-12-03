@@ -94,11 +94,16 @@ Show/hide items with §19. Manager demoted while a Manager page is open: next mu
 
 ## Sub-feature D — Viewport
 
-Staff mockups are **desktop**. Do not invent a separate mobile staff visual unless later specified; use the same sidebar/content, stacked if needed. Storefront/customer have explicit mobile mockups.
+Staff mockups are **desktop**. Storefront/customer have explicit mobile mockups.
+
+On viewports below **768px** (`staffSidebarStacked`), do not stack the sidebar above the page: it takes the whole screen. Hide the persistent aside, put a hamburger + **MyCatalog** in the content header, and open the **same** nav in a left shadcn **Sheet**. Close the sheet on route change. From 768px the sidebar stays beside content.
+
+Profile and **Log out** stay in the top-right header on every width.
 
 ### Tests
 
-1. Shell renders the same nav items when a narrow viewport is mocked; no extra staff-mobile routes.
+1. Shell renders the same nav items in the mobile sheet as in the desktop aside; no extra staff-mobile routes.
+2. Narrow chrome exposes **Open navigation**; the aside is `hidden` until `md`.
 
 ---
 
