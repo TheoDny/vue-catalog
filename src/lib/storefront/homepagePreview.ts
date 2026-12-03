@@ -1,4 +1,4 @@
-import type { CategorySummary, HomePayload, ProductSummary } from '@/api/storefront'
+import { DEFAULT_HOME_HERO, type CategorySummary, type HomeHero, type HomePayload, type ProductSummary } from '@/api/storefront'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { HOMEPAGE_SLOT_LIMIT } from '@/lib/staff/homepage/staffHomepage'
 
@@ -9,8 +9,21 @@ export function homepagePreviewCarousel(slides: StaffRow[]): HomePayload['carous
       id: staffStr(slide, 'id', ''),
       imageUrl: staffStr(slide, 'imageUrl', ''),
       href: staffStr(slide, 'href', '/'),
+      kicker: staffStr(slide, 'kicker', ''),
+      title: staffStr(slide, 'title', ''),
+      ctaLabel: staffStr(slide, 'ctaLabel', ''),
     }))
     .filter((slide) => Boolean(slide.id && slide.id !== '—' && slide.imageUrl && slide.imageUrl !== '—'))
+}
+
+/** Fill blank hero fields with the storefront fallback copy. */
+export function homepageResolvedHero(hero: HomeHero | undefined): HomeHero {
+  return {
+    kicker: hero?.kicker.trim() || DEFAULT_HOME_HERO.kicker,
+    title: hero?.title.trim() || DEFAULT_HOME_HERO.title,
+    ctaLabel: hero?.ctaLabel.trim() || '',
+    ctaHref: hero?.ctaHref.trim() || DEFAULT_HOME_HERO.ctaHref,
+  }
 }
 
 function optionalUrl(value: unknown): string | undefined {
@@ -76,9 +89,11 @@ export function homepagePreviewHome(input: {
   selectedIds: string[]
   isDisplayable: (id: string) => boolean
   productById: (id: string) => StaffRow | undefined
+  hero?: HomeHero
 }): HomePayload {
   return {
     topLevelCategories: input.categories,
+    hero: homepageResolvedHero(input.hero),
     carousel: homepagePreviewCarousel(input.slides),
     selections: {
       description: input.description,
@@ -95,8 +110,18 @@ export function homepagePreviewAllowsAction(preview: boolean): boolean {
 /** Layout width of the storefront Home inside the staff preview (desktop, not the panel). */
 export const HOMEPAGE_PREVIEW_DESKTOP_WIDTH = 1280
 
-/** Scale a 1280px Home into the preview frame. Never upscale. */
-export function homepagePreviewScale(frameWidth: number, desktopWidth = HOMEPAGE_PREVIEW_DESKTOP_WIDTH): number {
-  if (frameWidth <= 0 || desktopWidth <= 0) return 1
-  return Math.min(1, frameWidth / desktopWidth)
+/** Layout width of the storefront Home inside the staff mobile preview. */
+export const HOMEPAGE_PREVIEW_MOBILE_WIDTH = 390
+
+export type HomepagePreviewViewport = 'desktop' | 'mobile'
+
+/** Pixel width of a preview viewport. */
+export function homepagePreviewFrameWidth(viewport: HomepagePreviewViewport): number {
+  return viewport === 'mobile' ? HOMEPAGE_PREVIEW_MOBILE_WIDTH : HOMEPAGE_PREVIEW_DESKTOP_WIDTH
+}
+
+/** Scale a designed Home into the preview frame. Never upscale. */
+export function homepagePreviewScale(frameWidth: number, layoutWidth = HOMEPAGE_PREVIEW_DESKTOP_WIDTH): number {
+  if (frameWidth <= 0 || layoutWidth <= 0) return 1
+  return Math.min(1, frameWidth / layoutWidth)
 }
