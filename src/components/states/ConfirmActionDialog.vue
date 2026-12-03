@@ -48,7 +48,8 @@ const emit = defineEmits<{
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel>{{ cancelLabel ?? 'Cancel' }}</AlertDialogCancel>
-        <AlertDialogAction @click="emit('confirm')">{{ confirmLabel ?? 'Confirm' }}</AlertDialogAction>
+        <!-- Capture so confirm runs before the dialog closes and the parent clears its action. -->
+        <AlertDialogAction @click.capture="emit('confirm')">{{ confirmLabel ?? 'Confirm' }}</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

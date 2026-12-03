@@ -87,12 +87,13 @@ function openCancelPreorder(): void {
 }
 
 async function run(): Promise<void> {
-  if (!confirm.value) return
-  const erasing = confirm.value.title === 'Cancel PREORDER'
-  const cancelling = confirm.value.title === 'Cancel paid order'
+  const action = confirm.value
+  if (!action) return
+  const erasing = action.title === 'Cancel PREORDER'
+  const cancelling = action.title === 'Cancel paid order'
   if ((erasing || cancelling) && !motiveOk.value) return
   const result = await staffMutate<Record<string, unknown>>(
-    confirm.value.path,
+    action.path,
     'POST',
     erasing || cancelling ? { motive: motive.value.trim() } : undefined,
   )
