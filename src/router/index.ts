@@ -16,8 +16,7 @@ const router = createRouter({
     },
     {
       path: '/checkout/confirm',
-      name: 'checkout-confirm',
-      component: () => import('@/views/checkout/ConfirmPreorderView.vue'),
+      redirect: '/checkout',
     },
     {
       path: '/preorders/:token',

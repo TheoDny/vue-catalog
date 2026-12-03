@@ -41,3 +41,29 @@ export function guestCheckoutReady(email: string, address: CheckoutAddressInput)
 export function customerCheckoutReady(addressId: string | undefined, lineCount: number): boolean {
   return Boolean(addressId) && lineCount > 0
 }
+
+/** Keep only cart-page selection; if none was stored, keep every hydrated line. */
+export function selectedCheckoutLines<T extends { productId: string }>(
+  lines: T[],
+  selectedIds: string[] | null | undefined,
+): T[] {
+  if (!selectedIds?.length) return lines
+  return lines.filter((line) => selectedIds.includes(line.productId))
+}
+
+/** Preview payload first, then validated cart lines, then local guest lines. */
+export function checkoutReviewLines<
+  P extends { productId: string; quantity: number },
+  H extends { productId: string; quantity: number },
+  L extends { productId: string; quantity: number },
+>(
+  previewLines: P[] | undefined,
+  hydratedLines: H[],
+  localLines: L[],
+  selectedIds: string[] | null | undefined,
+): P[] | H[] | L[] {
+  if (previewLines?.length) return previewLines
+  const hydrated = selectedCheckoutLines(hydratedLines, selectedIds)
+  if (hydrated.length) return hydrated
+  return selectedCheckoutLines(localLines, selectedIds)
+}

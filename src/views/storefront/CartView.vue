@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { deleteCartLine, getCart, patchCartLine, validateGuestCart } from '@/api/cart'
-import { emptyCopy, EmptyState, PageSkeleton } from '@/components/states'
+import { accessCopy, AccessState, emptyCopy, EmptyState, PageSkeleton } from '@/components/states'
 import QuantityStepper from '@/components/storefront/QuantityStepper.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -19,11 +19,12 @@ import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { canShowCheckoutCta } from '@/lib/cart/cartCheckout'
 import { cartGrandTotalTtc, cartLineUnitTtc } from '@/lib/cart/cartMoney'
-import { applyValidatedCart } from '@/lib/cart/cartRevalidate'
+import { applyValidatedCart, emptyCartResponse, shouldFetchSessionCart } from '@/lib/cart/cartRevalidate'
 import { toastAdjustments } from '@/lib/toasts'
 import { useCheckoutDraftStore } from '@/stores/checkoutDraft'
 import { useGuestCartStore } from '@/stores/guestCart'
 import { useSessionStore } from '@/stores/session'
+import { RiCloseLine } from '@remixicon/vue'
 import { cn } from 'cn'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
@@ -38,11 +39,12 @@ const guestKey = computed(() => guestCart.lines.map((line) => `${line.productId}
 const cartQuery = useReactiveQuery({
   queryKey: computed(() => ['cart-page', session.isGuest, guestKey.value]),
   queryFn: async () => {
-    if (session.isGuest) {
-      return validateGuestCart(guestCart.lines)
-    }
+    const mode = shouldFetchSessionCart(session.isGuest, guestCart.lines.length)
+    if (mode === 'empty') return emptyCartResponse()
+    if (mode === 'validate') return validateGuestCart(guestCart.lines)
     return getCart()
   },
+  enabled: computed(() => session.loaded),
 })
 
 const lines = computed(() => cartQuery.data?.lines ?? [])
@@ -121,6 +123,11 @@ function goCheckout(): void {
       <h1 class="mt-2 text-4xl font-bold">Choose what to buy</h1>
       <p class="mt-2 text-sm text-muted-foreground">Select any combination. Items you leave unchecked stay in your cart.</p>
       <PageSkeleton v-if="cartQuery.isPending" class="mt-6" variant="table" />
+      <AccessState v-else-if="cartQuery.isError" class="mt-6" v-bind="accessCopy.loadFailed">
+        <template #action>
+          <Button type="button" @click="cartQuery.refetch()">Try again</Button>
+        </template>
+      </AccessState>
       <EmptyState
         v-else-if="!lines.length"
         :title="emptyCopy.cart.title"
@@ -188,8 +195,8 @@ function goCheckout(): void {
                 @update:model-value="(value) => setQty(line.productId, value)"
               />
               <p v-else class="w-35.5" />
-              <Button variant="destructive" type="button" @click="remove(line.productId)">
-                Remove
+              <Button variant="destructive" type="button" size="icon" @click="remove(line.productId)">
+                <RiCloseLine/>
               </Button>
             </CardContent>
           </Card>

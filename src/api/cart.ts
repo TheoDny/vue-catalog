@@ -10,6 +10,7 @@ export interface CartLine {
   unitPriceTtc?: number
   lineTotalTtc?: number
   priceTtc?: number
+  vatPercentage?: number
   imageUrl?: string | null
 }
 

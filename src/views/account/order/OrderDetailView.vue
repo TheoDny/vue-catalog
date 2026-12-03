@@ -11,7 +11,7 @@ import { toastSuccess } from '@/lib/toasts'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
 import { staffOrderHasAction } from '@/lib/staff/order/staffOrderDetail'
 import { staffNum, staffStatusClass, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
-import { formatReservation } from '@/lib/checkout/reservationClock'
+import { useReservationClock } from '@/composables/useReservationClock'
 import { useSessionStore } from '@/stores/session'
 
 const route = useRoute()
@@ -31,7 +31,10 @@ function allowed(name: string, fallback: boolean): boolean {
 const canPay = computed(() => allowed('PAY', status.value === 'PREORDER'))
 const canCancelPreorder = computed(() => allowed('CANCEL_PREORDER', status.value === 'PREORDER'))
 const canCancelPlaced = computed(() => allowed('CANCEL_PLACED', status.value === 'PLACED'))
-const seconds = computed(() => staffNum(row.value, 'reservationSecondsLeft'))
+const clock = useReservationClock(
+  () => row.value.expiresAt,
+  () => staffNum(row.value, 'reservationSecondsLeft'),
+)
 
 async function pay(): Promise<void> {
   await payOrder(orderId.value)
@@ -60,7 +63,7 @@ async function cancel(): Promise<void> {
         </span>
       </div>
       <p class="mt-2 text-xs text-muted-foreground">Commercial information below is a fixed snapshot.</p>
-      <p v-if="status === 'PREORDER'" class="mt-2 text-sm">Reservation {{ formatReservation(seconds) }} left</p>
+      <p v-if="status === 'PREORDER'" class="mt-2 text-sm tabular-nums">Reservation {{ clock.label }} left</p>
       <div class="mt-4">
         <OrderSnapshot :row="row" />
       </div>

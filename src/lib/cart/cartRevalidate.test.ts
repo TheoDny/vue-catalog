@@ -20,4 +20,8 @@ describe('cart revalidate', () => {
     expect(shouldFetchSessionCart(true)).toBe('validate')
     expect(shouldFetchSessionCart(false)).toBe('get')
   })
+
+  it('skips validate when the guest cart has no lines', () => {
+    expect(shouldFetchSessionCart(true, 0)).toBe('empty')
+  })
 })
