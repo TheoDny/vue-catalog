@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { cartGrandTotalTtc, cartLineTotalTtc } from '@/lib/cart/cartMoney'
+import {
+  cartGrandTotalTtc,
+  cartItemsHt,
+  cartItemsVat,
+  cartLineTotalTtc,
+  cartLineUnitTtc,
+  SIMULATED_DELIVERY_FEE,
+} from '@/lib/cart/cartMoney'
 
 const props = defineProps<{
   lines: {
-    name: string
+    productId?: string
+    name?: string
     quantity: number
     imageUrl?: string | null
     lineTotalTtc?: number | null
@@ -30,10 +38,9 @@ const mapped = computed(() =>
   })),
 )
 const total = computed(() => cartGrandTotalTtc({ totalTtc: props.totalTtc, lines: mapped.value }))
-const itemsHt = computed(() => {
-  if (props.totalHt != null) return Number(props.totalHt)
-  return mapped.value.reduce((sum, line) => sum + Number(line.lineHt ?? 0), 0)
-})
+const itemsHt = computed(() => cartItemsHt(mapped.value, props.totalHt))
+const itemsVat = computed(() => cartItemsVat(mapped.value, props.totalVat))
+const delivery = computed(() => Number(props.deliveryFee ?? SIMULATED_DELIVERY_FEE))
 </script>
 
 <template>
@@ -41,14 +48,14 @@ const itemsHt = computed(() => {
     <h2 class="text-lg font-bold">Items and totals</h2>
     <hr class="mt-3 border-border">
     <ul>
-      <li v-for="line in mapped" :key="line.name" class="mt-4 flex items-center gap-4 border-b pb-4 last:border-0">
+      <li v-for="line in mapped" :key="line.productId ?? line.name" class="mt-4 flex items-center gap-4 border-b pb-4 last:border-0">
         <div class="size-13.5 shrink-0 overflow-hidden rounded bg-muted">
           <img v-if="line.imageUrl" :src="line.imageUrl" alt="" class="h-full w-full object-cover" />
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-bold">{{ line.name }}</p>
           <p class="mt-1 text-[10px] text-muted-foreground">
-            Unit €{{ (line.unitPriceTtc ?? 0).toFixed(2) }} TTC · Qty {{ line.quantity }}
+            Unit €{{ cartLineUnitTtc(line).toFixed(2) }} TTC · Qty {{ line.quantity }}
             <span v-if="line.vatPercentage != null"> · VAT {{ line.vatPercentage }}%</span>
           </p>
         </div>
@@ -61,10 +68,10 @@ const itemsHt = computed(() => {
         <span>Items HT</span><span class="text-ink">€{{ itemsHt.toFixed(2) }}</span>
       </div>
       <div class="flex justify-between text-xs text-muted-foreground">
-        <span>VAT</span><span class="text-ink">€{{ Number(totalVat ?? 0).toFixed(2) }}</span>
+        <span>VAT</span><span class="text-ink">€{{ itemsVat.toFixed(2) }}</span>
       </div>
       <div class="flex justify-between text-xs text-muted-foreground">
-        <span>{{ deliveryServiceLabel || 'Delivery' }}</span><span class="text-ink">€{{ Number(deliveryFee ?? 0).toFixed(2) }}</span>
+        <span>{{ deliveryServiceLabel || 'Delivery' }}</span><span class="text-ink">€{{ delivery.toFixed(2) }}</span>
       </div>
       <div class="flex items-baseline justify-between">
         <span class="text-lg font-bold">Total TTC</span>

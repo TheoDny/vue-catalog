@@ -4,6 +4,10 @@ export const emptyCopy = {
     title: 'Your cart is empty',
     description: 'Browse the catalog to find products.',
   },
+  checkoutSelection: {
+    title: 'Nothing selected',
+    description: 'Return to the cart and choose at least one available line.',
+  },
   catalog: {
     title: 'No products match',
     description: 'Search remains visible and applied filters can be removed.',
