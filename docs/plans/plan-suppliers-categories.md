@@ -42,7 +42,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 **Visual:** `manager-suppliers-desktop.html`
 
 1. Search by name, page 50. UI follows `manager-suppliers-desktop.html`: title **Supplier coverage**, `StaffKpiGrid` (suppliers / linked / no-supplier / needs attention), card network, create in a dialog. Linked/unassigned KPI counts come from `GET /staff/products?supplier=ANY|NONE` because the supplier list DTO is `id`, `name`, `updatedAt` only.
-2. Create: `POST /staff/suppliers` `{ name, description }` — unique name + description 1–2000.
+2. Create: `StaffSupplierCreateDialog` — `POST /staff/suppliers` `{ name, description }` — unique name + description 1–2000.
 3. No delete, no active toggle.
 4. Row opens detail (`Manage >`).
 
@@ -60,7 +60,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 1. Edit name/description (Manager+): `PATCH /staff/suppliers/{id}` `{ name, description, version }`. UI follows `manager-supplier-detail-desktop.html`.
 2. Linked products table with thumbnail, SKU, visibility, leaf path, exact stock. Empty: §21 **no products linked** — CTA to link. Rows overlay `GET /staff/products?supplier={id}` onto the thin `products[]` (`id`, `sku`, `name`) so images and stock appear.
-3. Link: **Link products** dialog, multi-select with thumbnails → one `PUT /staff/products/{productId}/suppliers/{supplierId}` per selected product.
+3. Link: `StaffSupplierLinkProductsDialog`, multi-select with thumbnails → one `PUT /staff/products/{productId}/suppliers/{supplierId}` per selected product.
 4. Unlink allowed even with restock history; show the mock unlink note (history snapshot stays).
 5. Restock history remains readable via restock screens (snapshots).
 
