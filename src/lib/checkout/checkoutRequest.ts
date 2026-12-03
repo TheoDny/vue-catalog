@@ -1,4 +1,5 @@
 import type { GuestCartLine } from '@/api/types'
+import { isValidEmail } from '@/schemas/email'
 
 export interface CheckoutAddressInput {
   fullName: string
@@ -28,7 +29,7 @@ export function checkoutRequest(input: CheckoutRequest): CheckoutRequest {
 /** Guest checkout needs email + a full France address. */
 export function guestCheckoutReady(email: string, address: CheckoutAddressInput): boolean {
   return (
-    email.includes('@') &&
+    isValidEmail(email) &&
     address.fullName.trim().length > 0 &&
     address.line1.trim().length > 0 &&
     address.city.trim().length > 0 &&
