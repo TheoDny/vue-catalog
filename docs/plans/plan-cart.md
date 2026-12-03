@@ -111,7 +111,7 @@ Per line:
 
 ## Sub-feature E — Header badge
 
-Any successful add (Home, catalog, detail) updates **Cart · N**. Guest N = sum of local quantities (or line count — match mockup **Cart · 2** as item count from API `itemCount`; use API `itemCount` / sum of line quantities consistently with backend `itemCount`).
+Any successful add (Home, catalog, detail) updates **Cart · N**. Guest N = sum of local Pinia quantities. Session: write the `POST /cart/lines` `CartResponse` onto Vue Query `['cart']` (`setSessionCartQueryData`) so `StorefrontLayout` does not wait for a remount. Use API `itemCount` / sum of line quantities consistently with backend `itemCount`.
 
 ### Tests
 
