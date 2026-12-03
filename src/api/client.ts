@@ -56,7 +56,14 @@ export async function api<T>(path: string, options: ApiRequestOptions = {}): Pro
   }
 
   const text = await response.text()
-  const payload = text ? (JSON.parse(text) as unknown) : undefined
+  let payload: unknown
+  if (text) {
+    try {
+      payload = JSON.parse(text) as unknown
+    } catch {
+      throw new ApiError(response.status, 'INVALID_JSON', 'Response was not JSON')
+    }
+  }
 
   if (!response.ok) {
     throw toApiError(response.status, payload)
