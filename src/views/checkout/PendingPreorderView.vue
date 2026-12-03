@@ -2,14 +2,14 @@
 import { cancelUnpaidPreorder, getUnpaidPreorder, payUnpaidPreorder } from '@/api/checkout'
 import { ApiError } from '@/api/errors'
 import ItemsAndTotals from '@/components/checkout/ItemsAndTotals.vue'
-import { AccessState, accessCopy, PageSkeleton } from '@/components/states'
+import { accessCopy, AccessState, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
+import { useReservationClock } from '@/composables/useReservationClock'
 import { pendingContact } from '@/lib/checkout/pendingContact'
-import { formatReservation } from '@/lib/checkout/reservationClock'
-import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
+import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { toastSuccess } from '@/lib/toasts'
 import { useGuestCartStore } from '@/stores/guestCart'
 import { useSessionStore } from '@/stores/session'
@@ -38,7 +38,10 @@ const lines = computed(() =>
     vatPercentage: staffNum(line, 'vatPercentage'),
   })),
 )
-const seconds = computed(() => staffNum(row.value, 'reservationSecondsLeft'))
+const clock = useReservationClock(
+  () => row.value.expiresAt,
+  () => staffNum(row.value, 'reservationSecondsLeft'),
+)
 const contact = computed(() => pendingContact(row.value))
 const canPay = computed(() => canConfirmPreorder(session.isStaff, 1))
 
@@ -101,7 +104,7 @@ async function cancel(): Promise<void> {
           <section class="rounded-2xl border bg-card p-6 shadow-sm">
             <h2 class="text-lg font-bold">Reservation</h2>
             <p class="mt-2 text-[10px] font-bold uppercase text-muted-foreground">Time remaining</p>
-            <p class="mt-1 text-3xl font-extrabold">{{ formatReservation(seconds) }}</p>
+            <p class="mt-1 text-3xl font-extrabold tabular-nums">{{ clock.label }}</p>
             <p class="mt-2 text-[10px] text-muted-foreground">Stock is held only for this order until payment, cancellation, or expiry.</p>
           </section>
           <section class="rounded-2xl border bg-card p-6 shadow-sm">
@@ -113,9 +116,6 @@ async function cancel(): Promise<void> {
               <p class="text-xs text-muted-foreground">{{ contact.postalCode }} {{ contact.city }}, {{ contact.country }}</p>
               <p class="mt-3 text-xs">{{ contact.email }}</p>
             </div>
-            <p class="mt-3 flex h-8 items-center rounded bg-page px-3 text-[10px] text-muted-foreground">
-              Captured when the order was created · Later edits do not apply
-            </p>
           </section>
           <aside class="rounded-2xl border bg-card p-6">
             <p v-if="payError" class="mb-4 rounded-md border border-gold bg-[#fff1d7] px-4 py-3 text-sm">{{ payError }}</p>
