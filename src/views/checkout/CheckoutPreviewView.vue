@@ -23,6 +23,12 @@ const guestCart = useGuestCartStore()
 const draft = useCheckoutDraftStore()
 const router = useRouter()
 const email = ref(session.me?.email ?? '')
+watch(
+  () => session.me?.email,
+  (value) => {
+    if (value) email.value = value
+  },
+)
 const addressId = ref<string | undefined>()
 const guestAddress = reactive({
   fullName: '',
