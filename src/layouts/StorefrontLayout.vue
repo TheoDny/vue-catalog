@@ -31,7 +31,7 @@ const mobileOpen = ref(false)
 const desktop = computed(() => Boolean(props.desktop))
 
 const accountTo = computed(() => {
-  if (session.isGuest) return '/login'
+  if (!session.loaded || session.isGuest) return '/login'
   if (session.isCustomer) return '/account'
   return '/staff/stock'
 })

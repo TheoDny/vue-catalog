@@ -61,7 +61,7 @@ Show/hide items with §19. Manager demoted while a Manager page is open: next mu
 
 ## Sub-feature B — Router guards
 
-1. Boot: `GET /me` with cookie.
+1. Boot: `GET /me` with cookie. `401` is Guest. Any other failure leaves the session unknown (`loaded` stays false) so chrome must not switch to the Guest cart.
 2. Unauthenticated staff URL → login with `redirect` back (then Employee+ still land stock if no redirect? If they requested a protected staff URL, return there after login).
 3. Customer hitting `/staff/*` → **You cannot open this area** (`states-errors-access-desktop.html`) + **Go to allowed area** (catalog/account). Do not leak staff data.
 4. Employee hitting Manager+/Admin routes → same 403 page, no resource names/ids from the forbidden payload.

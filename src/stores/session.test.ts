@@ -28,6 +28,17 @@ describe('session store', () => {
     expect(session.loaded).toBe(true)
   })
 
+  it('does not mark Guest when GET /me fails for a reason other than 401', async () => {
+    setActivePinia(createPinia())
+    vi.mocked(getMe).mockRejectedValue(new ApiError(503, 'UNAVAILABLE', 'Down'))
+
+    const session = useSessionStore()
+    await expect(session.load()).rejects.toMatchObject({ status: 503 })
+    expect(session.loaded).toBe(false)
+    expect(session.isGuest).toBe(false)
+    expect(session.me).toBeNull()
+  })
+
   it('stores me when GET /me succeeds', async () => {
     setActivePinia(createPinia())
     vi.mocked(getMe).mockResolvedValue({

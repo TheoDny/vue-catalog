@@ -11,6 +11,7 @@ vi.mock('@/api/cart', () => ({
 describe('addOneToCart', () => {
   it('Guest add increments Pinia productId quantity', async () => {
     setActivePinia(createPinia())
+    useSessionStore().setMe(null)
     await addOneToCart('p1')
     expect(useGuestCartStore().lines).toEqual([{ productId: 'p1', quantity: 1 }])
   })
