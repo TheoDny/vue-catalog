@@ -19,6 +19,7 @@ import {
     supplierTone,
     unassignedProductNames,
 } from '@/lib/staff/supplier/staffSuppliers'
+import { canWriteStaffCatalog } from '@/lib/staff/_shared/staffNav'
 import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { RiSearchLine } from '@remixicon/vue'
@@ -40,7 +41,7 @@ const linked = useReactiveQuery({
 const search = ref('')
 const expanded = ref(false)
 const createOpen = ref(false)
-const canWrite = session.me?.role === 'MANAGER' || session.me?.role === 'ADMIN'
+const canWrite = computed(() => canWriteStaffCatalog(session.me?.role))
 
 const rows = computed(() => staffRows(query.data?.items))
 const coverageById = ref<Record<string, { count: number; hint: string }>>({})

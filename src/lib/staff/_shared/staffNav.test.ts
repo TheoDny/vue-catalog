@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { visibleNav } from '@/lib/staff/_shared/staffNav'
+import { canWriteStaffCatalog, visibleNav } from '@/lib/staff/_shared/staffNav'
 
 describe('staff nav visibility', () => {
   it('Employee sees operations and products only', () => {
@@ -17,5 +17,11 @@ describe('staff nav visibility', () => {
 
   it('Admin sees the full Admin section', () => {
     expect(visibleNav('ADMIN').admin.map((i) => i.label)).toEqual(['Invitations', 'Staff roles', 'VAT'])
+  })
+
+  it('enables catalog writes for Manager and Admin only', () => {
+    expect(canWriteStaffCatalog('EMPLOYEE')).toBe(false)
+    expect(canWriteStaffCatalog('MANAGER')).toBe(true)
+    expect(canWriteStaffCatalog(undefined)).toBe(false)
   })
 })

@@ -24,6 +24,7 @@ import {
     supplierStockWarn,
     supplierUpdatedCopy
 } from '@/lib/staff/supplier/staffSupplierDetail'
+import { canWriteStaffCatalog } from '@/lib/staff/_shared/staffNav'
 import { supplierCreateValid } from '@/lib/staff/supplier/staffSuppliers'
 import { toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
@@ -57,7 +58,7 @@ const name = ref('')
 const description = ref('')
 const saveError = ref<string | null>(null)
 const linkOpen = ref(false)
-const canWrite = session.me?.role === 'MANAGER' || session.me?.role === 'ADMIN'
+const canWrite = computed(() => canWriteStaffCatalog(session.me?.role))
 
 watch(
   row,

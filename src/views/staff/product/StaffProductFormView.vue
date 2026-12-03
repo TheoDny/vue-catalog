@@ -44,6 +44,7 @@ import {
     isDescriptionPlainLengthValid,
     sanitizeDescriptionHtml,
 } from '@/lib/storefront/productHtml'
+import { canWriteStaffCatalog } from '@/lib/staff/_shared/staffNav'
 import { staffList, staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { categoryLevelMeta, categoryPath } from '@/lib/staff/category/staffCategoryTree'
 import {
@@ -73,7 +74,7 @@ const route = useRoute()
 const router = useRouter()
 const id = computed(() => String(route.params.productId ?? ''))
 const isNew = computed(() => route.path.endsWith('/new'))
-const canWriteSuppliers = computed(() => session.me?.role === 'MANAGER' || session.me?.role === 'ADMIN')
+const canWriteSuppliers = computed(() => canWriteStaffCatalog(session.me?.role))
 const query = useReactiveQuery({
   queryKey: computed(() => ['staff-product', id.value]),
   queryFn: () => getStaffProduct(id.value),
