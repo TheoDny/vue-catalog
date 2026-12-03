@@ -77,6 +77,8 @@ Do not show checkout.
 
 **Visuals:** cart mockups
 
+Use shadcn-vue `Checkbox`, `Card`, `Badge`, `Separator`, and `Button` for rows and the summary. Do not use a native `<input type="checkbox">`.
+
 Per line:
 
 1. Image, brand, name (link to product), unit TTC, stock message (0–5 / omit).
