@@ -32,9 +32,34 @@ export function productImageUrl(product: Pick<ProductSummary, 'imageUrl' | 'prim
   return product.imageUrl ?? product.primaryImageUrl ?? undefined
 }
 
+/** Empty-hero fallback copy when staff left Home hero fields blank. */
+export const DEFAULT_HOME_HERO = {
+  kicker: 'MADE FOR REAL LIFE',
+  title: 'Useful things, chosen with care.',
+  ctaLabel: 'Shop catalog',
+  ctaHref: '/catalog',
+} as const
+
+export interface HomeHero {
+  kicker: string
+  title: string
+  ctaLabel: string
+  ctaHref: string
+}
+
+export interface HomeCarouselSlide {
+  id: string
+  imageUrl: string
+  href: string
+  kicker?: string
+  title?: string
+  ctaLabel?: string
+}
+
 export interface HomePayload {
   topLevelCategories: CategorySummary[]
-  carousel: { id: string; imageUrl: string; href: string }[]
+  hero?: HomeHero
+  carousel: HomeCarouselSlide[]
   selections: { description: string; products: ProductSummary[] }
 }
 

@@ -6,6 +6,8 @@ import {
   homepageSelectionItems,
   homepageShopLabel,
   homepageDragShouldStart,
+  homepageHeroFromRow,
+  homepageSlideCopy,
   homepageWarnings,
   isSelectionDisplayable,
   mergeHomepageOrder,
@@ -25,6 +27,18 @@ describe('staff homepage helpers', () => {
     expect(homepageSelectionItems({ selectionProducts: [{ id: 'p2' }] }).map(selectionProductId)).toEqual(['p2'])
     expect(homepageSelectionsDescription({ selections: { description: 'Everyday picks' } })).toBe('Everyday picks')
     expect(homepageSelectionsDescription({ selectionsDescription: 'Staples' })).toBe('Staples')
+    expect(homepageHeroFromRow({ hero: { kicker: 'K', title: 'T', ctaLabel: 'Go', ctaHref: '/catalog' } })).toEqual({
+      kicker: 'K',
+      title: 'T',
+      ctaLabel: 'Go',
+      ctaHref: '/catalog',
+    })
+    expect(homepageSlideCopy({ href: '/catalog', kicker: 'IN', title: 'Audio', ctaLabel: 'Shop' })).toEqual({
+      href: '/catalog',
+      kicker: 'IN',
+      title: 'Audio',
+      ctaLabel: 'Shop',
+    })
   })
 
   it('keeps hidden selection products and surfaces them as warnings', () => {

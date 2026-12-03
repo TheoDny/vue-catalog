@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   HOMEPAGE_PREVIEW_DESKTOP_WIDTH,
+  HOMEPAGE_PREVIEW_MOBILE_WIDTH,
   homepagePreviewAllowsAction,
-  homepagePreviewCarousel,
+  homepagePreviewFrameWidth,
   homepagePreviewHome,
   homepagePreviewProduct,
   homepagePreviewScale,
@@ -12,7 +13,7 @@ import {
 describe('homepage preview', () => {
   it('maps carousel slides and skips hidden selections', () => {
     const home = homepagePreviewHome({
-      categories: [{ id: 'g', name: 'Grocery', slug: 'grocery' }],
+      categories: [{ id: 'g', name: 'Grocery', slug: 'grocery', description: 'Food' }],
       slides: [
         { id: 's1', imageUrl: 'https://cdn.example/autumn.webp', href: '/catalog?category=pantry' },
         { id: 's2', imageUrl: '', href: '/catalog' },
@@ -28,10 +29,18 @@ describe('homepage preview', () => {
       },
     })
     expect(home.topLevelCategories.map((cat) => cat.slug)).toEqual(['grocery'])
-    expect(homepagePreviewCarousel(home.carousel).length).toBe(1)
+    expect(home.carousel.length).toBe(1)
     expect(home.carousel).toEqual([
-      { id: 's1', imageUrl: 'https://cdn.example/autumn.webp', href: '/catalog?category=pantry' },
+      {
+        id: 's1',
+        imageUrl: 'https://cdn.example/autumn.webp',
+        href: '/catalog?category=pantry',
+        kicker: '',
+        title: '',
+        ctaLabel: '',
+      },
     ])
+    expect(home.hero?.ctaLabel).toBe('')
     expect(home.selections.description).toBe('Everyday picks')
     expect(home.selections.products.map((product) => product.id)).toEqual(['oat', 'mug'])
     expect(homepagePreviewProduct({ id: 'oat', name: 'Organic oat granola', priceTtc: 8.9 })?.priceTtc).toBe(8.9)
@@ -58,5 +67,7 @@ describe('homepage preview', () => {
     expect(homepagePreviewScale(1280)).toBe(1)
     expect(homepagePreviewScale(1600)).toBe(1)
     expect(homepagePreviewScale(0)).toBe(1)
+    expect(homepagePreviewFrameWidth('mobile')).toBe(HOMEPAGE_PREVIEW_MOBILE_WIDTH)
+    expect(homepagePreviewScale(195, HOMEPAGE_PREVIEW_MOBILE_WIDTH)).toBe(0.5)
   })
 })

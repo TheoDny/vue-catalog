@@ -1,3 +1,4 @@
+import type { HomeHero } from '@/api/storefront'
 import { staffList, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 
 /** Max carousel slides and Our selections products on Home. */
@@ -5,6 +6,22 @@ export const HOMEPAGE_SLOT_LIMIT = 8
 
 /** Max length of the Our selections description sent to PATCH `/staff/homepage`. */
 export const SELECTIONS_DESCRIPTION_MAX = 64
+
+/** Max length of hero / slide kicker (eyebrow) copy. */
+export const HOMEPAGE_KICKER_MAX = 40
+
+/** Max length of hero / slide headline copy. */
+export const HOMEPAGE_TITLE_MAX = 80
+
+/** Max length of hero / slide button labels. */
+export const HOMEPAGE_CTA_MAX = 32
+
+export interface HomepageSlideCopy {
+  href: string
+  kicker: string
+  title: string
+  ctaLabel: string
+}
 
 function nestedList(value: unknown, itemKey = 'items'): StaffRow[] | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
@@ -23,6 +40,36 @@ export function homepageSelectionItems(row: StaffRow): StaffRow[] {
   if (nested) return nested
   const list = staffList(row, 'selections')
   return list.length ? list : staffList(row, 'selectionProducts')
+}
+
+/** Hero copy from nested `hero` or flat `heroKicker` / `heroTitle` fields. */
+export function homepageHeroFromRow(row: StaffRow): HomeHero {
+  const nested = row.hero
+  if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+    const hero = nested as StaffRow
+    return {
+      kicker: staffStr(hero, 'kicker', ''),
+      title: staffStr(hero, 'title', ''),
+      ctaLabel: staffStr(hero, 'ctaLabel', ''),
+      ctaHref: staffStr(hero, 'ctaHref', '/catalog'),
+    }
+  }
+  return {
+    kicker: staffStr(row, 'heroKicker', ''),
+    title: staffStr(row, 'heroTitle', ''),
+    ctaLabel: staffStr(row, 'heroCtaLabel', ''),
+    ctaHref: staffStr(row, 'heroCtaHref', '/catalog'),
+  }
+}
+
+/** Overlay copy on a staff carousel row. */
+export function homepageSlideCopy(slide: StaffRow): HomepageSlideCopy {
+  return {
+    href: staffStr(slide, 'href', '/'),
+    kicker: staffStr(slide, 'kicker', ''),
+    title: staffStr(slide, 'title', ''),
+    ctaLabel: staffStr(slide, 'ctaLabel', ''),
+  }
 }
 
 /** Description from nested `selections.description` or `selectionsDescription`. */

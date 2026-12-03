@@ -38,7 +38,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 ## Sub-feature A — Load configuration
 
-`GET /staff/homepage` returns `version`, `selectionsDescription`, `carousel[]` (`id`, `sortOrder`, `imageUrl`, `href`), `selections[]` (`productId`, `sortOrder`, `displayable`), and `warnings`. Show `warnings` when a selection product is hidden (§5.3). Keep those products in the configured list so staff can remove or replace them.
+`GET /staff/homepage` returns `version`, `selectionsDescription`, `hero` (`kicker`, `title`, `ctaLabel`, `ctaHref`), `carousel[]` (`id`, `sortOrder`, `imageUrl`, `href`, `kicker`, `title`, `ctaLabel`), `selections[]` (`productId`, `sortOrder`, `displayable`), and `warnings`. Show `warnings` when a selection product is hidden (§5.3). Keep those products in the configured list so staff can remove or replace them.
 
 ### Tests
 
@@ -52,7 +52,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 Max **8**.
 
 1. Add image: crop optional; JPEG/PNG/WebP; `POST /staff/homepage/carousel` multipart: part `file` and form field `href`.
-2. **Edit link** explicit control — `PATCH /staff/homepage/carousel/{itemId}` `{ href }` — not implicit click on the image.
+2. **Edit link** explicit control — `PATCH /staff/homepage/carousel/{itemId}` `{ href, kicker, title, ctaLabel }` — not implicit click on the image. Overlay fields are optional; blank `ctaLabel` hides the overlay button.
 3. Validate href in the form before submit:
    - starts with `/`
    - no `http:`, `//`, fragment-only
@@ -70,7 +70,7 @@ Max **8**.
 
 ## Sub-feature C — Our selections
 
-1. Description 0–64 chars: `PATCH /staff/homepage` `{ version, selectionsDescription }`.
+1. Description 0–64 chars plus empty-carousel `hero` copy: `PATCH /staff/homepage` `{ version, selectionsDescription, hero }`.
 2. Ordered product picker, max 8: `PUT /staff/homepage/selections` `{ version, productIds }`.
 3. Hidden products may remain in the config; preview/storefront skip them.
 4. Heading on the storefront is always **Our selections**.

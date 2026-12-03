@@ -20,7 +20,7 @@ function addToCart(): void {
 </script>
 
 <template>
-  <article class="flex h-62 w-56 xl:w-50 flex-col rounded-2xl border bg-card p-2 xl:p-3 shadow-sm">
+  <article class="flex h-62 w-56 flex-col rounded-2xl border bg-card p-2 shadow-sm xl:w-50 xl:p-3">
     <div class="relative">
       <component
         :is="interactive ? RouterLink : 'div'"
