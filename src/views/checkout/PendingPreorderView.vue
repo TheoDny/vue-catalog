@@ -63,11 +63,16 @@ async function pay(): Promise<void> {
 }
 
 async function cancel(): Promise<void> {
-  const result = await cancelUnpaidPreorder(token.value)
-  for (const line of result.restoredLines ?? []) {
-    guestCart.add(line.productId, line.quantity)
+  payError.value = null
+  try {
+    const result = await cancelUnpaidPreorder(token.value)
+    for (const line of result.restoredLines ?? []) {
+      guestCart.add(line.productId, line.quantity)
+    }
+    await router.push('/cart')
+  } catch (error) {
+    payError.value = error instanceof ApiError ? error.message : 'Unable to cancel this PREORDER.'
   }
-  await router.push('/cart')
 }
 </script>
 
