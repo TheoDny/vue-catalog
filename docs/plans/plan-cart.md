@@ -44,8 +44,8 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 ### Steps
 
-1. Guest: `POST /api/v1/cart/validate` `{ lines: [{ productId, quantity }] }`; replace local quantities with returned caps; drop removed products.
-2. Session: `GET /api/v1/cart` (server already persisted sanitization).
+1. Guest: wait until the session store is loaded, then `POST /api/v1/cart/validate` `{ lines: [{ productId, quantity }] }` (skip the call when local lines are empty). Replace local quantities with returned caps; drop removed products. A failed validate must not look like an empty cart.
+2. Session: `GET /api/v1/cart` (server already persisted sanitization). Only after `session.loaded` — before that `isGuest` is false and `GET /cart` is 401.
 3. For every `adjustments[]` item, Sonner:
    - `REMOVED_HIDDEN` / `REMOVED_UNAVAILABLE` — product removed, explained.
    - `CAPPED` — requested vs resulting quantity.
