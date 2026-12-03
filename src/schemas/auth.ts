@@ -1,13 +1,14 @@
 import { z } from 'zod'
+import { emailField } from '@/schemas/email'
 
 export const loginSchema = z.object({
-  email: z.string().trim().min(1, 'Enter your email').email('Enter a valid email'),
+  email: emailField,
   password: z.string().min(1, 'Enter your password'),
 })
 
 export const registerSchema = z
   .object({
-    email: z.string().trim().min(1, 'Enter your email').email('Enter a valid email'),
+    email: emailField,
     firstName: z.string().trim().min(1, 'Enter your first name'),
     lastName: z.string().trim().min(1, 'Enter your last name'),
     password: z.string().min(8, 'Use at least 8 characters'),
@@ -19,7 +20,7 @@ export const registerSchema = z
   })
 
 export const forgotPasswordSchema = z.object({
-  email: z.string().trim().min(1, 'Enter your email').email('Enter a valid email'),
+  email: emailField,
 })
 
 export const resetPasswordSchema = z

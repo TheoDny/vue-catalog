@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ApiError } from '@/api/errors'
 import { getStaffVatRates, staffMutate } from '@/api/staff'
+import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
 import StaffVatCreateDialog from '@/components/staff/vat/StaffVatCreateDialog.vue'
 import StaffVatPercentDialog from '@/components/staff/vat/StaffVatPercentDialog.vue'
@@ -9,6 +10,7 @@ import { ConfirmActionDialog, EmptyState, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { toggleExclusiveValue } from '@/lib/staff/_shared/toggleFilterValues'
@@ -41,7 +43,7 @@ const createOpen = ref(false)
 const renameTarget = ref<StaffRow | null>(null)
 const percentTarget = ref<StaffRow | null>(null)
 const deleteTarget = ref<StaffRow | null>(null)
-const search = ref('')
+const { search, debouncedSearch, isSearching } = useDebouncedSearch()
 const status = ref<VatStatusFilter>('all')
 const usage = ref<VatUsageFilter>('all')
 const sort = ref<VatSort>('percentage')
@@ -50,7 +52,7 @@ const rows = computed(() => staffRows(query.data?.items))
 const counts = computed(() => vatCounts(rows.value))
 const filtered = computed(() =>
   filterVatRates(rows.value, {
-    q: search.value,
+    q: debouncedSearch.value,
     status: status.value,
     usage: usage.value,
     sort: sort.value,
@@ -180,11 +182,13 @@ async function remove(): Promise<void> {
 
     <div class="mt-4 flex flex-wrap items-center gap-4">
       <div class="flex h-10.5 min-w-60 flex-1 items-center gap-2 rounded border border-[#b8c3be] bg-card px-4 text-sm text-muted-foreground">
-        <RiSearchLine class="size-3 shrink-0" />
+        <SearchBusyIcon v-if="isSearching" class="size-3" />
+        <RiSearchLine v-else class="size-3 shrink-0" />
         <Input
           v-model="search"
           class="h-8 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0"
           placeholder="Search rate name or percentage"
+          :aria-busy="isSearching"
         />
       </div>
       <Select v-model="status">

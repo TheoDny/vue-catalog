@@ -13,6 +13,7 @@ describe('checkoutRequest', () => {
     const address = { fullName: 'Ada', line1: '1 rue', city: 'Lyon', postalCode: '69002', country: 'FR' }
     expect(guestCheckoutReady('ada@example.com', address)).toBe(true)
     expect(guestCheckoutReady('ada', address)).toBe(false)
+    expect(guestCheckoutReady('ada@', address)).toBe(false)
     expect(customerCheckoutReady('addr', 1)).toBe(true)
     expect(customerCheckoutReady(undefined, 1)).toBe(false)
   })

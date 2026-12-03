@@ -13,6 +13,7 @@ import {
     categoryPath,
     findCategoryByName,
 } from '@/lib/staff/category/staffCategoryTree'
+import { canWriteStaffCatalog } from '@/lib/staff/_shared/staffNav'
 import { toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
@@ -20,7 +21,7 @@ import { computed, ref } from 'vue'
 
 const session = useSessionStore()
 const query = useReactiveQuery({ queryKey: ['staff-categories'], queryFn: getStaffCategories })
-const canWrite = session.me?.role === 'MANAGER' || session.me?.role === 'ADMIN'
+const canWrite = computed(() => canWriteStaffCatalog(session.me?.role))
 const error = ref<string | null>(null)
 const selectedId = ref('')
 const creating = ref<{ parentId: string; depth: number } | null>(null)

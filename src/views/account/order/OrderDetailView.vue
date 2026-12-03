@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { PageSkeleton } from '@/components/states'
 import { toastSuccess } from '@/lib/toasts'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
+import { staffOrderHasAction } from '@/lib/staff/order/staffOrderDetail'
 import { staffNum, staffStatusClass, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { formatReservation } from '@/lib/checkout/reservationClock'
 import { useSessionStore } from '@/stores/session'
@@ -22,21 +23,13 @@ const order = useReactiveQuery({
 })
 const row = computed(() => (order.data ?? {}) as StaffRow)
 const status = computed(() => staffStr(row.value, 'status').toUpperCase())
-const actions = computed(() => {
-  const raw = row.value.actions
-  return Array.isArray(raw) ? raw.map((item) => String(item).toUpperCase()) : []
-})
-
 function allowed(name: string, fallback: boolean): boolean {
   if (!canConfirmPreorder(session.isStaff, 1)) return false
-  if (!actions.value.length) return fallback
-  return actions.value.some((item) => item.replace(/\s+/g, '_').includes(name))
+  return staffOrderHasAction(row.value, name, fallback)
 }
 
 const canPay = computed(() => allowed('PAY', status.value === 'PREORDER'))
-const canCancelPreorder = computed(
-  () => allowed('CANCEL_PREORDER', status.value === 'PREORDER') || (allowed('CANCEL', false) && status.value === 'PREORDER'),
-)
+const canCancelPreorder = computed(() => allowed('CANCEL_PREORDER', status.value === 'PREORDER'))
 const canCancelPlaced = computed(() => allowed('CANCEL_PLACED', status.value === 'PLACED'))
 const seconds = computed(() => staffNum(row.value, 'reservationSecondsLeft'))
 

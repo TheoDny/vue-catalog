@@ -70,4 +70,16 @@ describe('api client', () => {
       code: 'CSRF',
     } satisfies Partial<ApiError>)
   })
+
+  it('throws ApiError when the body is not JSON', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(new Response('<html>proxy</html>', { status: 502 })),
+    )
+    await expect(api('/health')).rejects.toMatchObject({
+      name: 'ApiError',
+      status: 502,
+      code: 'INVALID_JSON',
+    } satisfies Partial<ApiError>)
+  })
 })

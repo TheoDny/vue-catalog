@@ -44,7 +44,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 ### Steps
 
-1. Table: email, target role, status, expiry, invitee/resend.
+1. Table: email, target role, status, expiry, invitee/resend. Search by email uses `useDebouncedSearch` (500ms) on the already-loaded list.
 2. Create form: `StaffInvitationCreateDialog` (`src/components/staff/invitation/`) — `POST /staff/invitations` `{ email, role }`. Role **Manager** control visible only to Admin; Manager submitting Manager → `403`.
 3. `EMAIL_TAKEN` / `PENDING_INVITATION` inline errors.
 4. Guest-order-only emails are allowed — do not block just because sale orders exist.

@@ -3,23 +3,26 @@ import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { ref, watch } from 'vue'
 import { z } from 'zod'
+import { emailField } from '@/schemas/email'
 import { patchMe, patchMeEmail, patchPassword } from '@/api/account'
 import { ApiError } from '@/api/errors'
 import AccountLayout from '@/layouts/AccountLayout.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { shouldReloadMeOnConflict } from '@/lib/staff/profile/staffProfile'
 import { toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 
 const session = useSessionStore()
 const emailError = ref<string | null>(null)
+const profileError = ref<string | null>(null)
 const profileSchema = z.object({
   firstName: z.string().min(1),
   lastName: z.string().min(1),
 })
 const emailSchema = z.object({
-  email: z.string().email(),
+  email: emailField,
   currentPassword: z.string().min(1),
 })
 const passwordSchema = z
@@ -46,9 +49,15 @@ watch(
 
 const saveProfile = profile.handleSubmit(async (values) => {
   if (!session.me) return
-  await patchMe({ ...values, version: session.me.version })
-  await session.load()
-  toastSuccess('saved')
+  profileError.value = null
+  try {
+    await patchMe({ ...values, version: session.me.version })
+    await session.load()
+    toastSuccess('saved')
+  } catch (cause) {
+    if (shouldReloadMeOnConflict(cause)) await session.load()
+    profileError.value = cause instanceof ApiError ? cause.message : 'Unable to save names.'
+  }
 })
 const saveEmail = emailForm.handleSubmit(async (values) => {
   if (!session.me) return
@@ -78,6 +87,7 @@ const savePassword = password.handleSubmit(async (values) => {
     <div class="mt-6 grid gap-6 lg:grid-cols-2">
       <form class="space-y-3 rounded-2xl border bg-card p-6" @submit="saveProfile">
         <h2 class="text-lg font-bold">Personal information</h2>
+        <p v-if="profileError" class="text-sm text-destructive">{{ profileError }}</p>
         <Label>First name</Label>
         <Input v-model="profile.values.firstName" class="h-13.5" />
         <Label>Last name</Label>

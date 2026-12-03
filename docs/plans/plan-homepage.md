@@ -104,7 +104,7 @@ In preview mode:
 
 ## Done when
 
-- Invalid `/catalog/:slug` links are refused in the UI and by API errors.
+- Invalid `/catalog/:slug` links are refused in the UI and by API errors. Storefront Home also runs `homepageSafeHref` before `RouterLink`. Save validates every carousel and hero href before any PATCH/reorder.
 - Preview cannot change any cart.
 - A published product appears in Our selections only after it is added here.
 - Vitest coverage for each sub-feature above passes (no Playwright).

@@ -36,6 +36,11 @@ export function canSee(role: AccountRole, minRole: AccountRole): boolean {
   return rank[role] >= rank[minRole]
 }
 
+/** Manager+ catalog writes (categories, suppliers, product-supplier links). */
+export function canWriteStaffCatalog(role: AccountRole | null | undefined): boolean {
+  return role === 'MANAGER' || role === 'ADMIN'
+}
+
 export function visibleNav(role: AccountRole) {
   const filter = (items: readonly StaffNavItem[]) => items.filter((item) => canSee(role, item.minRole))
   return {

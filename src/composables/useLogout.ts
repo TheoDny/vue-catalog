@@ -11,8 +11,11 @@ export async function performLogout(
   guestCart: ReturnType<typeof useGuestCartStore>,
 ): Promise<{ meCleared: boolean; guestCartKept: number }> {
   const kept = guestCart.itemCount
-  await logoutRequest()
-  session.clear()
+  try {
+    await logoutRequest()
+  } finally {
+    session.clear()
+  }
   return { meCleared: session.me === null, guestCartKept: kept }
 }
 
@@ -22,8 +25,11 @@ export function useLogout() {
   const guestCart = useGuestCartStore()
 
   async function logout(): Promise<void> {
-    await performLogout(session, guestCart)
-    await router.push('/')
+    try {
+      await performLogout(session, guestCart)
+    } finally {
+      await router.push('/')
+    }
   }
 
   return { logout }

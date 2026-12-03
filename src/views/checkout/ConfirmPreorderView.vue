@@ -8,6 +8,7 @@ import { applyValidatedCart } from '@/lib/cart/cartRevalidate'
 import { confirmBlockedCopy, confirmLineIssues } from '@/lib/checkout/confirmRevalidate'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
 import { toastAdjustments } from '@/lib/toasts'
+import { useQueryClient } from '@tanstack/vue-query'
 import { useCheckoutDraftStore } from '@/stores/checkoutDraft'
 import { useGuestCartStore } from '@/stores/guestCart'
 import { useSessionStore } from '@/stores/session'
@@ -18,6 +19,7 @@ const session = useSessionStore()
 const guestCart = useGuestCartStore()
 const draft = useCheckoutDraftStore()
 const router = useRouter()
+const queryClient = useQueryClient()
 const banner = ref<string | null>(null)
 const existingOrderId = ref<string | null>(null)
 
@@ -41,6 +43,11 @@ async function confirm(): Promise<void> {
     const result = await createPreorder(draft.request)
     guestCart.removeMany(requested.map((line) => line.productId))
     draft.clear()
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['cart'] }),
+      queryClient.invalidateQueries({ queryKey: ['checkout-cart'] }),
+      queryClient.invalidateQueries({ queryKey: ['cart-page'] }),
+    ])
     const unpaid = typeof result.unpaidToken === 'string' ? result.unpaidToken : null
     const id = typeof result.id === 'string' ? result.id : null
     if (unpaid) {

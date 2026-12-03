@@ -1,5 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { describe, expect, it, vi } from 'vitest'
+import { logout } from '@/api/auth'
+import { ApiError } from '@/api/errors'
 import { performLogout } from '@/composables/useLogout'
 import { useGuestCartStore } from '@/stores/guestCart'
 import { useSessionStore } from '@/stores/session'
@@ -29,5 +31,24 @@ describe('performLogout', () => {
     expect(session.me).toBeNull()
     expect(guestCart.itemCount).toBe(2)
     expect(result.guestCartKept).toBe(2)
+  })
+
+  it('clears Pinia me even when POST /auth/logout fails', async () => {
+    setActivePinia(createPinia())
+    vi.mocked(logout).mockRejectedValueOnce(new ApiError(500, 'UNKNOWN', 'Down'))
+    const session = useSessionStore()
+    const guestCart = useGuestCartStore()
+    session.setMe({
+      id: '1',
+      email: 'a@b.c',
+      firstName: 'A',
+      lastName: 'B',
+      role: 'CUSTOMER',
+      photoUrl: null,
+      createdAt: '',
+      version: 1,
+    })
+    await expect(performLogout(session, guestCart)).rejects.toMatchObject({ status: 500 })
+    expect(session.me).toBeNull()
   })
 })

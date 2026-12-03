@@ -168,26 +168,23 @@ async function saveSelections(): Promise<void> {
   saving.value = true
   hrefError.value = null
   try {
+    const hrefInvalid = orderedSlides.value.some((slide) => !isValidHomepageHref(copyFor(staffStr(slide, 'id', '')).href))
+    if (hrefInvalid || !isValidHomepageHref(heroCtaHref.value)) {
+      hrefError.value = 'Use an internal path such as /catalog?category=audio.'
+      return
+    }
     if (slideIds.value.length) {
       await reorderHomepageCarousel(slideIds.value)
     }
     for (const slide of orderedSlides.value) {
       const id = staffStr(slide, 'id', '')
       const copy = copyFor(id)
-      if (!isValidHomepageHref(copy.href)) {
-        hrefError.value = 'Use an internal path such as /catalog?category=audio.'
-        return
-      }
       await patchHomepageCarousel(id, {
         href: copy.href.trim(),
         kicker: copy.kicker.trim(),
         title: copy.title.trim(),
         ctaLabel: copy.ctaLabel.trim(),
       })
-    }
-    if (!isValidHomepageHref(heroCtaHref.value)) {
-      hrefError.value = 'Use an internal path such as /catalog?category=audio.'
-      return
     }
     const patched = await staffMutate<StaffRow>('/staff/homepage', 'PATCH', {
       version: version.value,

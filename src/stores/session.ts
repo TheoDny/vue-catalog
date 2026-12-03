@@ -11,7 +11,7 @@ export const useSessionStore = defineStore('session', () => {
   const me = ref<Me | null>(null)
   const loaded = ref(false)
 
-  const isGuest = computed(() => me.value === null)
+  const isGuest = computed(() => loaded.value && me.value === null)
   const role = computed<AccountRole | null>(() => me.value?.role ?? null)
   const isCustomer = computed(() => me.value?.role === 'CUSTOMER')
   const isStaff = computed(() => {
@@ -22,14 +22,14 @@ export const useSessionStore = defineStore('session', () => {
   async function load(): Promise<void> {
     try {
       me.value = await getMe()
+      loaded.value = true
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
         me.value = null
-      } else {
-        throw error
+        loaded.value = true
+        return
       }
-    } finally {
-      loaded.value = true
+      throw error
     }
   }
 

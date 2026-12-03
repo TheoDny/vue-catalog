@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { getStaffAccounts, staffMutate } from '@/api/staff'
+import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
 import { EmptyState, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import {
@@ -32,14 +34,14 @@ import { computed, ref, watch } from 'vue'
 
 const session = useSessionStore()
 const query = useReactiveQuery({ queryKey: ['staff-accounts'], queryFn: getStaffAccounts })
-const search = ref('')
+const { search, debouncedSearch, isSearching } = useDebouncedSearch()
 const selectedId = ref('')
 const draftRole = ref<StaffToggleRole>('EMPLOYEE')
 const acknowledged = ref(false)
 
 const actorId = computed(() => session.me?.id ?? '')
 const rows = computed(() => staffRows(query.data?.items))
-const filtered = computed(() => filterStaffAccounts(rows.value, search.value))
+const filtered = computed(() => filterStaffAccounts(rows.value, debouncedSearch.value))
 const kpis = computed(() => staffRoleKpis(rows.value))
 const selected = computed(
   () => filtered.value.find((row) => staffStr(row, 'id') === selectedId.value) ?? defaultStaffAccount(filtered.value, actorId.value),
@@ -115,11 +117,13 @@ async function applyRole(): Promise<void> {
           <span class="text-xs text-muted-foreground">{{ filtered.length }} staff</span>
         </div>
         <div class="mt-3 flex h-10 items-center gap-2 rounded-md border bg-page px-3 text-xs text-muted-foreground">
-          <RiSearchLine class="size-3.5 shrink-0" />
+          <SearchBusyIcon v-if="isSearching" class="size-3.5" />
+          <RiSearchLine v-else class="size-3.5 shrink-0" />
           <Input
             v-model="search"
             class="h-8 border-0 bg-transparent px-0 text-xs shadow-none focus-visible:ring-0"
             placeholder="Search name or email"
+            :aria-busy="isSearching"
           />
         </div>
 

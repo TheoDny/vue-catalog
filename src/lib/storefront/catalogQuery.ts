@@ -110,3 +110,25 @@ export function catalogLocation(filters: CatalogFilters): string {
   const qs = catalogQueryString(filters)
   return qs ? `/catalog${qs}` : '/catalog'
 }
+
+/** Inclusive card range from the API page payload, without assuming a client page size. */
+export function catalogShowingRange(page: {
+  page: number
+  pageCount: number
+  totalItems: number
+  items: unknown[]
+}): { from: number; to: number; total: number; page: number; pageCount: number } | null {
+  const total = page.totalItems
+  if (!total) return null
+  const current = page.page || 1
+  const pageCount = page.pageCount || 1
+  const count = page.items.length
+  if (current <= 1) {
+    return { from: 1, to: Math.min(count, total), total, page: current, pageCount }
+  }
+  if (current >= pageCount) {
+    return { from: Math.max(1, total - count + 1), to: total, total, page: current, pageCount }
+  }
+  const from = (current - 1) * count + 1
+  return { from, to: from + count - 1, total, page: current, pageCount }
+}

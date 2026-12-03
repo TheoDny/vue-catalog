@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { getStaffRestocks, staffMutate } from '@/api/staff'
+import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import MultiFilterCombobox from '@/components/staff/MultiFilterCombobox.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
 import { ConfirmActionDialog, EmptyState, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffCountBy, staffDay, staffNum, staffRows, staffStr } from '@/lib/staff/_shared/staffRecord'
 import { filterValuesSelected, toggleFilterValues } from '@/lib/staff/_shared/toggleFilterValues'
@@ -27,7 +29,7 @@ const STATUS_OPTIONS = [
 ]
 
 const query = useReactiveQuery({ queryKey: ['staff-restocks'], queryFn: () => getStaffRestocks() })
-const q = ref('')
+const { search: q, debouncedSearch: debouncedQ, isSearching } = useDebouncedSearch()
 const statuses = ref<string[]>([])
 const suppliersFilter = ref<string[]>([])
 const confirmSendId = ref<string | null>(null)
@@ -35,7 +37,7 @@ const confirmSendId = ref<string | null>(null)
 const rows = computed(() => staffRows(query.data?.items))
 const attention = computed(() =>
   restockAttentionList(rows.value, {
-    q: q.value,
+    q: debouncedQ.value,
     statuses: statuses.value,
     suppliers: suppliersFilter.value,
   }),
@@ -133,7 +135,18 @@ async function sendDraft(): Promise<void> {
     </template>
     <StaffKpiGrid :items="kpis" />
     <div class="mt-5 flex flex-wrap items-center gap-3">
-      <Input v-model="q" class="h-10 min-w-56 flex-1" placeholder="Search reference or supplier" />
+      <div class="relative min-w-56 flex-1">
+        <Input
+          v-model="q"
+          class="h-10 w-full pr-9"
+          placeholder="Search reference or supplier"
+          :aria-busy="isSearching"
+        />
+        <SearchBusyIcon
+          v-if="isSearching"
+          class="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+        />
+      </div>
       <div class="min-w-44">
         <MultiFilterCombobox v-model="statuses" :options="STATUS_OPTIONS" placeholder="Status: DRAFT or SENT" />
       </div>

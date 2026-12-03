@@ -87,7 +87,7 @@ Required full address, country **France** displayed not selectable. Email requir
 ### Tests
 
 1. `422` with adjustments does not render a confirmable preview.
-2. Guest form requires email + address; Customer email is read-only.
+2. Guest form requires a Zod-valid email + address; Customer email is read-only.
 3. Staff `canConfirm === false` disables confirm and shows the staff-cannot-order helper.
 
 ---
@@ -113,7 +113,7 @@ Revalidate immediately before confirm (§10.3). Same `CheckoutRequest` as previe
 
 - Customer: go to `/account/orders/{id}` pending view (Pay / cancel).
 - Guest: go to `/preorders/{unpaidToken}` (token returned **once** — persist in the URL; losing it loses access, §10.4).
-- Remove selected lines from Guest cart locally; server already removed session selected lines.
+- Remove selected lines from Guest cart locally; server already removed session selected lines. Invalidate Vue Query `cart`, `checkout-cart`, and `cart-page`.
 
 ### Tests
 
@@ -155,7 +155,7 @@ Do not label as simulated.
 ### Cancel PREORDER
 
 Confirm dialog (optional, not required by spec except staff).  
-Guest: `POST /preorders/unpaid/{token}/cancel` (empty body) — merge `restoredLines` into local cart (cap). Customer: `POST /account/orders/{id}/cancel` (empty body) — replace cart from `{ deleted, cart }`. Navigate to `/cart`. No email. Order disappears.
+Guest: `POST /preorders/unpaid/{token}/cancel` (empty body) — merge `restoredLines` into local cart (cap). Customer: `POST /account/orders/{id}/cancel` (empty body) — replace cart from `{ deleted, cart }`. Navigate to `/cart`. Show an inline error if cancel fails; do not merge lines or leave. No email. Order disappears.
 
 ### Token 404
 

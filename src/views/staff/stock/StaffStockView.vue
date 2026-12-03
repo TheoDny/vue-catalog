@@ -1,22 +1,25 @@
 <script setup lang="ts">
 import { getStaffProducts } from '@/api/staff'
+import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
 import { PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StaffLayout from '@/layouts/StaffLayout.vue'
 import { staffDay, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { toggleExclusiveValue } from '@/lib/staff/_shared/toggleFilterValues'
 import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
-import { computed, ref } from 'vue'
+import { keepPreviousData } from '@tanstack/vue-query'
+import { computed, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const ALL = 'all' as const
 
-const q = ref('')
+const { search: q, debouncedSearch: debouncedQ, isSearching, trackFetching } = useDebouncedSearch()
 const published = ref<typeof ALL | 'true' | 'false'>(ALL)
 const stock = ref<typeof ALL | 'OUT' | 'LOW'>(ALL)
 const supplier = ref<typeof ALL | 'NONE' | 'ANY'>(ALL)
@@ -24,7 +27,7 @@ const page = ref(1)
 
 const queryString = computed(() =>
   staffProductsQuery({
-    q: q.value,
+    q: debouncedQ.value,
     published: published.value === ALL ? '' : published.value,
     stock: stock.value === ALL ? '' : stock.value,
     supplier: supplier.value === ALL ? undefined : supplier.value,
@@ -35,6 +38,12 @@ const queryString = computed(() =>
 const products = useReactiveQuery({
   queryKey: computed(() => ['staff-products', queryString.value]),
   queryFn: () => getStaffProducts(queryString.value),
+  placeholderData: keepPreviousData,
+})
+trackFetching(() => products.isFetching)
+
+watch([debouncedQ, published, stock, supplier], () => {
+  page.value = 1
 })
 
 const items = computed(() => (products.data?.items ?? []) as StaffRow[])
@@ -97,51 +106,62 @@ function stockClass(qty: number): string {
   <StaffLayout>
     <h1 class="text-3xl font-bold">Stock</h1>
     <p class="mt-2 text-sm text-muted-foreground">Exact quantities and catalog publication</p>
-    <PageSkeleton v-if="products.isPending" class="mt-6" variant="table" />
-    <template v-else>
-      <StaffKpiGrid class="mt-6" :items="kpis" />
-      <div class="mt-5 flex flex-wrap items-center gap-3 rounded-md border bg-card p-3">
-        <Input v-model="q" class="h-9 w-97.5 max-w-full rounded-md bg-page" placeholder="Search product, SKU, or brand…" />
-        <Select v-model="published">
-          <SelectTrigger class="h-9 min-w-40 rounded-md bg-page">
-            <SelectValue placeholder="All publication" />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            <SelectGroup>
-              <SelectItem :value="ALL">All publication</SelectItem>
-              <SelectItem value="true">Visible</SelectItem>
-              <SelectItem value="false">Hidden</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-        <Select v-model="stock">
-          <SelectTrigger class="h-9 min-w-35 rounded-md bg-page">
-            <SelectValue placeholder="All stock" />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            <SelectGroup>
-              <SelectItem :value="ALL">All stock</SelectItem>
-              <SelectItem value="LOW">Low</SelectItem>
-              <SelectItem value="OUT">Out</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-        <Select v-model="supplier">
-          <SelectTrigger class="h-9 min-w-40 rounded-md bg-page">
-            <SelectValue placeholder="All suppliers" />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            <SelectGroup>
-              <SelectItem :value="ALL">All suppliers</SelectItem>
-              <SelectItem value="NONE">None</SelectItem>
-              <SelectItem value="ANY">Any</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-        <Button class="ml-auto h-9 font-bold" as-child>
-          <RouterLink to="/staff/products/new">+ Create product</RouterLink>
-        </Button>
+    <StaffKpiGrid v-if="products.data" class="mt-6" :items="kpis" />
+    <div class="mt-5 flex flex-wrap items-center gap-3 rounded-md border bg-card p-3">
+      <div class="relative w-97.5 max-w-full">
+        <Input
+          v-model="q"
+          class="h-9 w-full rounded-md bg-page pr-9"
+          placeholder="Search product, SKU, or brand…"
+          :aria-busy="isSearching"
+        />
+        <SearchBusyIcon
+          v-if="isSearching"
+          class="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+        />
       </div>
+      <Select v-model="published">
+        <SelectTrigger class="h-9 min-w-40 rounded-md bg-page">
+          <SelectValue placeholder="All publication" />
+        </SelectTrigger>
+        <SelectContent position="popper">
+          <SelectGroup>
+            <SelectItem :value="ALL">All publication</SelectItem>
+            <SelectItem value="true">Visible</SelectItem>
+            <SelectItem value="false">Hidden</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+      <Select v-model="stock">
+        <SelectTrigger class="h-9 min-w-35 rounded-md bg-page">
+          <SelectValue placeholder="All stock" />
+        </SelectTrigger>
+        <SelectContent position="popper">
+          <SelectGroup>
+            <SelectItem :value="ALL">All stock</SelectItem>
+            <SelectItem value="LOW">Low</SelectItem>
+            <SelectItem value="OUT">Out</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+      <Select v-model="supplier">
+        <SelectTrigger class="h-9 min-w-40 rounded-md bg-page">
+          <SelectValue placeholder="All suppliers" />
+        </SelectTrigger>
+        <SelectContent position="popper">
+          <SelectGroup>
+            <SelectItem :value="ALL">All suppliers</SelectItem>
+            <SelectItem value="NONE">None</SelectItem>
+            <SelectItem value="ANY">Any</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+      <Button class="ml-auto h-9 font-bold" as-child>
+        <RouterLink to="/staff/products/new">+ Create product</RouterLink>
+      </Button>
+    </div>
+    <PageSkeleton v-if="products.isPending && !products.data" class="mt-6" variant="table" />
+    <template v-else>
       <div class="mt-5 overflow-x-auto rounded-md border bg-card">
         <Table>
           <TableHeader>

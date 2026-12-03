@@ -82,6 +82,11 @@ describe('staff order detail', () => {
     expect(staffOrderAddress(preparing)).toBe('18 Rue des Tisserands, 69002 Lyon, France')
     expect(staffOrderPaymentLabel('PREPARING')).toBe('Completed')
     expect(staffOrderVatLabel(preparing)).toBe('VAT 20%')
+    expect(
+      staffOrderLineViews({
+        lines: [{ name: 'Throw', sku: 'ARD', quantity: 1, vatPercentage: 20, lineHt: 62.5, lineTtc: 75 }],
+      })[0].vat,
+    ).toBe('20% / EUR 12.50')
     expect(staffOrderLineViews(preparing)[0]).toEqual({
       name: 'Arden linen throw',
       skuHint: 'SKU ARD-THROW / identity and name frozen',

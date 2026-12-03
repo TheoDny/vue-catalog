@@ -168,7 +168,7 @@ Match login/register mockups:
 
 Available from storefront account menu, customer nav, and staff sidebar **Log out** (`staff-stock-desktop.html`).
 
-`POST /api/v1/auth/logout` then clear Pinia `me`, Guest cart unchanged if they were Guest again, navigate to home or login.
+`POST /api/v1/auth/logout` then clear Pinia `me` (even if the POST fails), Guest cart unchanged if they were Guest again, navigate to home or login.
 
 ### Tests
 
