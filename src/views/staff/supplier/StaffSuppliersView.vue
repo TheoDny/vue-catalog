@@ -1,20 +1,10 @@
 <script setup lang="ts">
-import { ApiError } from '@/api/errors'
-import { getStaffProducts, getStaffSuppliers, staffMutate } from '@/api/staff'
+import { getStaffProducts, getStaffSuppliers } from '@/api/staff'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
+import StaffSupplierCreateDialog from '@/components/staff/supplier/StaffSupplierCreateDialog.vue'
 import { EmptyState, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
@@ -24,13 +14,11 @@ import {
     supplierCategoriesFromProducts,
     supplierCategoryHint,
     supplierCoverageKpis,
-    supplierCreateValid,
     supplierInitials,
     supplierProductCount,
     supplierTone,
     unassignedProductNames,
 } from '@/lib/staff/supplier/staffSuppliers'
-import { toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { RiSearchLine } from '@remixicon/vue'
@@ -52,9 +40,6 @@ const linked = useReactiveQuery({
 const search = ref('')
 const expanded = ref(false)
 const createOpen = ref(false)
-const name = ref('')
-const description = ref('')
-const error = ref<string | null>(null)
 const canWrite = session.me?.role === 'MANAGER' || session.me?.role === 'ADMIN'
 
 const rows = computed(() => staffRows(query.data?.items))
@@ -112,31 +97,12 @@ const kpis = computed(() =>
 const attentionNames = computed(() => unassignedProductNames(unassignedRows.value))
 
 function openCreate(): void {
-  error.value = null
-  name.value = ''
-  description.value = ''
   createOpen.value = true
 }
 
 function descriptionOf(row: StaffRow): string {
   const value = staffStr(row, 'description', '')
   return value === '—' ? '' : value
-}
-
-async function create(): Promise<void> {
-  error.value = null
-  if (!supplierCreateValid(name.value, description.value)) {
-    error.value = 'Name is required and unique. Description must be 1–2000 characters.'
-    return
-  }
-  try {
-    await staffMutate('/staff/suppliers', 'POST', { name: name.value.trim(), description: description.value.trim() })
-    toastSuccess('saved')
-    createOpen.value = false
-    await query.refetch()
-  } catch (cause) {
-    error.value = cause instanceof ApiError ? cause.message : 'Unable to create supplier.'
-  }
 }
 </script>
 
@@ -243,29 +209,6 @@ async function create(): Promise<void> {
       </div>
     </section>
 
-    <Dialog v-model:open="createOpen">
-      <DialogContent class="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle class="text-lg font-bold">Create supplier</DialogTitle>
-          <DialogDescription>Name is unique. Description is required (1–2000 characters). There is no delete or inactive toggle.</DialogDescription>
-        </DialogHeader>
-        <form class="grid gap-3" @submit.prevent="create">
-          <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
-          <div>
-            <Label for="supplier-name">Name</Label>
-            <Input id="supplier-name" v-model="name" class="mt-1 h-10" maxlength="120" required />
-          </div>
-          <div>
-            <Label for="supplier-description">Description</Label>
-            <Textarea id="supplier-description" v-model="description" class="mt-1 min-h-19.5" maxlength="2000" required />
-            <p class="mt-1 text-[10px] text-muted-foreground">{{ description.length }} / 2000 characters</p>
-          </div>
-          <DialogFooter class="mt-2">
-            <Button variant="outline" type="button" @click="createOpen = false">Cancel</Button>
-            <Button class="font-bold" type="submit">Create supplier</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+    <StaffSupplierCreateDialog v-model:open="createOpen" @saved="query.refetch" />
   </StaffResourceView>
 </template>

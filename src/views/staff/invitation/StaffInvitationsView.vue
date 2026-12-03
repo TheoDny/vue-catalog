@@ -1,19 +1,10 @@
 <script setup lang="ts">
 import { getStaffInvitations, staffMutate } from '@/api/staff'
+import StaffInvitationCreateDialog from '@/components/staff/invitation/StaffInvitationCreateDialog.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
 import { ConfirmActionDialog, EmptyState, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffRows, staffStr } from '@/lib/staff/_shared/staffRecord'
 import { toggleExclusiveValue } from '@/lib/staff/_shared/toggleFilterValues'
@@ -36,10 +27,8 @@ import {
     invitationListCopy,
     invitationPolicyNote,
     invitationRecentlyAccepted,
-    inviteCreateError,
     type InvitationTab,
 } from '@/lib/staff/invitation/staffInvitations'
-import { invitationRoles } from '@/lib/staff/role/staffRoleToggle'
 import { toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
@@ -48,14 +37,10 @@ import { computed, ref } from 'vue'
 
 const session = useSessionStore()
 const query = useReactiveQuery({ queryKey: ['staff-invitations'], queryFn: getStaffInvitations })
-const email = ref('')
-const role = ref<'EMPLOYEE' | 'MANAGER'>('EMPLOYEE')
-const createError = ref<string | null>(null)
 const createOpen = ref(false)
 const resendId = ref<string | null>(null)
 const tab = ref<InvitationTab>('pending')
 const search = ref('')
-const roles = computed(() => invitationRoles(session.me?.role ?? 'EMPLOYEE'))
 
 const rows = computed(() => staffRows(query.data?.items))
 const counts = computed(() => invitationCounts(rows.value))
@@ -121,23 +106,7 @@ function inviterName(item: (typeof rows.value)[number]): string {
 }
 
 function openCreate(): void {
-  createError.value = null
-  email.value = ''
-  role.value = 'EMPLOYEE'
   createOpen.value = true
-}
-
-async function invite(): Promise<void> {
-  createError.value = null
-  try {
-    await staffMutate('/staff/invitations', 'POST', { email: email.value, role: role.value })
-    toastSuccess('saved')
-    email.value = ''
-    createOpen.value = false
-    await query.refetch()
-  } catch (cause) {
-    createError.value = inviteCreateError(cause)
-  }
 }
 
 async function resend(): Promise<void> {
@@ -327,40 +296,7 @@ async function resend(): Promise<void> {
       </section>
     </div>
 
-    <Dialog v-model:open="createOpen">
-      <DialogContent class="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle class="text-lg font-bold">New invitation</DialogTitle>
-          <DialogDescription>
-            The invitee sets password, names, and optional photo. Guest-order emails are allowed.
-          </DialogDescription>
-        </DialogHeader>
-        <form class="grid gap-3" @submit.prevent="invite">
-          <p v-if="createError" class="text-sm text-destructive">{{ createError }}</p>
-          <div>
-            <Label for="invite-email">Email</Label>
-            <Input id="invite-email" v-model="email" class="mt-1 h-10" type="email" required placeholder="staff@example.com" />
-          </div>
-          <div v-if="roles.length > 1">
-            <Label for="invite-role">Role</Label>
-            <Select v-model="role">
-              <SelectTrigger id="invite-role" class="mt-1 h-10 w-full rounded-md">
-                <SelectValue placeholder="Role" />
-              </SelectTrigger>
-              <SelectContent position="popper">
-                <SelectGroup>
-                  <SelectItem v-for="item in roles" :key="item" :value="item">{{ item }}</SelectItem>
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </div>
-          <DialogFooter class="mt-2">
-            <Button variant="outline" type="button" @click="createOpen = false">Cancel</Button>
-            <Button class="font-bold" type="submit">Send invitation</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+    <StaffInvitationCreateDialog v-model:open="createOpen" @saved="query.refetch" />
 
     <ConfirmActionDialog
       :open="!!resendId"

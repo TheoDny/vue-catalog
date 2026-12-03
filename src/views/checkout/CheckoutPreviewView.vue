@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { createAddress, getAddresses } from '@/api/account'
+import { getAddresses, type Address } from '@/api/account'
 import { getCart, validateGuestCart } from '@/api/cart'
 import { previewCheckout } from '@/api/checkout'
-import { ApiError } from '@/api/errors'
 import AddressFormFields from '@/components/account/AddressFormFields.vue'
+import CheckoutAddAddressDialog from '@/components/checkout/CheckoutAddAddressDialog.vue'
 import ItemsAndTotals from '@/components/checkout/ItemsAndTotals.vue'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
@@ -35,36 +34,14 @@ const guestAddress = reactive({
 })
 const error = ref<string | null>(null)
 const addressOpen = ref(false)
-const addressError = ref<string | null>(null)
-const newAddress = reactive({
-  fullName: '',
-  line1: '',
-  line2: '',
-  city: '',
-  postalCode: '',
-  country: 'FR',
-})
-
-function emptyAddress() {
-  return { fullName: '', line1: '', line2: '', city: '', postalCode: '', country: 'FR' }
-}
 
 function openNewAddress(): void {
-  Object.assign(newAddress, emptyAddress())
-  addressError.value = null
   addressOpen.value = true
 }
 
-async function saveNewAddress(): Promise<void> {
-  addressError.value = null
-  try {
-    const created = await createAddress({ ...newAddress, country: 'FR' })
-    addressOpen.value = false
-    await addresses.refetch()
-    addressId.value = created.id
-  } catch (cause) {
-    addressError.value = cause instanceof ApiError ? cause.message : 'Unable to save this address.'
-  }
+async function onAddressSaved(created: Address): Promise<void> {
+  await addresses.refetch()
+  addressId.value = created.id
 }
 
 const cartQuery = useReactiveQuery({
@@ -197,22 +174,7 @@ function goConfirm(): void {
           </section>
         </div>
       </div>
-      <Dialog v-model:open="addressOpen">
-        <DialogContent class="max-w-180 p-8">
-          <DialogHeader>
-            <DialogTitle class="text-2xl">Add delivery address</DialogTitle>
-          </DialogHeader>
-          <p class="text-sm text-muted-foreground">This address is saved to your account and used for this order.</p>
-          <p v-if="addressError" class="mt-3 rounded-md border border-gold bg-[#fff1d7] px-4 py-3 text-sm">{{ addressError }}</p>
-          <form class="mt-4 space-y-4" @submit.prevent="saveNewAddress">
-            <AddressFormFields v-model="newAddress" />
-            <div class="flex justify-end gap-3 border-t pt-6">
-              <Button variant="outline" class="h-12 w-28 font-bold" type="button" @click="addressOpen = false">Cancel</Button>
-              <Button class="h-12 w-32 font-bold" type="submit">Save address</Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
+      <CheckoutAddAddressDialog v-model:open="addressOpen" @saved="onAddressSaved" />
     </main>
   </StorefrontLayout>
 </template>

@@ -74,7 +74,7 @@ Reuse on preview, pending `PREORDER`, and paid order detail. Preview uses **curr
 
 ### Customer address
 
-Select existing (`GET /account/addresses`) or create new (same modal as [plan-customer-account.md](plan-customer-account.md)). Email read-only.
+Select existing (`GET /account/addresses`) or create new (`CheckoutAddAddressDialog`; add-only, no default checkbox). Email read-only.
 
 ### Guest address
 
