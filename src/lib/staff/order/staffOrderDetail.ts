@@ -158,10 +158,15 @@ function unitHt(line: StaffRow): number {
   return 0
 }
 
+function hasNumeric(row: StaffRow, key: string): boolean {
+  const value = row[key]
+  return value != null && value !== '' && Number.isFinite(Number(value))
+}
+
 function lineVat(line: StaffRow): number {
-  const stored = staffNum(line, 'lineVat')
-  if (stored) return stored
-  return staffNum(line, 'lineTtc') || staffNum(line, 'lineTotalTtc') - staffNum(line, 'lineHt')
+  if (hasNumeric(line, 'lineVat')) return staffNum(line, 'lineVat')
+  const ttc = hasNumeric(line, 'lineTtc') ? staffNum(line, 'lineTtc') : staffNum(line, 'lineTotalTtc')
+  return ttc - staffNum(line, 'lineHt')
 }
 
 /** Frozen line rows for the checkout snapshot table. */

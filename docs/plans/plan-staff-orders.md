@@ -61,7 +61,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 **Visual:** `staff-order-detail-desktop.html`
 
 1. Order + delivery references, statuses, full timelines.
-2. Frozen lines and money (same Items and totals visual language).
+2. Frozen lines and money (same Items and totals visual language). Missing `lineVat` is `(lineTtc or lineTotalTtc) - lineHt`; stored `0` is valid.
 3. Shopper email, address snapshot, cancellation motive.
 4. Staff actors and timestamps.
 5. **Only** buttons in `actions[]`. Never a Pay control.
