@@ -89,8 +89,24 @@ export function reorderHomepageCarousel(itemIds: string[]): Promise<Record<strin
   return api('/staff/homepage/carousel/order', { method: 'PUT', body: { itemIds } })
 }
 
-export function uploadHomepageSlide(file: File, href: string): Promise<Record<string, unknown>> {
+export function uploadHomepageSlide(
+  file: File,
+  href: string,
+  copy?: { kicker?: string; title?: string; ctaLabel?: string },
+): Promise<Record<string, unknown>> {
   const body = new FormData()
   body.append('file', file)
-  return api(`/staff/homepage/carousel?href=${encodeURIComponent(href)}`, { method: 'POST', body })
+  const query = new URLSearchParams({ href })
+  if (copy?.kicker) query.set('kicker', copy.kicker)
+  if (copy?.title) query.set('title', copy.title)
+  if (copy?.ctaLabel) query.set('ctaLabel', copy.ctaLabel)
+  return api(`/staff/homepage/carousel?${query}`, { method: 'POST', body })
+}
+
+/** PATCH `/staff/homepage/carousel/{itemId}` — href and overlay copy. Null fields stay unchanged. */
+export function patchHomepageCarousel(
+  itemId: string,
+  body: { href?: string; kicker?: string; title?: string; ctaLabel?: string },
+): Promise<Record<string, unknown>> {
+  return api(`/staff/homepage/carousel/${itemId}`, { method: 'PATCH', body })
 }

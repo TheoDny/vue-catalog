@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { getStaffHomepage, getStaffProducts, reorderHomepageCarousel, staffMutate, uploadHomepageSlide } from '@/api/staff'
+import {
+  getStaffHomepage,
+  getStaffProducts,
+  patchHomepageCarousel,
+  reorderHomepageCarousel,
+  staffMutate,
+  uploadHomepageSlide,
+} from '@/api/staff'
 import { getHome } from '@/api/storefront'
 import HomePage from '@/components/storefront/HomePage.vue'
 import { Button } from '@/components/ui/button'
@@ -21,21 +28,33 @@ import { Separator } from '@/components/ui/separator'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { isValidHomepageHref } from '@/lib/storefront/homepageHref'
-import { HOMEPAGE_PREVIEW_DESKTOP_WIDTH, homepagePreviewHome, homepagePreviewImageUrl, homepagePreviewScale } from '@/lib/storefront/homepagePreview'
+import {
+  homepagePreviewFrameWidth,
+  homepagePreviewHome,
+  homepagePreviewImageUrl,
+  homepagePreviewScale,
+  type HomepagePreviewViewport,
+} from '@/lib/storefront/homepagePreview'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import {
+  HOMEPAGE_CTA_MAX,
+  HOMEPAGE_KICKER_MAX,
   HOMEPAGE_SLOT_LIMIT,
+  HOMEPAGE_TITLE_MAX,
   homepageCarouselItems,
   homepageDragShouldStart,
+  homepageHeroFromRow,
   homepageSelectionItems,
   homepageSelectionsDescription,
+  homepageSlideCopy,
   homepageWarnings,
   isSelectionDisplayable,
   mergeHomepageOrder,
   moveHomepageItem,
   selectionProductId,
   SELECTIONS_DESCRIPTION_MAX,
-  slideFileName
+  slideFileName,
+  type HomepageSlideCopy,
 } from '@/lib/staff/homepage/staffHomepage'
 import { toastSuccess } from '@/lib/toasts'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
@@ -52,16 +71,23 @@ const slides = computed(() => homepageCarouselItems(row.value))
 const selectionRows = computed(() => homepageSelectionItems(row.value))
 const warnings = computed(() => homepageWarnings(row.value))
 const description = ref('')
+const heroKicker = ref('')
+const heroTitle = ref('')
+const heroCtaLabel = ref('')
+const heroCtaHref = ref('/catalog')
 const href = ref('/catalog')
+const addKicker = ref('')
+const addTitle = ref('')
+const addCtaLabel = ref('')
 const file = ref<File | null>(null)
 const fileKey = ref(0)
 const addProduct = ref<{ value: string; label: string } | undefined>(undefined)
 const selectedIds = ref<string[]>([])
 const slideIds = ref<string[]>([])
+const slideCopy = ref<Record<string, HomepageSlideCopy>>({})
 const hrefError = ref<string | null>(null)
-const editingSlideId = ref<string | null>(null)
-const editingHref = ref('')
 const addingSlide = ref(false)
+const previewViewport = ref<HomepagePreviewViewport>('desktop')
 const saving = ref(false)
 const slideDragFrom = ref<number | null>(null)
 const slideDragOver = ref<number | null>(null)
@@ -85,15 +111,25 @@ watch(
     if (!data) return
     const next = data as StaffRow
     description.value = homepageSelectionsDescription(next)
+    const hero = homepageHeroFromRow(next)
+    heroKicker.value = hero.kicker
+    heroTitle.value = hero.title
+    heroCtaLabel.value = hero.ctaLabel
+    heroCtaHref.value = hero.ctaHref
     selectedIds.value = homepageSelectionItems(next)
       .map(selectionProductId)
       .filter((id) => id !== '—')
+    const incomingSlides = homepageCarouselItems(next)
     slideIds.value = mergeHomepageOrder(
       slideIds.value,
-      homepageCarouselItems(next)
-        .map((slide) => staffStr(slide, 'id', ''))
-        .filter((id) => id && id !== '—'),
+      incomingSlides.map((slide) => staffStr(slide, 'id', '')).filter((id) => id && id !== '—'),
     )
+    const copies: Record<string, HomepageSlideCopy> = {}
+    for (const slide of incomingSlides) {
+      const id = staffStr(slide, 'id', '')
+      if (id && id !== '—') copies[id] = homepageSlideCopy(slide)
+    }
+    slideCopy.value = copies
   },
   { immediate: true },
 )
@@ -108,21 +144,52 @@ function productName(productId: string): string {
   return String(item?.name ?? productId)
 }
 
+function productThumb(productId: string): string | undefined {
+  const fromPicker = products.data?.items.find((row) => String(row.id) === productId)
+  const fromPickerUrl = homepagePreviewImageUrl(fromPicker)
+  if (fromPickerUrl) return fromPickerUrl
+  const published = publicHome.data?.selections.products.find((product) => product.id === productId)
+  return published?.primaryImageUrl ?? published?.imageUrl ?? undefined
+}
+
+function copyFor(slideId: string): HomepageSlideCopy {
+  return slideCopy.value[slideId] ?? { href: '/', kicker: '', title: '', ctaLabel: '' }
+}
+
+function setSlideCopy(slideId: string, field: keyof HomepageSlideCopy, value: string | number): void {
+  slideCopy.value = { ...slideCopy.value, [slideId]: { ...copyFor(slideId), [field]: String(value) } }
+}
+
 const previewFrame = ref<HTMLElement | null>(null)
 const previewScale = ref(1)
 
 function updatePreviewScale(): void {
-  previewScale.value = homepagePreviewScale(previewFrame.value?.clientWidth ?? 0)
+  previewScale.value = homepagePreviewScale(
+    previewFrame.value?.clientWidth ?? 0,
+    homepagePreviewFrameWidth(previewViewport.value),
+  )
 }
 
 onMounted(updatePreviewScale)
 useResizeObserver(previewFrame, updatePreviewScale)
+watch(previewViewport, updatePreviewScale)
+
+const previewLayoutWidth = computed(() => homepagePreviewFrameWidth(previewViewport.value))
 
 const previewHome = computed(() =>
   homepagePreviewHome({
     categories: publicHome.data?.topLevelCategories ?? [],
-    slides: orderedSlides.value,
+    slides: orderedSlides.value.map((slide) => {
+      const id = staffStr(slide, 'id', '')
+      return { ...slide, ...copyFor(id) }
+    }),
     description: description.value,
+    hero: {
+      kicker: heroKicker.value,
+      title: heroTitle.value,
+      ctaLabel: heroCtaLabel.value,
+      ctaHref: heroCtaHref.value,
+    },
     selectedIds: selectedIds.value,
     isDisplayable: isProductDisplayable,
     productById: (id) => {
@@ -163,37 +230,19 @@ async function addSlide(): Promise<void> {
   }
   saving.value = true
   try {
-    await uploadHomepageSlide(file.value, href.value.trim())
+    await uploadHomepageSlide(file.value, href.value.trim(), {
+      kicker: addKicker.value.trim(),
+      title: addTitle.value.trim(),
+      ctaLabel: addCtaLabel.value.trim(),
+    })
     toastSuccess('saved')
     file.value = null
     fileKey.value += 1
     href.value = '/catalog'
+    addKicker.value = ''
+    addTitle.value = ''
+    addCtaLabel.value = ''
     addingSlide.value = false
-    await query.refetch()
-  } finally {
-    saving.value = false
-  }
-}
-
-function startEditHref(slide: StaffRow): void {
-  editingSlideId.value = staffStr(slide, 'id')
-  editingHref.value = staffStr(slide, 'href', '/')
-  hrefError.value = null
-}
-
-async function saveHref(): Promise<void> {
-  const itemId = editingSlideId.value
-  if (!itemId) return
-  if (!isValidHomepageHref(editingHref.value)) {
-    hrefError.value = 'Use an internal path such as /catalog?category=audio.'
-    return
-  }
-  saving.value = true
-  try {
-    await staffMutate(`/staff/homepage/carousel/${itemId}`, 'PATCH', { href: editingHref.value.trim() })
-    toastSuccess('saved')
-    editingSlideId.value = null
-    hrefError.value = null
     await query.refetch()
   } finally {
     saving.value = false
@@ -204,7 +253,6 @@ async function removeSlide(itemId: string): Promise<void> {
   saving.value = true
   try {
     await staffMutate(`/staff/homepage/carousel/${itemId}`, 'DELETE')
-    if (editingSlideId.value === itemId) editingSlideId.value = null
     await query.refetch()
   } finally {
     saving.value = false
@@ -213,16 +261,41 @@ async function removeSlide(itemId: string): Promise<void> {
 
 async function saveSelections(): Promise<void> {
   saving.value = true
+  hrefError.value = null
   try {
     if (slideIds.value.length) {
       await reorderHomepageCarousel(slideIds.value)
     }
-    await staffMutate('/staff/homepage', 'PATCH', {
+    for (const slide of orderedSlides.value) {
+      const id = staffStr(slide, 'id', '')
+      const copy = copyFor(id)
+      if (!isValidHomepageHref(copy.href)) {
+        hrefError.value = 'Use an internal path such as /catalog?category=audio.'
+        return
+      }
+      await patchHomepageCarousel(id, {
+        href: copy.href.trim(),
+        kicker: copy.kicker.trim(),
+        title: copy.title.trim(),
+        ctaLabel: copy.ctaLabel.trim(),
+      })
+    }
+    if (!isValidHomepageHref(heroCtaHref.value)) {
+      hrefError.value = 'Use an internal path such as /catalog?category=audio.'
+      return
+    }
+    const patched = await staffMutate<StaffRow>('/staff/homepage', 'PATCH', {
       version: version.value,
       selectionsDescription: description.value.slice(0, SELECTIONS_DESCRIPTION_MAX),
+      hero: {
+        kicker: heroKicker.value.slice(0, HOMEPAGE_KICKER_MAX),
+        title: heroTitle.value.slice(0, HOMEPAGE_TITLE_MAX),
+        ctaLabel: heroCtaLabel.value.slice(0, HOMEPAGE_CTA_MAX),
+        ctaHref: heroCtaHref.value.trim() || '/catalog',
+      },
     })
     await staffMutate('/staff/homepage/selections', 'PUT', {
-      version: version.value,
+      version: staffNum(patched, 'version') || version.value,
       productIds: selectedIds.value.slice(0, HOMEPAGE_SLOT_LIMIT),
     })
     toastSuccess('saved')
@@ -281,7 +354,7 @@ function dropProduct(to: number): void {
 <template>
   <StaffResourceView
     title="Homepage manager"
-    subtitle="Configure the header carousel and Our selections while previewing the actual Home"
+    subtitle="Configure carousel copy, the empty-hero fallback, and Our selections while previewing Home"
     :loading="query.isPending"
   >
     <template #actions>
@@ -319,7 +392,7 @@ function dropProduct(to: number): void {
           >
             <div class="flex items-start gap-3">
               <button
-                class="mt-3 shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing"
+                class="mt-8 shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing"
                 type="button"
                 data-drag-handle
                 draggable="true"
@@ -328,7 +401,7 @@ function dropProduct(to: number): void {
               >
                 ≡
               </button>
-              <div class="size-12 shrink-0 overflow-hidden rounded-md bg-muted">
+              <div class="h-20 w-32 shrink-0 overflow-hidden rounded-md bg-muted">
                 <img
                   v-if="staffStr(slide, 'imageUrl', '') !== '—'"
                   :src="staffStr(slide, 'imageUrl')"
@@ -338,36 +411,45 @@ function dropProduct(to: number): void {
                 />
                 <span v-else class="grid size-full place-items-center text-[10px] font-bold text-muted-foreground">IMG</span>
               </div>
-              <div class="min-w-0 grow">
+              <div class="min-w-0 grow space-y-2">
                 <p class="truncate text-xs font-bold">{{ slideFileName(slide) }}</p>
-                <p class="mt-0.5 truncate text-[10px] text-muted-foreground">{{ staffStr(slide, 'href') }}</p>
-                <div class="mt-1 flex flex-wrap gap-1">
-                  <Button
-                    class="h-7 px-2 text-[10px] font-bold"
-                    variant="ghost"
-                    type="button"
-                    :disabled="saving"
-                    @click="startEditHref(slide)"
-                  >
-                    Edit link
-                  </Button>
-                  <Button
-                    class="h-7 px-2 text-[10px] font-bold text-destructive hover:bg-destructive/10 hover:text-destructive"
-                    variant="ghost"
-                    type="button"
-                    :disabled="saving"
-                    @click="removeSlide(staffStr(slide, 'id'))"
-                  >
-                    Remove
-                  </Button>
-                </div>
+                <Input
+                  class="h-8 text-xs"
+                  placeholder="/catalog?category=audio"
+                  :model-value="copyFor(staffStr(slide, 'id')).href"
+                  @update:model-value="setSlideCopy(staffStr(slide, 'id'), 'href', $event)"
+                />
+                <Input
+                  class="h-8 text-xs"
+                  placeholder="Kicker"
+                  :maxlength="HOMEPAGE_KICKER_MAX"
+                  :model-value="copyFor(staffStr(slide, 'id')).kicker"
+                  @update:model-value="setSlideCopy(staffStr(slide, 'id'), 'kicker', $event)"
+                />
+                <Input
+                  class="h-8 text-xs"
+                  placeholder="Headline"
+                  :maxlength="HOMEPAGE_TITLE_MAX"
+                  :model-value="copyFor(staffStr(slide, 'id')).title"
+                  @update:model-value="setSlideCopy(staffStr(slide, 'id'), 'title', $event)"
+                />
+                <Input
+                  class="h-8 text-xs"
+                  placeholder="Button label"
+                  :maxlength="HOMEPAGE_CTA_MAX"
+                  :model-value="copyFor(staffStr(slide, 'id')).ctaLabel"
+                  @update:model-value="setSlideCopy(staffStr(slide, 'id'), 'ctaLabel', $event)"
+                />
+                <Button
+                  class="h-7 px-2 text-[10px] font-bold text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  variant="ghost"
+                  type="button"
+                  :disabled="saving"
+                  @click="removeSlide(staffStr(slide, 'id'))"
+                >
+                  Remove
+                </Button>
               </div>
-            </div>
-            <div v-if="editingSlideId === staffStr(slide, 'id')" class="mt-3 space-y-2">
-              <Input v-model="editingHref" class="h-8" placeholder="/catalog?category=audio" />
-              <Button class="h-8 px-3 text-xs font-bold" type="button" :disabled="saving" @click="saveHref">
-                Save link
-              </Button>
             </div>
           </article>
 
@@ -377,6 +459,12 @@ function dropProduct(to: number): void {
             <div>
               <Label class="text-[10px] font-bold tracking-wide text-muted-foreground">INTERNAL LINK</Label>
               <Input v-model="href" class="mt-1 h-9" placeholder="/catalog?category=audio" />
+            </div>
+            <div>
+              <Label class="text-[10px] font-bold tracking-wide text-muted-foreground">KICKER · HEADLINE · BUTTON</Label>
+              <Input v-model="addKicker" class="mt-1 h-8 text-xs" placeholder="Kicker" :maxlength="HOMEPAGE_KICKER_MAX" />
+              <Input v-model="addTitle" class="mt-1 h-8 text-xs" placeholder="Headline" :maxlength="HOMEPAGE_TITLE_MAX" />
+              <Input v-model="addCtaLabel" class="mt-1 h-8 text-xs" placeholder="Button label" :maxlength="HOMEPAGE_CTA_MAX" />
             </div>
             <div>
               <Label class="text-[10px] font-bold tracking-wide text-muted-foreground">IMAGE · JPEG, PNG, WEBP</Label>
@@ -414,8 +502,21 @@ function dropProduct(to: number): void {
         </section>
 
         <section class="rounded-md border bg-soft p-4">
+          <h2 class="text-lg font-bold">2. Empty-carousel hero</h2>
+          <p class="mt-1 text-[10px] text-muted-foreground">Shown on Home only when there are no slides. Blank fields use storefront fallbacks.</p>
+          <Label class="mt-3 block text-[10px] font-bold tracking-wide text-muted-foreground">KICKER</Label>
+          <Input v-model="heroKicker" class="mt-1 h-9" :maxlength="HOMEPAGE_KICKER_MAX" />
+          <Label class="mt-3 block text-[10px] font-bold tracking-wide text-muted-foreground">TITLE</Label>
+          <Input v-model="heroTitle" class="mt-1 h-9" :maxlength="HOMEPAGE_TITLE_MAX" />
+          <Label class="mt-3 block text-[10px] font-bold tracking-wide text-muted-foreground">BUTTON LABEL</Label>
+          <Input v-model="heroCtaLabel" class="mt-1 h-9" :maxlength="HOMEPAGE_CTA_MAX" />
+          <Label class="mt-3 block text-[10px] font-bold tracking-wide text-muted-foreground">BUTTON LINK</Label>
+          <Input v-model="heroCtaHref" class="mt-1 h-9" placeholder="/catalog" />
+        </section>
+
+        <section class="rounded-md border bg-soft p-4">
           <div class="flex items-start justify-between gap-3">
-            <h2 class="text-lg font-bold">2. Our selections</h2>
+            <h2 class="text-lg font-bold">3. Our selections</h2>
             <span class="text-xs text-muted-foreground">{{ selectedIds.length }} / {{ HOMEPAGE_SLOT_LIMIT }} products</span>
           </div>
 
@@ -427,7 +528,7 @@ function dropProduct(to: number): void {
           <p
             v-for="(productId, index) in selectedIds"
             :key="productId"
-            class="mt-2 flex h-11 items-center justify-between rounded-md border px-3 text-xs font-bold"
+            class="mt-2 flex min-h-11 items-center justify-between rounded-md border px-2 py-1 text-xs font-bold"
             :class="[
               isProductDisplayable(productId) ? 'bg-card' : 'bg-[#fff9ed] text-[#a45d12]',
               productDragOver === index ? 'ring-2 ring-primary' : '',
@@ -450,6 +551,9 @@ function dropProduct(to: number): void {
               >
                 ≡
               </button>
+              <span class="size-8 shrink-0 overflow-hidden rounded bg-muted">
+                <img v-if="productThumb(productId)" :src="productThumb(productId)" alt="" class="size-full object-cover" draggable="false" />
+              </span>
               <span class="truncate">{{ productName(productId) }}</span>
             </span>
             <span class="ml-2 flex shrink-0 items-center gap-2">
@@ -516,28 +620,50 @@ function dropProduct(to: number): void {
       </div>
 
       <section class="min-w-0 rounded-xl border bg-card p-4 lg:col-span-3">
-        <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold">Homepage preview</h2>
             <p class="mt-1 text-[10px] text-muted-foreground">
               Same Home as the storefront. Carousel, category, and Add to cart buttons have no effect here.
             </p>
           </div>
-          <span class="text-xs text-muted-foreground">Read-only</span>
+          <div class="flex items-center gap-1 rounded-full border bg-soft p-1">
+            <Button
+              class="h-7 rounded-full px-3 text-[10px] font-bold"
+              :variant="previewViewport === 'desktop' ? 'default' : 'ghost'"
+              type="button"
+              @click="previewViewport = 'desktop'"
+            >
+              Desktop
+            </Button>
+            <Button
+              class="h-7 rounded-full px-3 text-[10px] font-bold"
+              :variant="previewViewport === 'mobile' ? 'default' : 'ghost'"
+              type="button"
+              @click="previewViewport = 'mobile'"
+            >
+              Mobile
+            </Button>
+          </div>
         </div>
 
         <div
           ref="previewFrame"
-          class="mt-3 w-full min-w-0 max-h-[min(72vh,880px)] overflow-x-hidden overflow-y-auto rounded-md border bg-page"
-          inert
+          class="mt-3 w-full min-w-0 max-h-[min(72vh,880px)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-md border bg-page"
+          tabindex="0"
+          aria-label="Homepage preview"
         >
           <div
             class="pointer-events-none"
-            :style="{ width: `${HOMEPAGE_PREVIEW_DESKTOP_WIDTH}px`, zoom: previewScale }"
+            inert
+            :style="{ width: `${previewLayoutWidth}px`, zoom: previewScale }"
           >
-            <StorefrontLayout desktop preview>
-              <div class="mx-auto max-w-328 px-16 py-6">
-                <HomePage :home="previewHome" preview />
+            <StorefrontLayout :desktop="previewViewport === 'desktop'" preview>
+              <div
+                class="mx-auto max-w-328 py-6"
+                :class="previewViewport === 'desktop' ? 'px-16' : 'px-4'"
+              >
+                <HomePage :home="previewHome" preview :preview-viewport="previewViewport" />
               </div>
             </StorefrontLayout>
           </div>
