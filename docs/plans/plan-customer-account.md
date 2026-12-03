@@ -121,7 +121,7 @@ Checkout preview reuses this modal ([plan-checkout.md](plan-checkout.md)).
 3. Shared **Items and totals**.
 4. **Delivery address & Contact** (snapshot + frozen email).
 5. Cancellation motive when present.
-6. Only actions in `actions[]`: Pay, Cancel PREORDER, Cancel PLACED.
+6. Only actions in `actions[]` (exact code match, same as staff): Pay, Cancel PREORDER, Cancel PLACED.
 
 `PREORDER`: countdown + Pay/Cancel as pending page.  
 `PLACED`: Customer cancel without motive.  
