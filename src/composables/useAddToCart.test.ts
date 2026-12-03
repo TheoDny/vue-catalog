@@ -1,12 +1,25 @@
 import { createPinia, setActivePinia } from 'pinia'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { addOneToCart } from '@/composables/useAddToCart'
+import { queryClient } from '@/lib/queryClient'
 import { useGuestCartStore } from '@/stores/guestCart'
 import { useSessionStore } from '@/stores/session'
 
-vi.mock('@/api/cart', () => ({
-  addCartLine: vi.fn().mockResolvedValue({ itemCount: 1, lines: [], adjustments: [{ type: 'CAPPED', productId: '1', requestedQuantity: 2, resultingQuantity: 1 }] }),
+const { sessionCart } = vi.hoisted(() => ({
+  sessionCart: {
+    itemCount: 4,
+    lines: [],
+    adjustments: [{ type: 'CAPPED' as const, productId: '1', requestedQuantity: 2, resultingQuantity: 1 }],
+  },
 }))
+
+vi.mock('@/api/cart', () => ({
+  addCartLine: vi.fn().mockResolvedValue(sessionCart),
+}))
+
+afterEach(() => {
+  queryClient.clear()
+})
 
 describe('addOneToCart', () => {
   it('Guest add increments Pinia productId quantity', async () => {
@@ -48,5 +61,21 @@ describe('addOneToCart', () => {
     })
     await addOneToCart('p1', 3)
     expect(addCartLine).toHaveBeenCalledWith('p1', 3)
+  })
+
+  it('writes the returned cart onto the header badge query cache', async () => {
+    setActivePinia(createPinia())
+    useSessionStore().setMe({
+      id: '1',
+      email: 'a@b.c',
+      firstName: 'A',
+      lastName: 'B',
+      role: 'CUSTOMER',
+      photoUrl: null,
+      createdAt: '',
+      version: 1,
+    })
+    await addOneToCart('p1')
+    expect(queryClient.getQueryData(['cart'])).toEqual(sessionCart)
   })
 })
