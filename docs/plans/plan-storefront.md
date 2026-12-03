@@ -76,8 +76,8 @@ Mobile: collapse search/nav per `public-*-mobile.html` and `states-mobile-overla
 
 1. Global nav + search.
 2. Direct links to selected top-level categories (`topLevelCategories`).
-3. Header **Carousel** (shadcn-vue Carousel / Embla): each slide image + click navigates to `href` (internal path only).
-4. **Our selections**: heading always that string; description from `selections.description`; up to 8 product cards from `selections.products` in API order.
+3. Header **Carousel** (shadcn-vue Carousel / Embla): each slide image + optional overlay copy + click navigates to `href` (internal path only). Empty carousel uses `hero` copy (SPA fallbacks if blank).
+4. **Our selections**: heading always that string; description from `selections.description`; up to 8 equal product cards from `selections.products` in API order.
 5. Route to complete catalog.
 
 ### Product cards (same as catalog, §6.6)
