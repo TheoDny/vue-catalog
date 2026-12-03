@@ -4,7 +4,7 @@ import { accessCopy, AccessState, PageSkeleton } from '@/components/states'
 import QuantityStepper from '@/components/storefront/QuantityStepper.vue'
 import { Button } from '@/components/ui/button'
 import { addOneToCart } from '@/composables/useAddToCart'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { catalogCategoryLocation } from '@/lib/storefront/catalogNav'
 import { sanitizeDescriptionHtml } from '@/lib/storefront/productHtml'
 import { isBuyable, stockMessage } from '@/lib/storefront/stockMessage'
@@ -36,8 +36,7 @@ const lastCategory = computed(() => product.value?.categoryPath?.at(-1))
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
+  <StorefrontLayout>
     <PageSkeleton v-if="isPending" class="mx-auto max-w-328 px-4 py-8 md:px-16" />
     <AccessState v-else-if="isError" v-bind="accessCopy.notFound">
       <template #action>
@@ -125,5 +124,5 @@ const lastCategory = computed(() => product.value?.categoryPath?.at(-1))
         </div>
       </div>
     </main>
-  </div>
+  </StorefrontLayout>
 </template>

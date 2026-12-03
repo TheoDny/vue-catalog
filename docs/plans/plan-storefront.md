@@ -42,7 +42,8 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 ## Sub-feature A — Shared storefront navigation
 
 **Spec:** §4  
-**Visuals:** topbar + `dept-nav` on all public mockups
+**Visuals:** topbar + `dept-nav` on all public mockups  
+**Layout:** wrap storefront pages in `StorefrontLayout` (header + default slot), same pattern as `StaffLayout`. Account pages nest `AccountLayout` inside it. Staff homepage preview uses `<StorefrontLayout desktop preview>`.
 
 ### Steps
 

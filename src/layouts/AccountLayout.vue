@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { useLogout } from '@/composables/useLogout'
 import { useSessionStore } from '@/stores/session'
 
@@ -16,8 +16,7 @@ const links = [
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
+  <StorefrontLayout>
     <div class="mx-auto flex max-w-328 flex-col gap-6 px-4 py-5 md:flex-row md:px-16">
       <aside class="flex w-full flex-col rounded-2xl border bg-card p-6 md:h-160.5 md:w-60">
         <h2 class="text-xl font-bold">My account</h2>
@@ -45,5 +44,5 @@ const links = [
         <slot />
       </section>
     </div>
-  </div>
+  </StorefrontLayout>
 </template>

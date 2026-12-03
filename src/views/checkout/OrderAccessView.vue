@@ -5,7 +5,7 @@ import { useRoute } from 'vue-router'
 import { getOrderAccess } from '@/api/checkout'
 import OrderSnapshot from '@/components/account/OrderSnapshot.vue'
 import { AccessState, accessCopy, PageSkeleton } from '@/components/states'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 
 const route = useRoute()
@@ -19,8 +19,7 @@ const row = computed(() => (query.data ?? {}) as StaffRow)
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
+  <StorefrontLayout>
     <PageSkeleton v-if="query.isPending" class="mx-auto max-w-lg px-4 py-8" />
     <AccessState v-else-if="query.isError" v-bind="accessCopy.notFound" />
     <main v-else-if="query.data" class="mx-auto max-w-180 px-4 py-8">
@@ -31,5 +30,5 @@ const row = computed(() => (query.data ?? {}) as StaffRow)
         <OrderSnapshot :row="row" />
       </div>
     </main>
-  </div>
+  </StorefrontLayout>
 </template>

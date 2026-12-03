@@ -60,7 +60,7 @@ export function passwordChangeRevokesOtherSessions(): boolean {
   return false
 }
 
-/** Current session ends only via sidebar Log out — no Revoke button. */
+/** Current session ends only via header Log out — no Revoke button. */
 export function canRevokeSession(item: { current: boolean }): boolean {
   return !item.current
 }

@@ -47,7 +47,7 @@ Match `staff-stock-desktop.html`:
 3. **OPERATIONS:** Stock, Restocks, Sale orders.
 4. **CATALOG:** Products; Manager+ also Categories, Suppliers, Homepage.
 5. **ADMIN** (role-gated): Invitations (Manager+), Staff roles (Admin), VAT (Admin; Employee+ may need VAT read-only on product form only).
-6. Footer: avatar, name, role, **Log out**.
+6. Top-right header (same pattern as the storefront): avatar, first name → `/staff/profile`, icon **Log out**.
 
 Show/hide items with §19. Manager demoted while a Manager page is open: next mutation/GET `403` → redirect to Stock + access-denied state (§2.4, §21).
 
