@@ -5,7 +5,7 @@ import ItemsAndTotals from '@/components/checkout/ItemsAndTotals.vue'
 import { AccessState, accessCopy, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { pendingContact } from '@/lib/checkout/pendingContact'
 import { formatReservation } from '@/lib/checkout/reservationClock'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
@@ -72,8 +72,7 @@ async function cancel(): Promise<void> {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
+  <StorefrontLayout>
     <PageSkeleton v-if="query.isPending" class="mx-auto max-w-lg px-4 py-8" />
     <AccessState v-else-if="query.isError" v-bind="accessCopy.notFound" />
     <main v-else class="mx-auto max-w-328 px-4 py-8 md:px-16">
@@ -122,5 +121,5 @@ async function cancel(): Promise<void> {
         </div>
       </div>
     </main>
-  </div>
+  </StorefrontLayout>
 </template>

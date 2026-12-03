@@ -4,7 +4,7 @@ import { emptyCopy, EmptyState, PageSkeleton } from '@/components/states'
 import QuantityStepper from '@/components/storefront/QuantityStepper.vue'
 import { Button } from '@/components/ui/button'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { canShowCheckoutCta } from '@/lib/cart/cartCheckout'
 import { cartGrandTotalTtc, cartLineUnitTtc } from '@/lib/cart/cartMoney'
 import { applyValidatedCart } from '@/lib/cart/cartRevalidate'
@@ -95,8 +95,7 @@ function goCheckout(): void {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
+  <StorefrontLayout>
     <main class="mx-auto max-w-328 px-4 py-8 md:px-16">
       <p class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Cart</p>
       <h1 class="mt-2 text-4xl font-bold">Choose what to buy</h1>
@@ -175,5 +174,5 @@ function goCheckout(): void {
         </aside>
       </div>
     </main>
-  </div>
+  </StorefrontLayout>
 </template>

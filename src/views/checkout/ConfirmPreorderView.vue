@@ -3,7 +3,7 @@ import { getCart, validateGuestCart } from '@/api/cart'
 import { createPreorder } from '@/api/checkout'
 import { ApiError } from '@/api/errors'
 import { Button } from '@/components/ui/button'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { applyValidatedCart } from '@/lib/cart/cartRevalidate'
 import { confirmBlockedCopy, confirmLineIssues } from '@/lib/checkout/confirmRevalidate'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
@@ -74,8 +74,7 @@ async function confirm(): Promise<void> {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
+  <StorefrontLayout>
     <main class="mx-auto max-w-lg px-4 py-10">
       <div class="rounded-2xl border bg-card p-8 shadow-sm">
         <h1 class="text-3xl font-bold">Confirm PREORDER</h1>
@@ -100,5 +99,5 @@ async function confirm(): Promise<void> {
         </Button>
       </div>
     </main>
-  </div>
+  </StorefrontLayout>
 </template>

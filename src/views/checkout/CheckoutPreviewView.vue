@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { isDefaultAddress } from '@/lib/account/address/addressDefault'
 import { checkoutRequest, customerCheckoutReady, guestCheckoutReady } from '@/lib/checkout/checkoutRequest'
 import { useCheckoutDraftStore } from '@/stores/checkoutDraft'
@@ -136,8 +136,7 @@ function goConfirm(): void {
 </script>
 
 <template>
-  <div class="min-h-svh bg-page">
-    <StorefrontChrome />
+  <StorefrontLayout>
     <main class="mx-auto max-w-328 px-4 py-8 md:px-16">
       <p class="text-[10px] text-muted-foreground">Home / Cart / Review</p>
       <RouterLink class="mt-2 block text-xs font-bold text-primary" to="/cart">← Back to cart</RouterLink>
@@ -215,5 +214,5 @@ function goConfirm(): void {
         </DialogContent>
       </Dialog>
     </main>
-  </div>
+  </StorefrontLayout>
 </template>

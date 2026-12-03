@@ -5,6 +5,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { useLogout } from '@/composables/useLogout'
 import { visibleNav } from '@/lib/staff/_shared/staffNav'
 import { useSessionStore } from '@/stores/session'
+import { RiLogoutBoxRLine } from '@remixicon/vue'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
@@ -14,13 +15,16 @@ const nav = computed(() =>
   session.me ? visibleNav(session.me.role) : { operations: [], catalog: [], admin: [] },
 )
 
-const linkClass = 'nav-item mt-0.5 flex h-10 items-center rounded-md px-6 text-sm hover:text-primary'
+const displayName = computed(() => session.me?.firstName ?? 'Account')
+
+const linkClass =
+  'nav-item mt-0.5 flex h-10 items-center rounded-md px-6 text-sm text-ink/80 transition-colors hover:bg-card hover:text-primary'
 const activeClass = 'bg-card font-bold text-primary'
 </script>
 
 <template>
   <div class="flex h-svh flex-col overflow-hidden bg-page md:flex-row">
-    <aside class="flex w-full shrink-0 flex-col bg-sidebar px-0 py-5 md:w-44">
+    <aside class="flex w-full shrink-0 flex-col overflow-y-auto bg-sidebar py-4 md:h-full md:w-44 md:py-5">
       <div class="flex items-center gap-3 px-5">
         <img src="/logo.png" alt="" class="size-8 rounded-full" />
         <div>
@@ -28,7 +32,12 @@ const activeClass = 'bg-card font-bold text-primary'
           <p class="mt-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Staff workspace</p>
         </div>
       </div>
-      <RouterLink to="/" class="mt-4 px-6 text-xs font-bold text-primary">Open storefront ↗</RouterLink>
+      <RouterLink
+        to="/"
+        class="mt-4 mx-4 inline-flex h-8 items-center justify-center rounded-full bg-card px-4 text-xs font-bold text-primary transition-colors hover:bg-muted"
+      >
+        Open storefront ↗
+      </RouterLink>
       <p class="mt-5 mb-2 px-6 text-[10px] font-bold tracking-wide text-muted-foreground">OPERATIONS</p>
       <RouterLink v-for="item in nav.operations" :key="item.to" :to="item.to" :class="linkClass" :active-class="activeClass">
         {{ item.label }}
@@ -45,31 +54,30 @@ const activeClass = 'bg-card font-bold text-primary'
           {{ item.label }}
         </RouterLink>
       </template>
-      <div class="mt-auto px-4 pb-4">
-        <RouterLink to="/staff/profile" class="mb-2 flex items-center gap-2 rounded-md border bg-card px-3 py-2">
+    </aside>
+    <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+      <header class="flex h-16 shrink-0 items-center justify-end gap-1 border-b bg-card/95 px-4 backdrop-blur-md md:h-18 md:px-8">
+        <RouterLink
+          to="/staff/profile"
+          class="inline-flex h-10 max-w-56 items-center gap-2 rounded-full px-2 pr-3 text-sm font-medium text-ink transition-colors hover:bg-muted hover:text-primary"
+        >
           <StaffAvatar
             :photo-url="session.me?.photoUrl"
             :first-name="session.me?.firstName"
             :last-name="session.me?.lastName"
+            size-class="size-8 text-primary"
           />
-          <div class="min-w-0">
-            <p class="truncate text-xs font-bold">{{ session.me?.firstName }} {{ session.me?.lastName }}</p>
-            <p class="text-xs text-muted-foreground">{{ session.me?.role }}</p>
-          </div>
+          <span class="truncate">{{ displayName }}</span>
         </RouterLink>
         <Button
-          class="h-10 w-full border border-destructive font-bold text-destructive"
           variant="ghost"
+          class="size-10 rounded-full text-muted-foreground hover:text-destructive"
           type="button"
+          aria-label="Log out"
           @click="logout"
         >
-          Log out
+          <RiLogoutBoxRLine class="size-4" />
         </Button>
-      </div>
-    </aside>
-    <div class="flex min-h-0 min-w-0 flex-1 flex-col">
-      <header class="flex h-18 shrink-0 items-center justify-end border-b px-8 text-sm font-medium">
-        {{ session.me?.role }} · Account
       </header>
       <ScrollArea class="min-h-0 flex-1">
         <div class="p-3 xl:p-6">

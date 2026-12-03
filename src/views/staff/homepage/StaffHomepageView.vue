@@ -19,7 +19,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
-import StorefrontChrome from '@/layouts/StorefrontChrome.vue'
+import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { isValidHomepageHref } from '@/lib/storefront/homepageHref'
 import { HOMEPAGE_PREVIEW_DESKTOP_WIDTH, homepagePreviewHome, homepagePreviewImageUrl, homepagePreviewScale } from '@/lib/storefront/homepagePreview'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
@@ -535,10 +535,11 @@ function dropProduct(to: number): void {
             class="pointer-events-none"
             :style="{ width: `${HOMEPAGE_PREVIEW_DESKTOP_WIDTH}px`, zoom: previewScale }"
           >
-            <StorefrontChrome desktop preview />
-            <div class="mx-auto max-w-328 px-16 py-6">
-              <HomePage :home="previewHome" preview />
-            </div>
+            <StorefrontLayout desktop preview>
+              <div class="mx-auto max-w-328 px-16 py-6">
+                <HomePage :home="previewHome" preview />
+              </div>
+            </StorefrontLayout>
           </div>
         </div>
 

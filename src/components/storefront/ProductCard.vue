@@ -30,8 +30,8 @@ function addToCart(): void {
         <div class="h-28 overflow-hidden rounded-lg bg-muted">
           <img v-if="imageUrl" :src="imageUrl" :alt="product.name" class="h-full w-full object-contain" />
         </div>
-        <p class="mt-3 text-xs uppercase tracking-wide text-muted-foreground">{{ product.brand }}</p>
-        <h3 class="mt-1 text-base font-bold leading-tight">{{ product.name }}</h3>
+        <p class="mt-3 truncate text-xs uppercase tracking-wide text-muted-foreground">{{ product.brand }}</p>
+        <h3 class="mt-1 truncate text-base font-bold leading-tight">{{ product.name }}</h3>
       </component>
       <p class="mt-2 text-lg font-bold">
         €{{ product.priceTtc.toFixed(2) }}

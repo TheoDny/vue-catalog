@@ -14,16 +14,23 @@ const { data: categories } = useQuery({
 
 <template>
   <nav class="h-12 border-t bg-nav">
-    <div class="mx-auto flex h-full max-w-328 flex-wrap items-center gap-6 px-4 text-sm md:px-16">
+    <div class="mx-auto flex h-full max-w-328 items-center gap-6 overflow-x-auto px-4 text-sm md:px-16">
       <RouterLink
         v-for="item in categories?.items ?? []"
         :key="item.id"
         :to="catalogCategoryLocation(item.slug)"
+        class="shrink-0 text-ink/80 transition-colors hover:text-primary"
         @click="emit('navigate')"
       >
         {{ item.name }}
       </RouterLink>
-      <RouterLink to="/catalog" class="ml-auto font-medium" @click="emit('navigate')">Browse all →</RouterLink>
+      <RouterLink
+        to="/catalog"
+        class="ml-auto shrink-0 font-medium text-primary transition-opacity hover:opacity-80"
+        @click="emit('navigate')"
+      >
+        Browse all →
+      </RouterLink>
     </div>
   </nav>
 </template>
