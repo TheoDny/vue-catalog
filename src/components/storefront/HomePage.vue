@@ -5,6 +5,7 @@ import ProductCard from '@/components/storefront/ProductCard.vue'
 import { Button } from '@/components/ui/button'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'
 import { catalogCategoryLocation } from '@/lib/storefront/catalogNav'
+import { homepageSafeHref } from '@/lib/storefront/homepageHref'
 import {
   homepagePreviewAllowsAction,
   homepageResolvedHero,
@@ -33,6 +34,10 @@ const iconBg = ['bg-[#e8f0d8] text-[#55713e]', 'bg-[#f3e6d8] text-[#c88757]', 'b
 function slideCta(slide: HomePayload['carousel'][number]): string {
   return slide.ctaLabel?.trim() ?? ''
 }
+
+function slideHref(slide: HomePayload['carousel'][number]): string {
+  return homepageSafeHref(slide.href)
+}
 </script>
 
 <template>
@@ -50,7 +55,7 @@ function slideCta(slide: HomePayload['carousel'][number]): string {
         >
           <component
             :is="interactive ? RouterLink : 'div'"
-            :to="interactive ? slide.href : undefined"
+            :to="interactive ? slideHref(slide) : undefined"
             class="absolute inset-0 block"
           >
             <img
@@ -103,7 +108,7 @@ function slideCta(slide: HomePayload['carousel'][number]): string {
     <component
       v-if="hero.ctaLabel"
       :is="interactive ? RouterLink : 'span'"
-      :to="interactive ? hero.ctaHref : undefined"
+      :to="interactive ? homepageSafeHref(hero.ctaHref) : undefined"
       class="mt-6 inline-flex h-10.5 w-fit items-center rounded-full bg-gold px-6 text-sm font-bold text-ink"
     >
       {{ hero.ctaLabel }}

@@ -1,4 +1,5 @@
 import { DEFAULT_HOME_HERO, type CategorySummary, type HomeHero, type HomePayload, type ProductSummary } from '@/api/storefront'
+import { homepageSafeHref } from '@/lib/storefront/homepageHref'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { HOMEPAGE_SLOT_LIMIT } from '@/lib/staff/homepage/staffHomepage'
 
@@ -8,7 +9,7 @@ export function homepagePreviewCarousel(slides: StaffRow[]): HomePayload['carous
     .map((slide) => ({
       id: staffStr(slide, 'id', ''),
       imageUrl: staffStr(slide, 'imageUrl', ''),
-      href: staffStr(slide, 'href', '/'),
+      href: homepageSafeHref(staffStr(slide, 'href', '/')),
       kicker: staffStr(slide, 'kicker', ''),
       title: staffStr(slide, 'title', ''),
       ctaLabel: staffStr(slide, 'ctaLabel', ''),
@@ -22,7 +23,7 @@ export function homepageResolvedHero(hero: HomeHero | undefined): HomeHero {
     kicker: hero?.kicker.trim() || DEFAULT_HOME_HERO.kicker,
     title: hero?.title.trim() || DEFAULT_HOME_HERO.title,
     ctaLabel: hero?.ctaLabel.trim() || '',
-    ctaHref: hero?.ctaHref.trim() || DEFAULT_HOME_HERO.ctaHref,
+    ctaHref: homepageSafeHref(hero?.ctaHref.trim() || DEFAULT_HOME_HERO.ctaHref),
   }
 }
 
