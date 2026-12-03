@@ -36,7 +36,9 @@ Native `fetch`, `credentials: 'include'`. Mutations send `X-Catalog-Request: 1`.
 
 ## Suggested `src/` layout
 
-`src/api/`, `src/stores/`, `src/composables/`, `src/components/ui/` (shadcn), `src/components/states/`, `src/layouts/`, `src/views/`, `src/router/`.
+`src/api/`, `src/stores/`, `src/composables/`, `src/components/ui/` (shadcn), `src/components/states/`, `src/components/staff/<domain>/` (staff dialogs and widgets), `src/layouts/`, `src/views/`, `src/router/`.
+
+Page `Dialog` markup is not inlined in views: each screen dialog is its own component next to that domain (`StaffInvitationCreateDialog`, VAT/supplier/account/checkout dialogs). The view only toggles `open` and refetches on `saved`. `ConfirmActionDialog` stays the shared confirm host.
 
 ---
 
