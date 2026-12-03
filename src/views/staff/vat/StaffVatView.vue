@@ -2,21 +2,15 @@
 import { ApiError } from '@/api/errors'
 import { getStaffVatRates, staffMutate } from '@/api/staff'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
+import StaffVatCreateDialog from '@/components/staff/vat/StaffVatCreateDialog.vue'
+import StaffVatPercentDialog from '@/components/staff/vat/StaffVatPercentDialog.vue'
+import StaffVatRenameDialog from '@/components/staff/vat/StaffVatRenameDialog.vue'
 import { ConfirmActionDialog, EmptyState, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
-import { staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { toggleExclusiveValue } from '@/lib/staff/_shared/toggleFilterValues'
 import {
     filterVatRates,
@@ -42,8 +36,6 @@ import { RiSearchLine } from '@remixicon/vue'
 import { computed, ref } from 'vue'
 
 const query = useReactiveQuery({ queryKey: ['vat-rates'], queryFn: getStaffVatRates })
-const name = ref('')
-const percentage = ref(20)
 const error = ref<string | null>(null)
 const createOpen = ref(false)
 const renameTarget = ref<StaffRow | null>(null)
@@ -123,67 +115,17 @@ function clearFilters(): void {
 
 function openCreate(): void {
   error.value = null
-  name.value = ''
-  percentage.value = 20
   createOpen.value = true
 }
 
 function openRename(row: StaffRow): void {
   error.value = null
-  name.value = staffStr(row, 'name', '')
   renameTarget.value = row
 }
 
 function openPercent(row: StaffRow): void {
   error.value = null
-  percentage.value = vatPercentage(row)
   percentTarget.value = row
-}
-
-async function create(): Promise<void> {
-  error.value = null
-  try {
-    await staffMutate('/staff/vat-rates', 'POST', { name: name.value.trim(), percentage: percentage.value })
-    toastSuccess('saved')
-    createOpen.value = false
-    await query.refetch()
-  } catch (cause) {
-    error.value = cause instanceof ApiError ? cause.message : 'Unable to create VAT rate.'
-  }
-}
-
-async function rename(): Promise<void> {
-  const row = renameTarget.value
-  if (!row) return
-  error.value = null
-  try {
-    await staffMutate(`/staff/vat-rates/${staffStr(row, 'id')}`, 'PATCH', {
-      name: name.value.trim(),
-      version: staffNum(row, 'version') || 1,
-    })
-    toastSuccess('saved')
-    renameTarget.value = null
-    await query.refetch()
-  } catch (cause) {
-    error.value = cause instanceof ApiError ? cause.message : 'Unable to rename VAT rate.'
-  }
-}
-
-async function editPercentage(): Promise<void> {
-  const row = percentTarget.value
-  if (!row) return
-  error.value = null
-  try {
-    await staffMutate(`/staff/vat-rates/${staffStr(row, 'id')}`, 'PATCH', {
-      percentage: percentage.value,
-      version: staffNum(row, 'version') || 1,
-    })
-    toastSuccess('saved')
-    percentTarget.value = null
-    await query.refetch()
-  } catch (cause) {
-    error.value = cause instanceof ApiError ? cause.message : 'Unable to change VAT percentage.'
-  }
 }
 
 async function setActive(row: StaffRow, active: boolean): Promise<void> {
@@ -397,69 +339,19 @@ async function remove(): Promise<void> {
       </article>
     </section>
 
-    <Dialog v-model:open="createOpen">
-      <DialogContent class="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle class="text-lg font-bold">Create VAT rate</DialogTitle>
-          <DialogDescription>Name is unique. Percentage is locked once a product or order line uses the rate.</DialogDescription>
-        </DialogHeader>
-        <form class="grid gap-3" @submit.prevent="create">
-          <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
-          <div>
-            <Label for="vat-name">Name</Label>
-            <Input id="vat-name" v-model="name" class="mt-1 h-10" maxlength="40" required placeholder="Standard" />
-          </div>
-          <div>
-            <Label for="vat-percent">Percentage</Label>
-            <Input id="vat-percent" v-model.number="percentage" class="mt-1 h-10" type="number" min="0" max="100" step="0.01" required />
-          </div>
-          <DialogFooter class="mt-2">
-            <Button variant="outline" type="button" @click="createOpen = false">Cancel</Button>
-            <Button class="font-bold" type="submit">Create rate</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
-
-    <Dialog :open="!!renameTarget" @update:open="(open: boolean) => { if (!open) renameTarget = null }">
-      <DialogContent class="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle class="text-lg font-bold">Rename VAT rate</DialogTitle>
-          <DialogDescription>The percentage stays the same. Names must stay unique.</DialogDescription>
-        </DialogHeader>
-        <form class="grid gap-3" @submit.prevent="rename">
-          <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
-          <div>
-            <Label for="vat-rename">Name</Label>
-            <Input id="vat-rename" v-model="name" class="mt-1 h-10" maxlength="40" required />
-          </div>
-          <DialogFooter class="mt-2">
-            <Button variant="outline" type="button" @click="renameTarget = null">Cancel</Button>
-            <Button class="font-bold" type="submit">Save name</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
-
-    <Dialog :open="!!percentTarget" @update:open="(open: boolean) => { if (!open) percentTarget = null }">
-      <DialogContent class="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle class="text-lg font-bold">Edit percentage</DialogTitle>
-          <DialogDescription>Only unused rates can change percentage.</DialogDescription>
-        </DialogHeader>
-        <form class="grid gap-3" @submit.prevent="editPercentage">
-          <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
-          <div>
-            <Label for="vat-edit-percent">Percentage</Label>
-            <Input id="vat-edit-percent" v-model.number="percentage" class="mt-1 h-10" type="number" min="0" max="100" step="0.01" required />
-          </div>
-          <DialogFooter class="mt-2">
-            <Button variant="outline" type="button" @click="percentTarget = null">Cancel</Button>
-            <Button class="font-bold" type="submit">Save percentage</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+    <StaffVatCreateDialog v-model:open="createOpen" @saved="query.refetch" />
+    <StaffVatRenameDialog
+      :open="!!renameTarget"
+      :row="renameTarget"
+      @update:open="(open: boolean) => { if (!open) renameTarget = null }"
+      @saved="query.refetch"
+    />
+    <StaffVatPercentDialog
+      :open="!!percentTarget"
+      :row="percentTarget"
+      @update:open="(open: boolean) => { if (!open) percentTarget = null }"
+      @saved="query.refetch"
+    />
 
     <ConfirmActionDialog
       :open="!!deleteTarget"

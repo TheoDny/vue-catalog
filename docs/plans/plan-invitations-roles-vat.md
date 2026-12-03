@@ -45,7 +45,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 ### Steps
 
 1. Table: email, target role, status, expiry, invitee/resend.
-2. Create form: `POST /staff/invitations` `{ email, role }`. Role **Manager** control visible only to Admin; Manager submitting Manager → `403`.
+2. Create form: `StaffInvitationCreateDialog` (`src/components/staff/invitation/`) — `POST /staff/invitations` `{ email, role }`. Role **Manager** control visible only to Admin; Manager submitting Manager → `403`.
 3. `EMAIL_TAKEN` / `PENDING_INVITATION` inline errors.
 4. Guest-order-only emails are allowed — do not block just because sale orders exist.
 5. **Resend**: confirm that the previous link dies immediately; 7-day expiry restarts.
@@ -89,8 +89,8 @@ No Admin invitation option.
 ### Steps
 
 1. Employee+ product form uses `GET /staff/vat-rates` `{ items }` (active + current inactive). Activate/deactivate: `POST .../activate` and `.../deactivate` (empty body).
-2. Admin page: `POST /staff/vat-rates` `{ name, percentage }` — name 1–40 unique, percentage 0–100 (2 decimals); starts active.
-3. Rename: `PATCH /staff/vat-rates/{id}` `{ name, version }` only (percentage is not patchable). Hide/disable percentage edit when `inUse`.
+2. Admin page create dialog (`StaffVatCreateDialog`): `POST /staff/vat-rates` `{ name, percentage }` — name 1–40 unique, percentage 0–100 (2 decimals); starts active.
+3. Rename (`StaffVatRenameDialog`): `PATCH /staff/vat-rates/{id}` `{ name, version }` only (percentage is not patchable). Percentage edit (`StaffVatPercentDialog`) is hidden/disabled when `inUse`.
 4. Activate / deactivate. Helper: existing products may keep a deactivated rate; new products cannot pick it.
 5. Delete disabled when `inUse` (`409` `VAT_IN_USE`).
 6. Duplicate name: 409.
