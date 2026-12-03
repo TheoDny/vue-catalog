@@ -17,6 +17,10 @@ Default landing after Employee+ login: **Stock list** `/staff/stock` (§1.2, §2
 
 Staff (and account) screens keep the `views/` vs `lib/` split, nested by domain: `src/views/staff/<domain>/` for pages (`_shared` for `StaffResourceView.vue`), `src/lib/staff/<domain>/` for helpers and tests (`_shared` for nav, record parsers, viewport). Customer account uses the same pattern under `src/views/account/` and `src/lib/account/`. URLs are unchanged.
 
+List search fields use `useDebouncedSearch` (`src/composables/useDebouncedSearch.ts`): the input updates on each keystroke, and the applied term waits **500ms** after typing stops. Server lists (stock `q`, supplier product picker) put that delayed term in the Vue Query key so a six-letter word is one GET, not six. Client-filtered lists (invitations, orders, restocks, suppliers, roles, VAT) use the same pause so the behaviour matches. Select filters stay immediate. Storefront header and catalog search still submit on Enter.
+
+`isSearching` is true from the **first keystroke** until the delayed term matches (and, on server lists, until `trackFetching` sees the GET finish). Show `SearchBusyIcon` (`RiLoader4Line` + `animate-spin`) in the field; do not swap the page for `PageSkeleton` on a search refetch.
+
 ---
 
 ## Git branches

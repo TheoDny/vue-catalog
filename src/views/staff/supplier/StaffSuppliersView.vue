@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { getStaffProducts, getStaffSuppliers } from '@/api/staff'
+import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
 import StaffSupplierCreateDialog from '@/components/staff/supplier/StaffSupplierCreateDialog.vue'
 import { EmptyState, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
@@ -38,7 +40,7 @@ const linked = useReactiveQuery({
   queryKey: ['staff-products-linked'],
   queryFn: () => getStaffProducts(staffProductsQuery({ supplier: 'ANY', page: 1 })),
 })
-const search = ref('')
+const { search, debouncedSearch, isSearching } = useDebouncedSearch()
 const expanded = ref(false)
 const createOpen = ref(false)
 const canWrite = computed(() => canWriteStaffCatalog(session.me?.role))
@@ -81,7 +83,7 @@ const enrichedRows = computed(() =>
     }
   }),
 )
-const filtered = computed(() => filterSuppliers(enrichedRows.value, search.value))
+const filtered = computed(() => filterSuppliers(enrichedRows.value, debouncedSearch.value))
 const shown = computed(() =>
   expanded.value || filtered.value.length <= SUPPLIER_PREVIEW_LIMIT
     ? filtered.value
@@ -141,11 +143,13 @@ function descriptionOf(row: StaffRow): string {
           </p>
         </div>
         <div class="flex h-9 w-64.5 max-w-full items-center gap-2 rounded border bg-page px-3 text-xs text-muted-foreground">
-          <RiSearchLine class="size-3 shrink-0" />
+          <SearchBusyIcon v-if="isSearching" class="size-3" />
+          <RiSearchLine v-else class="size-3 shrink-0" />
           <Input
             v-model="search"
             class="h-8 border-0 bg-transparent px-0 text-xs shadow-none focus-visible:ring-0"
             placeholder="Search suppliers"
+            :aria-busy="isSearching"
           />
         </div>
       </div>

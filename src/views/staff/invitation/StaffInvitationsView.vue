@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { getStaffInvitations, staffMutate } from '@/api/staff'
+import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import StaffInvitationCreateDialog from '@/components/staff/invitation/StaffInvitationCreateDialog.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
 import { ConfirmActionDialog, EmptyState, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffRows, staffStr } from '@/lib/staff/_shared/staffRecord'
 import { toggleExclusiveValue } from '@/lib/staff/_shared/toggleFilterValues'
@@ -40,11 +42,11 @@ const query = useReactiveQuery({ queryKey: ['staff-invitations'], queryFn: getSt
 const createOpen = ref(false)
 const resendId = ref<string | null>(null)
 const tab = ref<InvitationTab>('pending')
-const search = ref('')
+const { search, debouncedSearch, isSearching } = useDebouncedSearch()
 
 const rows = computed(() => staffRows(query.data?.items))
 const counts = computed(() => invitationCounts(rows.value))
-const filtered = computed(() => filterInvitations(rows.value, tab.value, search.value))
+const filtered = computed(() => filterInvitations(rows.value, tab.value, debouncedSearch.value))
 const expiredWatch = computed(() => invitationExpiredList(rows.value))
 const recentlyAccepted = computed(() => invitationRecentlyAccepted(rows.value))
 const listCopy = computed(() => invitationListCopy(tab.value))
@@ -142,8 +144,14 @@ async function resend(): Promise<void> {
         {{ item.label }}
       </button>
       <div class="ml-auto flex h-9 w-63.5 items-center gap-2 rounded border bg-[#f8f8fa] px-3 text-xs text-muted-foreground">
-        <RiSearchLine class="size-3 shrink-0" />
-        <Input v-model="search" class="h-7 border-0 bg-transparent px-0 text-xs shadow-none focus-visible:ring-0" placeholder="Search by email" />
+        <SearchBusyIcon v-if="isSearching" class="size-3" />
+        <RiSearchLine v-else class="size-3 shrink-0" />
+        <Input
+          v-model="search"
+          class="h-7 border-0 bg-transparent px-0 text-xs shadow-none focus-visible:ring-0"
+          placeholder="Search by email"
+          :aria-busy="isSearching"
+        />
       </div>
     </div>
 

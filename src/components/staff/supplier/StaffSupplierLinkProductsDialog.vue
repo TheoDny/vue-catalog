@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ApiError } from '@/api/errors'
 import { getStaffProducts, staffMutate } from '@/api/staff'
+import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -11,6 +12,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
@@ -32,14 +34,16 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ saved: [] }>()
 
-const pickerQ = ref('')
+const { search: pickerQ, debouncedSearch: debouncedPickerQ, isSearching, trackFetching } =
+  useDebouncedSearch()
 const selectedIds = ref<string[]>([])
 const linkError = ref<string | null>(null)
-const pickerQuery = computed(() => staffProductsQuery({ q: pickerQ.value, page: 1 }))
+const pickerQuery = computed(() => staffProductsQuery({ q: debouncedPickerQ.value, page: 1 }))
 const catalog = useReactiveQuery({
   queryKey: computed(() => ['staff-products-picker', pickerQuery.value]),
   queryFn: () => getStaffProducts(pickerQuery.value),
 })
+trackFetching(() => catalog.isFetching)
 const pickerRows = computed(() => linkableProducts(staffRows(catalog.data?.items), props.linkedIds))
 
 watch(open, (isOpen) => {
@@ -84,11 +88,13 @@ async function linkSelected(): Promise<void> {
       </DialogHeader>
       <p v-if="linkError" class="text-sm text-destructive">{{ linkError }}</p>
       <div class="flex h-9 items-center gap-2 rounded border bg-page px-3 text-xs text-muted-foreground">
-        <RiSearchLine class="size-3 shrink-0" />
+        <SearchBusyIcon v-if="isSearching" class="size-3" />
+        <RiSearchLine v-else class="size-3 shrink-0" />
         <Input
           v-model="pickerQ"
           class="h-8 border-0 bg-transparent px-0 text-xs shadow-none focus-visible:ring-0"
           placeholder="Search product or SKU"
+          :aria-busy="isSearching"
         />
       </div>
       <ul class="max-h-80 space-y-1 overflow-y-auto">
