@@ -12,6 +12,7 @@ import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import {
   catalogLocation,
   catalogQueryString,
+  catalogShowingRange,
   clearFiltersKeepQ,
   draftFromFilters,
   isValidPriceRange,
@@ -24,7 +25,6 @@ import { useMediaQuery } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
-const PAGE_SIZE = 27
 const route = useRoute()
 const router = useRouter()
 const priceError = ref<string | null>(null)
@@ -48,14 +48,16 @@ const { data: categoryTree } = useQuery({
 
 const categoryNodes = computed(() => categoryTree.value?.items ?? [])
 const brands = computed(() => catalogBrandNames(catalog.value))
-const showingRange = computed(() => {
-  const total = catalog.value?.totalItems ?? 0
-  if (!total) return null
-  const page = catalog.value?.page ?? 1
-  const from = (page - 1) * PAGE_SIZE + 1
-  const to = Math.min(page * PAGE_SIZE, total)
-  return { from, to, total, page, pageCount: catalog.value?.pageCount ?? 1 }
-})
+const showingRange = computed(() =>
+  catalog.value
+    ? catalogShowingRange({
+        page: catalog.value.page,
+        pageCount: catalog.value.pageCount,
+        totalItems: catalog.value.totalItems,
+        items: catalog.value.items,
+      })
+    : null,
+)
 
 watch(
   () => filters.value.q,

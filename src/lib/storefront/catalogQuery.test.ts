@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   catalogLocation,
   catalogQueryString,
+  catalogShowingRange,
   catalogRouteQuery,
   clearFiltersKeepQ,
   isValidPriceRange,
@@ -51,5 +52,16 @@ describe('catalogQuery', () => {
     expect(catalogLocation({ brand: ['Atlas'], sort: 'NAME_ASC', page: 1 })).toBe(
       '/catalog?brand=Atlas&sort=NAME_ASC&page=1',
     )
+  })
+
+  it('derives showing X–Y from the API page, not a fixed client page size', () => {
+    expect(
+      catalogShowingRange({
+        page: 3,
+        pageCount: 3,
+        totalItems: 59,
+        items: new Array(5),
+      }),
+    ).toEqual({ from: 55, to: 59, total: 59, page: 3, pageCount: 3 })
   })
 })

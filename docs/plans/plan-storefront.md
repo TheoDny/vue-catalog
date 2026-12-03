@@ -114,8 +114,8 @@ If `selections.products` empty: keep heading, CTA to catalog (§5.3, §21). Out 
    - Price Min € / Max € inclusive. Invalid range: show validation, do not send.
 4. Applied filters as removable chips; **Clear all filters** keeps `q`.
 5. Any change of search/category/filter/sort resets `page` to 1.
-6. Grid of 27 `ProductSummary` cards.
-7. Pagination: previous, next, first, last, visible page numbers. Keep query params.
+6. Grid of `ProductSummary` cards (spec default 27 per page from the API).
+7. Pagination: previous, next, first, last, visible page numbers. Keep query params. “Showing X–Y” uses `catalogShowingRange` from the page payload, not a hardcoded client size.
 8. Empty: §21 empty catalog — explain no match, offer clear search/filters (`states-loading-empty-desktop.html`).
 9. Loading skeletons from the same states mockup.
 
