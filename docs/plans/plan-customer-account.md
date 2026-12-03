@@ -71,7 +71,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 1. `GET /account/addresses` `{ items }`. Empty: §21 empty + add CTA. List rows use `default` (boolean), not `defaultAddress`.
 2. List: full name, lines, city, postal, **France**, default badge.
-3. **Add** / **Edit** opens a **modal** (desktop) or sheet (mobile) — **no standalone address-form route**.
+3. **Add** / **Edit** opens `AddressEditDialog` (desktop modal) or a sheet (mobile) — **no standalone address-form route**.
 4. Create: `POST /account/addresses` `{ fullName, line1, line2, city, postalCode, country: "FR", defaultAddress }`. Edit: `PATCH .../{addressId}` same address fields + `version` (no `defaultAddress` on PATCH). Country label France disabled; send `"FR"`.
 5. Set default: `POST /account/addresses/{addressId}/default`.
 6. Delete: `DELETE /account/addresses/{addressId}` — block with API `DEFAULT_ADDRESS` / `LAST_ADDRESS` — show why.
