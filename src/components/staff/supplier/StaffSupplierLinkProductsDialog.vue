@@ -3,6 +3,7 @@ import { ApiError } from '@/api/errors'
 import { getStaffProducts, staffMutate } from '@/api/staff'
 import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import {
   Dialog,
   DialogContent,
@@ -12,6 +13,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
@@ -61,6 +63,15 @@ function skuLine(product: StaffRow): string {
   return visibility
 }
 
+/** Adds or removes a catalog product id from the picker selection. */
+function toggleSelected(productId: string, checked: boolean | 'indeterminate'): void {
+  if (checked === true) {
+    if (!selectedIds.value.includes(productId)) selectedIds.value = [...selectedIds.value, productId]
+    return
+  }
+  selectedIds.value = selectedIds.value.filter((id) => id !== productId)
+}
+
 async function linkSelected(): Promise<void> {
   if (!selectedIds.value.length) return
   linkError.value = null
@@ -101,25 +112,23 @@ async function linkSelected(): Promise<void> {
       <ul class="max-h-80 space-y-1 overflow-y-auto">
         <li v-if="!pickerRows.length" class="px-1 py-6 text-center text-sm text-muted-foreground">No products to link</li>
         <li v-for="item in pickerRows" :key="staffStr(item, 'id')">
-          <label class="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 hover:bg-muted/50">
-            <input
-              type="checkbox"
-              class="size-4 accent-primary"
-              :value="staffStr(item, 'id')"
-              v-model="selectedIds"
+          <Label
+            :for="`link-product-${staffStr(item, 'id')}`"
+            class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 font-normal w-full"
+          >
+          <div class="flex items-center gap-3 rounded-md px-2 py-2 hover:bg-muted/50 w-full">
+            <Checkbox
+              :id="`link-product-${staffStr(item, 'id')}`"
+              :model-value="selectedIds.includes(staffStr(item, 'id'))"
+              @update:model-value="toggleSelected(staffStr(item, 'id'), $event)"
             />
-            <img
-              v-if="supplierProductImageUrl(item)"
-              :src="supplierProductImageUrl(item)"
-              alt=""
-              class="size-10 shrink-0 rounded-md object-cover"
-            />
-            <span v-else class="size-10 shrink-0 rounded-md bg-soft" />
-            <span class="min-w-0">
-              <span class="block text-sm font-bold">{{ staffStr(item, 'name') }}</span>
-              <span class="block text-[10px] text-muted-foreground">{{ skuLine(item) || supplierProductCategory(item) }}</span>
-            </span>
-          </label>
+              <img :src="supplierProductImageUrl(item) ?? ''" alt="" class="size-10 rounded-md object-cover">
+              <span class="min-w-0">
+                <span class="block text-sm font-bold">{{ staffStr(item, 'name') }}</span>
+                <span class="block text-[10px] text-muted-foreground">{{ skuLine(item) || supplierProductCategory(item) }}</span>
+              </span>
+            </div>
+          </Label>
         </li>
       </ul>
       <DialogFooter>
