@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { inviteCreateError } from '@/lib/staff/invitation/staffInvitations'
 import { invitationRoles } from '@/lib/staff/role/staffRoleToggle'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import { computed, ref, watch } from 'vue'
 
@@ -39,11 +39,12 @@ async function invite(): Promise<void> {
   createError.value = null
   try {
     await staffMutate('/staff/invitations', 'POST', { email: email.value, role: role.value })
-    toastSuccess('saved')
+    toastSuccess('invitation-sent')
     open.value = false
     emit('saved')
   } catch (cause) {
     createError.value = inviteCreateError(cause)
+    toastFailure(cause, createError.value)
   }
 }
 </script>

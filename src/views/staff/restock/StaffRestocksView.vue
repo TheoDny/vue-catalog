@@ -18,7 +18,7 @@ import {
     restockStatusClass,
     restockUnitsClass,
 } from '@/lib/staff/restock/restockDisplay'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -119,10 +119,14 @@ function acceptedSummary(item: (typeof decided.value)[number]): string {
 
 async function sendDraft(): Promise<void> {
   if (!confirmSendId.value) return
-  await staffMutate(`/staff/restocks/${confirmSendId.value}/send`, 'POST')
-  toastSuccess('saved')
-  confirmSendId.value = null
-  await query.refetch()
+  try {
+    await staffMutate(`/staff/restocks/${confirmSendId.value}/send`, 'POST')
+    toastSuccess('restock-sent')
+    confirmSendId.value = null
+    await query.refetch()
+  } catch (cause) {
+    toastFailure(cause, 'Unable to send restock.')
+  }
 }
 </script>
 

@@ -7,7 +7,7 @@ import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { staffRows, staffStr } from '@/lib/staff/_shared/staffRecord'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 
 const router = useRouter()
 const NONE = 'none' as const
@@ -16,9 +16,13 @@ const supplierId = ref<string>(NONE)
 
 async function createDraft(): Promise<void> {
   if (supplierId.value === NONE) return
-  const created = await staffMutate<{ id: string }>('/staff/restocks', 'POST', { supplierId: supplierId.value })
-  toastSuccess('saved')
-  await router.push(`/staff/restocks/${created.id}`)
+  try {
+    const created = await staffMutate<{ id: string }>('/staff/restocks', 'POST', { supplierId: supplierId.value })
+    toastSuccess('restock-created')
+    await router.push(`/staff/restocks/${created.id}`)
+  } catch (cause) {
+    toastFailure(cause, 'Unable to create restock.')
+  }
 }
 </script>
 

@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { shouldReloadMeOnConflict } from '@/lib/staff/profile/staffProfile'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 
 const session = useSessionStore()
@@ -53,10 +53,11 @@ const saveProfile = profile.handleSubmit(async (values) => {
   try {
     await patchMe({ ...values, version: session.me.version })
     await session.load()
-    toastSuccess('saved')
+    toastSuccess('profile-updated')
   } catch (cause) {
     if (shouldReloadMeOnConflict(cause)) await session.load()
     profileError.value = cause instanceof ApiError ? cause.message : 'Unable to save names.'
+    toastFailure(cause, profileError.value)
   }
 })
 const saveEmail = emailForm.handleSubmit(async (values) => {
@@ -65,19 +66,25 @@ const saveEmail = emailForm.handleSubmit(async (values) => {
   try {
     await patchMeEmail({ ...values, version: session.me.version })
     await session.load()
-    toastSuccess('saved')
+    toastSuccess('email-updated')
   } catch (cause) {
     if (cause instanceof ApiError) {
       emailError.value = cause.message
       if (cause.code === 'VERSION_CONFLICT') await session.load()
+      toastFailure(cause, emailError.value)
       return
     }
     emailError.value = 'Unable to change email.'
+    toastFailure(cause, emailError.value)
   }
 })
 const savePassword = password.handleSubmit(async (values) => {
-  await patchPassword(values)
-  toastSuccess('saved')
+  try {
+    await patchPassword(values)
+    toastSuccess('password-updated')
+  } catch (cause) {
+    toastFailure(cause, 'Unable to update password.')
+  }
 })
 </script>
 

@@ -13,7 +13,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { ref, watch } from 'vue'
 
 /** Rename VAT rate (`PATCH` name). Seeds from `row` when opened. */
@@ -44,11 +44,12 @@ async function rename(): Promise<void> {
       name: name.value.trim(),
       version: staffNum(row, 'version') || 1,
     })
-    toastSuccess('saved')
+    toastSuccess('vat-updated')
     open.value = false
     emit('saved')
   } catch (cause) {
     error.value = cause instanceof ApiError ? cause.message : 'Unable to rename VAT rate.'
+    toastFailure(cause, error.value)
   }
 }
 </script>

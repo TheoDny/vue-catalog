@@ -14,7 +14,7 @@ import {
     staffNamePatch,
     staffPasswordSchema,
 } from '@/lib/staff/profile/staffProfile'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
@@ -41,9 +41,13 @@ function onPhotoFile(event: Event): void {
 }
 
 async function removePhoto(): Promise<void> {
-  await deleteMePhoto()
-  await session.load()
-  toastSuccess('saved')
+  try {
+    await deleteMePhoto()
+    await session.load()
+    toastSuccess('profile-updated')
+  } catch (cause) {
+    toastFailure(cause, 'Unable to remove photo.')
+  }
 }
 
 const profileSchema = z.object({
@@ -64,8 +68,12 @@ const password = useForm({
   initialValues: { currentPassword: '', password: '', passwordConfirmation: '' },
 })
 const savePassword = password.handleSubmit(async (values) => {
-  await patchPassword(values)
-  toastSuccess('saved')
+  try {
+    await patchPassword(values)
+    toastSuccess('password-updated')
+  } catch (cause) {
+    toastFailure(cause, 'Unable to update password.')
+  }
 })
 
 const saveProfile = profile.handleSubmit(async (values) => {
@@ -73,12 +81,12 @@ const saveProfile = profile.handleSubmit(async (values) => {
   try {
     await patchMe(staffNamePatch(session.me, values.firstName, values.lastName))
     await session.load()
-    toastSuccess('saved')
+    toastSuccess('profile-updated')
   } catch (error) {
     if (shouldReloadMeOnConflict(error)) {
       await session.load()
     }
-    throw error
+    toastFailure(error, 'Unable to update profile.')
   }
 })
 </script>

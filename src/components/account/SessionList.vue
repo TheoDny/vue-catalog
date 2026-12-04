@@ -8,7 +8,7 @@ import {
     staffSessionDateTime,
     staffSessionTitle,
 } from '@/lib/staff/profile/staffProfile'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 
 withDefaults(
   defineProps<{
@@ -28,9 +28,10 @@ async function revoke(id: string): Promise<void> {
   } catch (error) {
     if (isCurrentSessionError(error)) {
       errorMessage.value = 'Use Log out to end this session.'
+      toastFailure(error, errorMessage.value)
       return
     }
-    throw error
+    toastFailure(error, 'Unable to revoke session.')
   }
 }
 </script>

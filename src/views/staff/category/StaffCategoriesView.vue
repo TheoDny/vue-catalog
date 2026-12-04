@@ -14,7 +14,7 @@ import {
     findCategoryByName,
 } from '@/lib/staff/category/staffCategoryTree'
 import { canWriteStaffCatalog } from '@/lib/staff/_shared/staffNav'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { computed, ref } from 'vue'
@@ -88,7 +88,13 @@ async function saveNode(): Promise<void> {
         name,
         description,
       })
-      toastSuccess('saved')
+      toastSuccess(
+        creating.value.depth <= 0
+          ? 'top-category-created'
+          : creating.value.depth >= 2
+            ? 'leaf-created'
+            : 'category-created',
+      )
       const parentId = creating.value.parentId
       creating.value = null
       await query.refetch()
@@ -101,12 +107,13 @@ async function saveNode(): Promise<void> {
       description,
       version: editVersion.value,
     })
-    toastSuccess('saved')
+    toastSuccess('category-updated')
     await query.refetch()
     const updated = categoryPath(staffRows(query.data?.items), selectedId.value).at(-1)
     if (updated) selectNode(updated)
   } catch (cause) {
     error.value = cause instanceof ApiError ? cause.message : 'Unable to save category.'
+    toastFailure(cause, error.value)
   }
 }
 
@@ -124,6 +131,7 @@ async function removeSelected(): Promise<void> {
     await query.refetch()
   } catch (cause) {
     error.value = cause instanceof ApiError ? cause.message : 'Unable to delete category.'
+    toastFailure(cause, error.value)
   }
 }
 </script>

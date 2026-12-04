@@ -59,7 +59,7 @@ import {
     type DraftProductImage,
 } from '@/lib/staff/product/staffProductForm'
 import { supplierInitials, supplierTone } from '@/lib/staff/supplier/staffSuppliers'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { RiArrowDownSLine, RiCheckLine } from '@remixicon/vue'
@@ -221,6 +221,7 @@ async function persistVisibility(productId: string, version: number): Promise<vo
     }
   } catch (cause) {
     publishError.value = cause instanceof ApiError ? cause.message : 'Unable to update catalog visibility.'
+    toastFailure(cause, publishError.value)
     throw cause
   }
 }
@@ -233,43 +234,47 @@ async function save(): Promise<void> {
     descriptionError.value = `Description must be 1–${DESCRIPTION_PLAIN_MAX} plain-text characters.`
     return
   }
-  if (isNew.value) {
-    if (!SKU.test(form.sku.trim())) return
-    const created = await staffMutate<{ id: string }>('/staff/products', 'POST', {
-      sku: form.sku.trim(),
+  try {
+    if (isNew.value) {
+      if (!SKU.test(form.sku.trim())) return
+      const created = await staffMutate<{ id: string }>('/staff/products', 'POST', {
+        sku: form.sku.trim(),
+        name: form.name,
+        brand: form.brand,
+        priceTtc: form.priceTtc,
+        vatRateId: form.vatRateId,
+        categoryId: form.categoryId,
+        descriptionHtml,
+      })
+      await persistImages(created.id)
+      await persistSuppliers(created.id)
+      toastSuccess('product-created')
+      await router.push(`/staff/products/${created.id}`)
+      return
+    }
+    await persistImages(id.value)
+    const patched = await staffMutate<StaffRow>(`/staff/products/${id.value}`, 'PATCH', {
       name: form.name,
       brand: form.brand,
       priceTtc: form.priceTtc,
       vatRateId: form.vatRateId,
       categoryId: form.categoryId,
       descriptionHtml,
+      version: form.version,
     })
-    await persistImages(created.id)
-    await persistSuppliers(created.id)
-    toastSuccess('saved')
-    await router.push(`/staff/products/${created.id}`)
-    return
+    form.version = staffNum(patched, 'version') || form.version
+    await persistSuppliers(id.value)
+    try {
+      await persistVisibility(id.value, form.version)
+    } catch {
+      return
+    }
+    toastSuccess('product-updated')
+    loadedId.value = ''
+    await query.refetch()
+  } catch (cause) {
+    toastFailure(cause, isNew.value ? 'Unable to create product.' : 'Unable to save product.')
   }
-  await persistImages(id.value)
-  const patched = await staffMutate<StaffRow>(`/staff/products/${id.value}`, 'PATCH', {
-    name: form.name,
-    brand: form.brand,
-    priceTtc: form.priceTtc,
-    vatRateId: form.vatRateId,
-    categoryId: form.categoryId,
-    descriptionHtml,
-    version: form.version,
-  })
-  form.version = staffNum(patched, 'version') || form.version
-  await persistSuppliers(id.value)
-  try {
-    await persistVisibility(id.value, form.version)
-  } catch {
-    return
-  }
-  toastSuccess('saved')
-  loadedId.value = ''
-  await query.refetch()
 }
 
 function linkSelectedSupplier(): void {

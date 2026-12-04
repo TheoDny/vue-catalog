@@ -26,7 +26,7 @@ import {
 } from '@/lib/staff/supplier/staffSupplierDetail'
 import { canWriteStaffCatalog } from '@/lib/staff/_shared/staffNav'
 import { supplierCreateValid } from '@/lib/staff/supplier/staffSuppliers'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
@@ -99,16 +99,22 @@ async function save(): Promise<void> {
       description: description.value.trim(),
       version: staffNum(row.value, 'version') || 1,
     })
-    toastSuccess('saved')
+    toastSuccess('supplier-updated')
     await query.refetch()
   } catch (cause) {
     saveError.value = cause instanceof ApiError ? cause.message : 'Unable to save supplier.'
+    toastFailure(cause, saveError.value)
   }
 }
 
 async function unlink(productId: string): Promise<void> {
-  await staffMutate(`/staff/products/${productId}/suppliers/${id.value}`, 'DELETE')
-  await Promise.all([query.refetch(), coverage.refetch()])
+  try {
+    await staffMutate(`/staff/products/${productId}/suppliers/${id.value}`, 'DELETE')
+    toastSuccess('product-unlinked')
+    await Promise.all([query.refetch(), coverage.refetch()])
+  } catch (cause) {
+    toastFailure(cause, 'Unable to unlink product.')
+  }
 }
 </script>
 
