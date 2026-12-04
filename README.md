@@ -18,6 +18,16 @@ bun run dev
 
 The SPA defaults to Vite on `http://localhost:5173`. CORS on the API already allows that origin with credentials.
 
+## Docker
+
+This compose file only serves the built SPA. PostgreSQL, Garage, Mailpit, and Spring still come from `java-spring-catalog`.
+
+```bash
+docker compose up --build
+```
+
+The image bakes `VITE_API_BASE_URL` and `VITE_PUBLIC_MEDIA_BASE_URL` at build time (defaults match `.env.example`) and runs `vite build` only. The container listens on host `5173` so the API CORS default still matches. Override with `WEB_PORT` if needed, and add that origin to `CORS_ALLOWED_ORIGINS` on the API.
+
 ## Environment
 
 Copy `.env.example` to `.env`. Do not commit `.env`. These variables are independent of the backend `.env`.
