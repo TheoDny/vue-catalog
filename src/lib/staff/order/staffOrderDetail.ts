@@ -1,5 +1,6 @@
 import { staffDateTime } from '@/lib/staff/restock/restockDisplay'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand, staffProductName, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 
 export interface StaffOrderAction {
   title: string
@@ -15,6 +16,8 @@ export interface StaffOrderAction {
 
 export interface StaffOrderLineView {
   name: string
+  brand: string
+  imageUrl?: string
   skuHint: string
   qtyUnitHt: string
   vat: string
@@ -177,7 +180,9 @@ export function staffOrderLineViews(row: StaffRow): StaffOrderLineView[] {
     const vatPct = staffNum(line, 'vatPercentage')
     const sku = staffStr(line, 'sku', '')
     return {
-      name: staffStr(line, 'name', staffStr(line, 'productName')),
+      name: staffProductName(line),
+      brand: staffProductBrand(line),
+      imageUrl: staffProductThumbUrl(line),
       skuHint: sku && sku !== '—' ? `SKU ${sku} / identity and name frozen` : 'Identity and name frozen',
       qtyUnitHt: `${qty} x ${formatStaffEur(unitHt(line))}`,
       vat: `${vatPct}% / ${formatStaffEur(lineVat(line))}`,

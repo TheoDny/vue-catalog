@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getStaffOrder, staffMutate } from '@/api/staff'
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
 import { ConfirmActionDialog, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -207,8 +208,12 @@ async function run(): Promise<void> {
         </div>
         <div v-for="(line, index) in lines" :key="index" class="mt-2 flex items-center border-t py-3 text-xs first:mt-2">
           <div class="min-w-0 flex-[2.4]">
-            <p class="font-bold">{{ line.name }}</p>
-            <p class="mt-1 text-[10.5px] text-muted-foreground">{{ line.skuHint }}</p>
+            <StaffProductIdentity
+              :name="line.name"
+              :brand="line.brand"
+              :image-url="line.imageUrl"
+              :hint="line.skuHint"
+            />
           </div>
           <p class="w-43 text-[#44524c]">{{ line.qtyUnitHt }}</p>
           <p class="w-34 text-[#44524c]">{{ line.vat }}</p>
