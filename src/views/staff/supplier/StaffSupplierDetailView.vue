@@ -2,6 +2,7 @@
 import { ApiError } from '@/api/errors'
 import { getStaffProducts, getStaffSupplier, getStaffSuppliers, staffMutate } from '@/api/staff'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
 import StaffSupplierLinkProductsDialog from '@/components/staff/supplier/StaffSupplierLinkProductsDialog.vue'
 import { EmptyState, PageSkeleton, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
@@ -11,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StaffLayout from '@/layouts/StaffLayout.vue'
 import { staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand } from '@/lib/staff/product/staffProductIdentity'
 import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
 import {
     mergeSupplierProducts,
@@ -202,17 +204,12 @@ async function unlink(productId: string): Promise<void> {
             <div v-if="index" class="mx-4 h-px bg-border" />
             <div class="flex flex-wrap items-center gap-3 px-4 py-3 md:flex-nowrap">
               <div class="flex w-full min-w-0 items-center gap-3 md:w-128 md:max-w-[50%]">
-                <img
-                  v-if="supplierProductImageUrl(product)"
-                  :src="supplierProductImageUrl(product)"
-                  alt=""
-                  class="size-10 shrink-0 rounded-md object-cover"
+                <StaffProductIdentity
+                  :name="staffStr(product, 'name')"
+                  :brand="staffProductBrand(product)"
+                  :image-url="supplierProductImageUrl(product)"
+                  :hint="skuLine(product)"
                 />
-                <span v-else class="size-10 shrink-0 rounded-md bg-soft" />
-                <div class="min-w-0">
-                  <p class="text-sm font-bold">{{ staffStr(product, 'name') }}</p>
-                  <p v-if="skuLine(product)" class="text-[10px] text-muted-foreground">{{ skuLine(product) }}</p>
-                </div>
               </div>
               <p class="min-w-0 grow text-xs text-muted-foreground">{{ supplierProductCategory(product) }}</p>
               <p

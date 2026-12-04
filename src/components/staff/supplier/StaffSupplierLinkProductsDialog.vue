@@ -17,6 +17,7 @@ import { Label } from '@/components/ui/label'
 import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand } from '@/lib/staff/product/staffProductIdentity'
 import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
 import {
   linkableProducts,
@@ -122,9 +123,18 @@ async function linkSelected(): Promise<void> {
               :model-value="selectedIds.includes(staffStr(item, 'id'))"
               @update:model-value="toggleSelected(staffStr(item, 'id'), $event)"
             />
-              <img :src="supplierProductImageUrl(item) ?? ''" alt="" class="size-10 rounded-md object-cover">
+              <img
+                v-if="supplierProductImageUrl(item)"
+                :src="supplierProductImageUrl(item)"
+                alt=""
+                class="size-10 rounded-md object-cover"
+              >
+              <span v-else class="size-10 shrink-0 rounded-md bg-muted" />
               <span class="min-w-0">
                 <span class="block text-sm font-bold">{{ staffStr(item, 'name') }}</span>
+                <span v-if="staffProductBrand(item)" class="block text-[10px] uppercase tracking-wide text-muted-foreground">
+                  {{ staffProductBrand(item) }}
+                </span>
                 <span class="block text-[10px] text-muted-foreground">{{ skuLine(item) || supplierProductCategory(item) }}</span>
               </span>
             </div>
