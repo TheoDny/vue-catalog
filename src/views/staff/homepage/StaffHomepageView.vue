@@ -9,7 +9,8 @@ import { Button } from '@/components/ui/button'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { isValidHomepageHref } from '@/lib/storefront/homepageHref'
 import { homepagePreviewHome, homepagePreviewImageUrl } from '@/lib/storefront/homepagePreview'
-import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductPickerOption } from '@/lib/staff/product/staffProductIdentity'
 import {
   HOMEPAGE_CTA_MAX,
   HOMEPAGE_KICKER_MAX,
@@ -51,9 +52,9 @@ const hrefError = ref<string | null>(null)
 const saving = ref(false)
 
 const pickerOptions = computed(() =>
-  (products.data?.items ?? [])
-    .filter((item) => !selectedIds.value.includes(String(item.id)))
-    .map((item) => ({ value: String(item.id), label: String(item.name ?? item.id) })),
+  staffRows(products.data?.items)
+    .filter((item) => !selectedIds.value.includes(staffStr(item, 'id')))
+    .map(staffProductPickerOption),
 )
 
 const orderedSlides = computed(() => {

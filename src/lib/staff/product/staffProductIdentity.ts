@@ -35,3 +35,33 @@ export function staffProductName(row: StaffRow | undefined, fallback = ''): stri
   const name = staffStr(row, 'name', staffStr(row, 'productName', fallback))
   return name === '—' ? fallback : name
 }
+
+/** Option row for product pickers and multi-select filters. */
+export type StaffProductPickerOption = {
+  value: string
+  label: string
+  brand?: string
+  imageUrl?: string
+}
+
+/** Map a catalog row to a picker option with name, brand, and thumbnail. */
+export function staffProductPickerOption(row: StaffRow): StaffProductPickerOption {
+  const id = staffStr(row, 'id', staffStr(row, 'productId', ''))
+  const sku = staffStr(row, 'sku', '')
+  const name = staffProductName(row, sku && sku !== '—' ? sku : id)
+  return {
+    value: id,
+    label: name,
+    brand: staffProductBrand(row) || undefined,
+    imageUrl: staffProductThumbUrl(row),
+  }
+}
+
+/** Drop catalog rows whose `id` / `productId` is already taken. */
+export function staffProductsExcluding(catalog: StaffRow[], excludedIds: Iterable<string>): StaffRow[] {
+  const taken = new Set(excludedIds)
+  return catalog.filter((item) => {
+    const id = staffStr(item, 'id', staffStr(item, 'productId', ''))
+    return Boolean(id) && id !== '—' && !taken.has(id)
+  })
+}

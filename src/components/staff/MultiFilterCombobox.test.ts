@@ -58,4 +58,29 @@ describe('MultiFilterCombobox', () => {
     expect(wrapper.vm.selected).toEqual([])
     wrapper.unmount()
   })
+
+  it('shows thumbnail and brand on product options', async () => {
+    const wrapper = mount(MultiFilterCombobox, {
+      attachTo: document.body,
+      props: {
+        options: [
+          {
+            value: 'p1',
+            label: 'Oat granola',
+            brand: 'Acre',
+            imageUrl: 'http://cdn/oat.png',
+          },
+        ],
+        placeholder: 'All products',
+        modelValue: [],
+      },
+    })
+    await wrapper.get('button').trigger('click')
+    await nextTick()
+    const option = document.body.querySelector('[role="option"]')
+    expect(option?.textContent).toContain('Oat granola')
+    expect(option?.textContent).toContain('Acre')
+    expect(option?.querySelector('img')?.getAttribute('src')).toBe('http://cdn/oat.png')
+    wrapper.unmount()
+  })
 })

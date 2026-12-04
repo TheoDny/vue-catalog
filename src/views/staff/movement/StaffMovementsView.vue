@@ -7,7 +7,7 @@ import { EmptyState, emptyCopy } from '@/components/states'
 import { Input } from '@/components/ui/input'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffCountBy, staffDay, staffNum, staffRows, staffStatusClass, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
-import { staffProductBrand, staffProductName, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
+import { staffProductBrand, staffProductName, staffProductPickerOption, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 import { filterValuesSelected, toggleFilterValues } from '@/lib/staff/_shared/toggleFilterValues'
 import { staffMovementsQuery } from '@/lib/staff/movement/staffMovementsQuery'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
@@ -35,12 +35,7 @@ watch(
 )
 
 const products = useReactiveQuery({ queryKey: ['staff-products-picker'], queryFn: () => getStaffProducts('?page=1') })
-const productOptions = computed(() =>
-  (products.data?.items ?? []).map((item) => ({
-    value: String(item.id),
-    label: String(item.name ?? item.sku ?? item.id),
-  })),
-)
+const productOptions = computed(() => staffRows(products.data?.items).map(staffProductPickerOption))
 
 const queryString = computed(() =>
   staffMovementsQuery({
