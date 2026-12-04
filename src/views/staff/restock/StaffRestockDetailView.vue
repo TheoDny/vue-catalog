@@ -1,22 +1,25 @@
 <script setup lang="ts">
 import { ApiError } from '@/api/errors'
-import { getStaffRestock, getStaffSupplier, staffMutate } from '@/api/staff'
+import { getStaffProducts, getStaffRestock, getStaffSupplier, staffMutate } from '@/api/staff'
 import { ConfirmActionDialog, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StaffLayout from '@/layouts/StaffLayout.vue'
-import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffList, staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
 import {
   isRestockSendConflict,
   isRestockTerminal,
   restockAcceptedUnits,
   restockOrderedUnits,
+  restockProductMeta,
   restockStatusClass,
   restockVersion,
   staffDateTime,
 } from '@/lib/staff/restock/restockDisplay'
+import { mergeSupplierProducts, supplierLinkedRows, supplierProductId } from '@/lib/staff/supplier/staffSupplierDetail'
 import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import { computed, reactive, ref, watch } from 'vue'
@@ -33,16 +36,22 @@ const query = useReactiveQuery({
 const row = computed(() => (query.data ?? {}) as StaffRow)
 const status = computed(() => staffStr(row.value, 'status', 'DRAFT').toUpperCase())
 const supplierId = computed(() => staffStr(row.value, 'supplierId', ''))
+const supplierDraftEnabled = computed(() => Boolean(supplierId.value) && status.value === 'DRAFT')
 const supplier = useReactiveQuery({
   queryKey: computed(() => ['staff-supplier', supplierId.value]),
   queryFn: () => getStaffSupplier(supplierId.value),
-  enabled: computed(() => Boolean(supplierId.value) && status.value === 'DRAFT'),
+  enabled: supplierDraftEnabled,
+})
+const coverage = useReactiveQuery({
+  queryKey: computed(() => ['staff-products-supplier', supplierId.value]),
+  queryFn: () => getStaffProducts(staffProductsQuery({ supplier: supplierId.value, page: 1 })),
+  enabled: supplierDraftEnabled,
 })
 const linkedProducts = computed(() => {
   const data = (supplier.data ?? {}) as StaffRow
-  if (staffList(data, 'products').length) return staffList(data, 'products')
-  if (staffList(data, 'linkedProducts').length) return staffList(data, 'linkedProducts')
-  return staffList(data, 'items')
+  const linked = supplierLinkedRows(data)
+  const thin = linked.length ? linked : staffList(data, 'items')
+  return mergeSupplierProducts(thin, staffRows(coverage.data?.items))
 })
 const draftLines = reactive<{ productId: string; orderedQuantity: number; comment: string }[]>([])
 const NONE = 'none' as const
@@ -160,13 +169,7 @@ async function removeDraft(): Promise<void> {
 }
 
 function productMeta(productId: string): { name: string; sku: string; stock: number } {
-  const snapshot = displayLines.value.find((line) => staffStr(line, 'productId', staffStr(line, 'id')) === productId)
-  const found = linkedProducts.value.find((item) => staffStr(item, 'id') === productId)
-  return {
-    name: snapshot ? staffStr(snapshot, 'name', staffStr(snapshot, 'productName')) : found ? staffStr(found, 'name') : productId,
-    sku: snapshot ? staffStr(snapshot, 'sku', '') : found ? staffStr(found, 'sku', '') : '',
-    stock: staffNum(found ?? snapshot ?? {}, 'stockQuantity') || staffNum(found ?? snapshot ?? {}, 'currentStock'),
-  }
+  return restockProductMeta(productId, linkedProducts.value, displayLines.value)
 }
 
 function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
@@ -235,9 +238,9 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
               <SelectGroup>
                 <SelectItem :value="NONE">+ Add linked product</SelectItem>
                 <SelectItem
-                  v-for="product in linkedProducts.filter((item) => !draftLines.some((line) => line.productId === staffStr(item, 'id')))"
-                  :key="staffStr(product, 'id')"
-                  :value="staffStr(product, 'id')"
+                  v-for="product in linkedProducts.filter((item) => !draftLines.some((line) => line.productId === supplierProductId(item)))"
+                  :key="supplierProductId(product)"
+                  :value="supplierProductId(product)"
                 >
                   {{ staffStr(product, 'name') }}
                 </SelectItem>

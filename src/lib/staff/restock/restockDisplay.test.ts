@@ -9,6 +9,7 @@ import {
   restockDecisionLabel,
   restockNextStep,
   restockOrderedUnits,
+  restockProductMeta,
   restockRecentlyDecidedList,
   restockStatusClass,
   restockUnitsClass,
@@ -70,5 +71,23 @@ describe('restockDisplay', () => {
   it('detects POST /send 409 CANCEL_NOT_ALLOWED', () => {
     expect(isRestockSendConflict(new ApiError(409, 'CANCEL_NOT_ALLOWED', 'No lines.'))).toBe(true)
     expect(isRestockSendConflict(new ApiError(409, 'VERSION_CONFLICT', 'Stale version.'))).toBe(false)
+  })
+
+  it('reads draft current stock from merged catalog rows, not thin supplier products', () => {
+    expect(
+      restockProductMeta(
+        'p1',
+        [{ id: 'p1', name: 'Oat', sku: 'OAT-1L' }],
+        [{ productId: 'p1', name: 'Oat', sku: 'OAT-1L' }],
+      ).stock,
+    ).toBe(0)
+    expect(
+      restockProductMeta(
+        'p1',
+        [{ id: 'p1', name: 'Oat', sku: 'OAT-1L', stockQuantity: 24 }],
+        [{ productId: 'p1', name: 'Oat', sku: 'OAT-1L' }],
+      ).stock,
+    ).toBe(24)
+    expect(restockProductMeta('p1', [{ productId: 'p1', stock: 18 }], []).stock).toBe(18)
   })
 })
