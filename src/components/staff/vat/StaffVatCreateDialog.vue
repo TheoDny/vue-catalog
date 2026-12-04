@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { ref, watch } from 'vue'
 
 /** Create VAT rate (`POST /staff/vat-rates`). Resets when opened. */
@@ -34,11 +34,12 @@ async function create(): Promise<void> {
   error.value = null
   try {
     await staffMutate('/staff/vat-rates', 'POST', { name: name.value.trim(), percentage: percentage.value })
-    toastSuccess('saved')
+    toastSuccess('vat-created')
     open.value = false
     emit('saved')
   } catch (cause) {
     error.value = cause instanceof ApiError ? cause.message : 'Unable to create VAT rate.'
+    toastFailure(cause, error.value)
   }
 }
 </script>

@@ -12,7 +12,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { cropCanvasToPhotoBlob, PHOTO_CROP_SIZE } from '@/lib/staff/profile/staffProfile'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 
 const open = defineModel<boolean>('open', { default: false })
@@ -23,11 +23,15 @@ const cropper = ref<{ getResult: () => { canvas?: HTMLCanvasElement } } | null>(
 async function apply(): Promise<void> {
   const canvas = cropper.value?.getResult().canvas
   if (!canvas) return
-  const blob = await cropCanvasToPhotoBlob(canvas)
-  await putMePhoto(blob)
-  await session.load()
-  toastSuccess('saved')
-  open.value = false
+  try {
+    const blob = await cropCanvasToPhotoBlob(canvas)
+    await putMePhoto(blob)
+    await session.load()
+    toastSuccess('profile-updated')
+    open.value = false
+  } catch (cause) {
+    toastFailure(cause, 'Unable to update photo.')
+  }
 }
 </script>
 

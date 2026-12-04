@@ -31,7 +31,7 @@ import {
     invitationRecentlyAccepted,
     type InvitationTab,
 } from '@/lib/staff/invitation/staffInvitations'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { RiAddLine, RiCheckLine, RiSearchLine } from '@remixicon/vue'
@@ -113,10 +113,14 @@ function openCreate(): void {
 
 async function resend(): Promise<void> {
   if (!resendId.value) return
-  await staffMutate(`/staff/invitations/${resendId.value}/resend`, 'POST')
-  toastSuccess('saved')
-  resendId.value = null
-  await query.refetch()
+  try {
+    await staffMutate(`/staff/invitations/${resendId.value}/resend`, 'POST')
+    toastSuccess('invitation-resent')
+    resendId.value = null
+    await query.refetch()
+  } catch (cause) {
+    toastFailure(cause, 'Unable to resend invitation.')
+  }
 }
 </script>
 

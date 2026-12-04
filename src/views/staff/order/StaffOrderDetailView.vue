@@ -23,7 +23,7 @@ import {
   staffOrderVatLabel,
   type StaffOrderAction,
 } from '@/lib/staff/order/staffOrderDetail'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess, type ToastSuccessKind } from '@/lib/toasts'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -86,25 +86,38 @@ function openCancelPreorder(): void {
   }
 }
 
+function orderActionToast(action: StaffOrderAction): ToastSuccessKind {
+  if (action.title === 'Cancel PREORDER') return 'preorder-cancelled'
+  if (action.title === 'Cancel paid order') return 'order-cancelled'
+  if (action.next === 'PREPARING') return 'order-preparing'
+  if (action.next === 'SHIPPED') return 'order-dispatched'
+  if (action.next === 'DELIVERED') return 'order-delivered'
+  return 'saved'
+}
+
 async function run(): Promise<void> {
   const action = confirm.value
   if (!action) return
   const erasing = action.title === 'Cancel PREORDER'
   const cancelling = action.title === 'Cancel paid order'
   if ((erasing || cancelling) && !motiveOk.value) return
-  const result = await staffMutate<Record<string, unknown>>(
-    action.path,
-    'POST',
-    erasing || cancelling ? { motive: motive.value.trim() } : undefined,
-  )
-  toastSuccess('saved')
-  confirm.value = null
-  motive.value = ''
-  if (erasing && result?.deleted === true) {
-    await router.push('/staff/orders')
-    return
+  try {
+    const result = await staffMutate<Record<string, unknown>>(
+      action.path,
+      'POST',
+      erasing || cancelling ? { motive: motive.value.trim() } : undefined,
+    )
+    toastSuccess(orderActionToast(action))
+    confirm.value = null
+    motive.value = ''
+    if (erasing && result?.deleted === true) {
+      await router.push('/staff/orders')
+      return
+    }
+    await query.refetch()
+  } catch (cause) {
+    toastFailure(cause, 'Unable to update this order.')
   }
-  await query.refetch()
 }
 </script>
 

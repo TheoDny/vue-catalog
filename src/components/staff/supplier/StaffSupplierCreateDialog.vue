@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { supplierCreateValid } from '@/lib/staff/supplier/staffSuppliers'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { ref, watch } from 'vue'
 
 /** Create supplier (`POST /staff/suppliers`). Resets when opened. */
@@ -40,11 +40,12 @@ async function create(): Promise<void> {
   }
   try {
     await staffMutate('/staff/suppliers', 'POST', { name: name.value.trim(), description: description.value.trim() })
-    toastSuccess('saved')
+    toastSuccess('supplier-created')
     open.value = false
     emit('saved')
   } catch (cause) {
     error.value = cause instanceof ApiError ? cause.message : 'Unable to create supplier.'
+    toastFailure(cause, error.value)
   }
 }
 </script>

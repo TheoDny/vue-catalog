@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { vatPercentage } from '@/lib/staff/vat/staffVat'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { ref, watch } from 'vue'
 
 /** Edit VAT percentage (`PATCH`). Only unused rates; seeds from `row` when opened. */
@@ -45,11 +45,12 @@ async function editPercentage(): Promise<void> {
       percentage: percentage.value,
       version: staffNum(row, 'version') || 1,
     })
-    toastSuccess('saved')
+    toastSuccess('vat-updated')
     open.value = false
     emit('saved')
   } catch (cause) {
     error.value = cause instanceof ApiError ? cause.message : 'Unable to change VAT percentage.'
+    toastFailure(cause, error.value)
   }
 }
 </script>

@@ -11,7 +11,7 @@ import { confirm } from '@/lib/confirm'
 import { clampAccepted } from '@/lib/staff/restock/restockAccepted'
 import { restockDecisionLabel, restockVersion, staffDateTime } from '@/lib/staff/restock/restockDisplay'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 
 const route = useRoute()
 const router = useRouter()
@@ -72,10 +72,14 @@ function decisionBody(quantities: Record<string, number>): { version: number; ac
 }
 
 async function submit(): Promise<void> {
-  await staffMutate(`/staff/restocks/${id.value}/decision`, 'POST', decisionBody(accepted))
-  toastSuccess('restock-accepted')
-  decisionOpen.value = false
-  await router.push(`/staff/restocks/${id.value}`)
+  try {
+    await staffMutate(`/staff/restocks/${id.value}/decision`, 'POST', decisionBody(accepted))
+    toastSuccess('restock-accepted')
+    decisionOpen.value = false
+    await router.push(`/staff/restocks/${id.value}`)
+  } catch (cause) {
+    toastFailure(cause, 'Unable to accept restock.')
+  }
 }
 
 async function refuse(): Promise<void> {
@@ -90,9 +94,13 @@ async function refuse(): Promise<void> {
   for (const line of lines.value) {
     zeros[staffStr(line, 'productId', staffStr(line, 'id'))] = 0
   }
-  await staffMutate(`/staff/restocks/${id.value}/decision`, 'POST', decisionBody(zeros))
-  toastSuccess('saved')
-  await router.push(`/staff/restocks/${id.value}`)
+  try {
+    await staffMutate(`/staff/restocks/${id.value}/decision`, 'POST', decisionBody(zeros))
+    toastSuccess('restock-refused')
+    await router.push(`/staff/restocks/${id.value}`)
+  } catch (cause) {
+    toastFailure(cause, 'Unable to refuse restock.')
+  }
 }
 </script>
 

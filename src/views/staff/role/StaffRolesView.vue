@@ -26,7 +26,7 @@ import {
     staffRoleUnderstandCopy,
     type StaffToggleRole,
 } from '@/lib/staff/role/staffRoles'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { RiSearchLine } from '@remixicon/vue'
@@ -89,13 +89,17 @@ function cancelDraft(): void {
 async function applyRole(): Promise<void> {
   const row = selected.value
   if (!row || !canSubmit.value) return
-  await staffMutate(`/staff/accounts/${staffStr(row, 'id')}/role`, 'PATCH', {
-    role: draftRole.value,
-    version: staffNum(row, 'version') || 1,
-  })
-  toastSuccess('role-changed')
-  acknowledged.value = false
-  await query.refetch()
+  try {
+    await staffMutate(`/staff/accounts/${staffStr(row, 'id')}/role`, 'PATCH', {
+      role: draftRole.value,
+      version: staffNum(row, 'version') || 1,
+    })
+    toastSuccess('role-changed')
+    acknowledged.value = false
+    await query.refetch()
+  } catch (cause) {
+    toastFailure(cause, 'Unable to update role.')
+  }
 }
 </script>
 

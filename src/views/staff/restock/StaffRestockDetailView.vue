@@ -17,11 +17,10 @@ import {
   restockVersion,
   staffDateTime,
 } from '@/lib/staff/restock/restockDisplay'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import { computed, reactive, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { toast } from 'vue-sonner'
 
 const session = useSessionStore()
 const route = useRoute()
@@ -112,8 +111,12 @@ async function persistDraft(): Promise<void> {
 }
 
 async function saveDraft(): Promise<void> {
-  await persistDraft()
-  toastSuccess('saved')
+  try {
+    await persistDraft()
+    toastSuccess('restock-saved')
+  } catch (cause) {
+    toastFailure(cause, 'Unable to save restock.')
+  }
 }
 
 async function send(): Promise<void> {
@@ -133,22 +136,27 @@ async function send(): Promise<void> {
     await query.refetch()
     const current = staffStr((query.data ?? {}) as StaffRow, 'status', '').toUpperCase()
     if (isRestockSendConflict(error) && current !== 'DRAFT') {
-      toastSuccess('saved')
+      toastSuccess('restock-sent')
       confirmSend.value = false
       return
     }
-    toast.error(error instanceof ApiError ? error.message : 'Unable to send restock.')
+    toastFailure(error, 'Unable to send restock.')
     return
   }
-  toastSuccess('saved')
+  toastSuccess('restock-sent')
   confirmSend.value = false
   await query.refetch()
 }
 
 async function removeDraft(): Promise<void> {
-  await staffMutate(`/staff/restocks/${id.value}`, 'DELETE')
-  confirmDelete.value = false
-  await router.push('/staff/restocks')
+  try {
+    await staffMutate(`/staff/restocks/${id.value}`, 'DELETE')
+    toastSuccess('restock-deleted')
+    confirmDelete.value = false
+    await router.push('/staff/restocks')
+  } catch (cause) {
+    toastFailure(cause, 'Unable to delete restock.')
+  }
 }
 
 function productMeta(productId: string): { name: string; sku: string; stock: number } {

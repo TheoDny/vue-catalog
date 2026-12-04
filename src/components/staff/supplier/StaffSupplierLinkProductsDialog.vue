@@ -22,7 +22,7 @@ import {
   supplierProductImageUrl,
   supplierProductVisibility,
 } from '@/lib/staff/supplier/staffSupplierDetail'
-import { toastSuccess } from '@/lib/toasts'
+import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { RiSearchLine } from '@remixicon/vue'
 import { computed, ref, watch } from 'vue'
 
@@ -70,11 +70,12 @@ async function linkSelected(): Promise<void> {
         staffMutate(`/staff/products/${productId}/suppliers/${props.supplierId}`, 'PUT'),
       ),
     )
-    toastSuccess('saved')
+    toastSuccess('products-linked')
     open.value = false
     emit('saved')
   } catch (cause) {
     linkError.value = cause instanceof ApiError ? cause.message : 'Unable to link products.'
+    toastFailure(cause, linkError.value)
   }
 }
 </script>
