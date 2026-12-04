@@ -107,7 +107,7 @@ Admin PREORDER cancel must say the order will be **permanently erased** (§12.4)
 
 ### Toasts (`src/lib/toasts.ts`)
 
-Mutations that change data show a Sonner toast. Success copy is a named kind (`toastSuccess`). Failures call `toastFailure(cause, fallback)` so the API `message` wins when present. Cart merge still uses `toastAdjustments`. `Sonner.vue` must import `vue-sonner/style.css` or the toaster stays `position: static` and the toast collapses.
+Mutations that change data show a Sonner toast (`richColors`, close button, 6 s auto-dismiss). Success copy is a named kind (`toastSuccess`) plus an optional hint. Failures call `toastFailure(cause, fallback)`: the title names the action, the description is `failureCopy` (why it failed, then what to do). Known API codes (`VERSION_CONFLICT`, `INVALID_CREDENTIALS`, `EMAIL_TAKEN`, …) map to recovery lines; otherwise the API `message` is used. Cart merge still uses `toastAdjustments`. `Sonner.vue` must import `vue-sonner/style.css` or the toaster stays `position: static` and the toast collapses.
 
 Staff invitations, products, restocks, sale-order steps, categories, suppliers, roles, VAT create/edit, and staff/customer profile, password, and session revoke use specific kinds instead of generic **Saved.**
 
@@ -115,7 +115,7 @@ Staff invitations, products, restocks, sale-order steps, categories, suppliers, 
 
 1. Confirmation dialog requires the five checklist facts as props (current, resulting, email, stock, irreversible).
 2. Admin PREORDER cancel variant includes **permanently erased**.
-3. Toast helper maps known adjustment/success types to Sonner calls, and `toastFailure` prefers `ApiError.message`.
+3. Toast helper maps known adjustment/success types to Sonner calls, and `toastFailure` shows reason plus recovery (`VERSION_CONFLICT` → refresh).
 
 ---
 

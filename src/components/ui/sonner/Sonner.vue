@@ -20,13 +20,23 @@ const delegatedProps = reactiveOmit(props, 'class', 'toastOptions')
 
 <template>
   <Sonner
+    v-bind="delegatedProps"
+    rich-colors
+    close-button
+    :duration="props.duration ?? 6000"
     :class="cn('toaster group', props.class)"
     :style="{
       '--normal-bg': 'var(--popover)',
       '--normal-text': 'var(--popover-foreground)',
       '--normal-border': 'var(--border)',
-      '--border-radius': 'var(--radius)',
-      '--gray2': 'hsl(var(--popover) / 0.9)',
+      '--border-radius': '1rem',
+      '--success-bg': '#e7f4ee',
+      '--success-border': '#b7ddcc',
+      '--success-text': 'var(--primary)',
+      '--error-bg': '#fdecec',
+      '--error-border': '#f5c2c2',
+      '--error-text': '#b42318',
+      '--gray2': 'var(--popover)',
       '--gray3': 'var(--border)',
       '--gray4': 'var(--border)',
       '--gray5': 'var(--border)',
@@ -34,26 +44,28 @@ const delegatedProps = reactiveOmit(props, 'class', 'toastOptions')
     }"
     :toast-options="props.toastOptions ?? {
       classes: {
-        toast: 'rounded-2xl',
+        toast: 'rounded-2xl items-start font-sans shadow-lg',
+        title: 'text-sm font-bold',
+        description: 'text-xs leading-snug text-current/80',
+        closeButton: 'border-current/20',
       },
     }"
-    v-bind="delegatedProps"
   >
     <template #success-icon>
-      <RiCheckboxCircleLine class="size-4" />
+      <RiCheckboxCircleLine class="size-5 shrink-0" />
     </template>
     <template #info-icon>
-      <RiInformationLine class="size-4" />
+      <RiInformationLine class="size-5 shrink-0" />
     </template>
     <template #warning-icon>
-      <RiAlertLine class="size-4" />
+      <RiAlertLine class="size-5 shrink-0" />
     </template>
     <template #error-icon>
-      <RiCloseCircleLine class="size-4" />
+      <RiCloseCircleLine class="size-5 shrink-0" />
     </template>
     <template #loading-icon>
       <div>
-        <RiLoader4Line class="size-4 animate-spin" />
+        <RiLoader4Line class="size-5 animate-spin" />
       </div>
     </template>
     <template #close-icon>
