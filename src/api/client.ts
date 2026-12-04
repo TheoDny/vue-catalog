@@ -7,7 +7,7 @@ const MUTATING = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
  * Origin + `/api/v1` prefix for JSON calls. Reads `VITE_API_BASE_URL`.
  */
 export function apiBaseUrl(): string {
-  const origin = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080'
+  const origin = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:8080')
   return `${origin.replace(/\/$/, '')}/api/v1`
 }
 
