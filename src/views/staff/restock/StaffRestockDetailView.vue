@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ApiError } from '@/api/errors'
 import { getStaffProducts, getStaffRestock, getStaffSupplier, staffMutate } from '@/api/staff'
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
 import { ConfirmActionDialog, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -168,7 +169,7 @@ async function removeDraft(): Promise<void> {
   }
 }
 
-function productMeta(productId: string): { name: string; sku: string; stock: number } {
+function productMeta(productId: string) {
   return restockProductMeta(productId, linkedProducts.value, displayLines.value)
 }
 
@@ -206,12 +207,14 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
         </div>
         <template v-for="(line, index) in draftLines" :key="line.productId">
           <div class="mt-4 flex items-center px-5">
-            <p class="flex h-11 w-90 items-center rounded-md border px-4 text-sm">
-              {{ productMeta(line.productId).name }}
-              <span v-if="productMeta(line.productId).sku" class="text-muted-foreground">
-                · SKU {{ productMeta(line.productId).sku }}
-              </span>
-            </p>
+            <div class="w-90">
+              <StaffProductIdentity
+                :name="productMeta(line.productId).name"
+                :brand="productMeta(line.productId).brand"
+                :image-url="productMeta(line.productId).imageUrl"
+                :hint="productMeta(line.productId).sku ? `SKU ${productMeta(line.productId).sku}` : ''"
+              />
+            </div>
             <p class="w-30 text-center text-sm font-bold">{{ productMeta(line.productId).stock }}</p>
             <Input v-model.number="line.orderedQuantity" type="number" min="1" class="h-11 w-32.5 text-center font-bold" />
             <Input
@@ -352,9 +355,13 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
         </div>
         <div v-for="(line, index) in displayLines" :key="index" class="flex items-center px-4 py-3">
           <div class="min-w-0 flex-1">
-            <p class="text-sm font-bold">{{ staffStr(line, 'name', staffStr(line, 'productName')) }}</p>
-            <p class="text-[10px] text-muted-foreground">SKU {{ staffStr(line, 'sku') }}</p>
-            <p v-if="staffStr(line, 'comment') && staffStr(line, 'comment') !== '—'" class="text-[10px] text-muted-foreground">
+            <StaffProductIdentity
+              :name="productMeta(staffStr(line, 'productId', staffStr(line, 'id'))).name"
+              :brand="productMeta(staffStr(line, 'productId', staffStr(line, 'id'))).brand"
+              :image-url="productMeta(staffStr(line, 'productId', staffStr(line, 'id'))).imageUrl"
+              :hint="staffStr(line, 'sku') !== '—' ? `SKU ${staffStr(line, 'sku')}` : ''"
+            />
+            <p v-if="staffStr(line, 'comment') && staffStr(line, 'comment') !== '—'" class="mt-1 text-[10px] text-muted-foreground">
               Line comment: {{ staffStr(line, 'comment') }}
             </p>
           </div>

@@ -89,5 +89,15 @@ describe('restockDisplay', () => {
       ).stock,
     ).toBe(24)
     expect(restockProductMeta('p1', [{ productId: 'p1', stock: 18 }], []).stock).toBe(18)
+    expect(
+      restockProductMeta(
+        'p1',
+        [{ id: 'p1', name: 'Oat', brand: 'Acre', primaryImageUrl: 'http://cdn/oat.png', stockQuantity: 24 }],
+        [{ productId: 'p1', name: 'Oat', sku: 'OAT-1L' }],
+      ),
+    ).toMatchObject({
+      brand: 'Acre',
+      imageUrl: 'http://cdn/oat.png',
+    })
   })
 })

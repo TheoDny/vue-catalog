@@ -1,5 +1,6 @@
 import { ApiError } from '@/api/errors'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand, staffProductName, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 
 /** Newest terminal restocks shown under "Recently decided" (never filtered). */
 export const RESTOCK_RECENT_DECIDED_LIMIT = 5
@@ -155,16 +156,19 @@ export function restockProductMeta(
   productId: string,
   linked: StaffRow[],
   snapshotLines: StaffRow[],
-): { name: string; sku: string; stock: number } {
+): { name: string; sku: string; stock: number; brand: string; imageUrl?: string } {
   const snapshot = snapshotLines.find((line) => staffStr(line, 'productId', staffStr(line, 'id')) === productId)
   const found = linked.find((item) => {
     const id = staffStr(item, 'id', '')
     return (id && id !== '—' ? id : staffStr(item, 'productId', '')) === productId
   })
   const row = found ?? snapshot ?? {}
+  const sku = snapshot ? staffStr(snapshot, 'sku', '') : found ? staffStr(found, 'sku', '') : ''
   return {
-    name: snapshot ? staffStr(snapshot, 'name', staffStr(snapshot, 'productName')) : found ? staffStr(found, 'name') : productId,
-    sku: snapshot ? staffStr(snapshot, 'sku', '') : found ? staffStr(found, 'sku', '') : '',
+    name: snapshot ? staffProductName(snapshot, productId) : found ? staffProductName(found, productId) : productId,
+    sku: sku === '—' ? '' : sku,
+    brand: staffProductBrand(found) || staffProductBrand(snapshot),
+    imageUrl: staffProductThumbUrl(found) ?? staffProductThumbUrl(snapshot),
     stock: staffNum(row, 'stockQuantity') || staffNum(row, 'stock') || staffNum(row, 'currentStock'),
   }
 }
