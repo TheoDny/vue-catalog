@@ -5,6 +5,7 @@ import type { GuestCartLine } from '@/api/types'
 export interface CheckoutPreviewLine {
   productId: string
   name: string
+  brand?: string | null
   imageUrl?: string | null
   quantity: number
   unitTtc?: number

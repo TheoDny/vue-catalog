@@ -13,6 +13,7 @@ const props = defineProps<{
   lines: {
     productId?: string
     name?: string
+    brand?: string | null
     quantity: number
     imageUrl?: string | null
     lineTotalTtc?: number | null
@@ -54,6 +55,7 @@ const delivery = computed(() => Number(props.deliveryFee ?? SIMULATED_DELIVERY_F
         </div>
         <div class="min-w-0 flex-1">
           <p class="text-xs font-bold">{{ line.name }}</p>
+          <p v-if="line.brand" class="mt-1 text-[10px] uppercase tracking-wide text-muted-foreground">{{ line.brand }}</p>
           <p class="mt-1 text-[10px] text-muted-foreground">
             Unit €{{ cartLineUnitTtc(line).toFixed(2) }} TTC · Qty {{ line.quantity }}
             <span v-if="line.vatPercentage != null"> · VAT {{ line.vatPercentage }}%</span>

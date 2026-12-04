@@ -10,6 +10,7 @@ import { useReservationClock } from '@/composables/useReservationClock'
 import { pendingContact } from '@/lib/checkout/pendingContact'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 import { toastSuccess } from '@/lib/toasts'
 import { useGuestCartStore } from '@/stores/guestCart'
 import { useSessionStore } from '@/stores/session'
@@ -31,8 +32,9 @@ const row = computed(() => (query.data ?? {}) as StaffRow)
 const lines = computed(() =>
   staffList(row.value, 'lines').map((line) => ({
     name: staffStr(line, 'name'),
+    brand: staffProductBrand(line),
     quantity: staffNum(line, 'quantity') || 1,
-    imageUrl: staffStr(line, 'imageUrl', ''),
+    imageUrl: staffProductThumbUrl(line) ?? '',
     lineTtc: staffNum(line, 'lineTtc'),
     unitTtc: staffNum(line, 'unitTtc'),
     vatPercentage: staffNum(line, 'vatPercentage'),
