@@ -13,6 +13,7 @@ import {
   ComboboxTrigger,
   ComboboxViewport,
 } from '@/components/ui/combobox'
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
 import { Separator } from '@/components/ui/separator'
 import { visibleFilterBadges } from '@/lib/storefront/filterBadges'
 import { RiArrowDownSLine, RiCheckLine } from '@remixicon/vue'
@@ -21,6 +22,8 @@ import { computed } from 'vue'
 export interface FilterOption {
   value: string
   label: string
+  brand?: string
+  imageUrl?: string
 }
 
 const props = defineProps<{
@@ -41,6 +44,10 @@ const badges = computed(() => visibleFilterBadges(selectedLabels.value))
 
 function isSelected(value: string): boolean {
   return selected.value.includes(value)
+}
+
+function isProductOption(item: FilterOption): boolean {
+  return Boolean(item.brand || item.imageUrl)
 }
 </script>
 
@@ -66,14 +73,20 @@ function isSelected(value: string): boolean {
       <ComboboxViewport>
         <ComboboxEmpty>No matches</ComboboxEmpty>
         <ComboboxGroup>
-          <ComboboxItem v-for="item in options" :key="item.value" :value="item">
+          <ComboboxItem v-for="item in options" :key="item.value" :value="item" :class="isProductOption(item) ? 'items-center py-1.5' : undefined">
             <div
               class="border-input data-[selected=true]:border-primary data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground pointer-events-none size-4 shrink-0 rounded-sm border transition-all select-none *:[svg]:opacity-0 data-[selected=true]:*:[svg]:opacity-100"
               :data-selected="isSelected(item.value)"
             >
               <RiCheckLine />
             </div>
-            <span class="truncate">{{ item.label }}</span>
+            <StaffProductIdentity
+              v-if="isProductOption(item)"
+              :name="item.label"
+              :brand="item.brand"
+              :image-url="item.imageUrl"
+            />
+            <span v-else class="truncate">{{ item.label }}</span>
           </ComboboxItem>
         </ComboboxGroup>
       </ComboboxViewport>

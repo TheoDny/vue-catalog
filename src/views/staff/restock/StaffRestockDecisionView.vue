@@ -3,6 +3,7 @@ import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { computed, reactive, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { getStaffRestock, staffMutate } from '@/api/staff'
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
 import { ConfirmActionDialog } from '@/components/states'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
 import { Button } from '@/components/ui/button'
@@ -11,6 +12,7 @@ import { confirm } from '@/lib/confirm'
 import { clampAccepted } from '@/lib/staff/restock/restockAccepted'
 import { restockDecisionLabel, restockVersion, staffDateTime } from '@/lib/staff/restock/restockDisplay'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand, staffProductName, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 import { toastFailure, toastSuccess } from '@/lib/toasts'
 
 const route = useRoute()
@@ -125,10 +127,12 @@ async function refuse(): Promise<void> {
         </div>
         <template v-for="(line, index) in lines" :key="staffStr(line, 'productId', staffStr(line, 'id'))">
           <div class="grid grid-cols-4 items-center px-4 py-4">
-            <div>
-              <p class="text-sm font-bold">{{ staffStr(line, 'name', staffStr(line, 'productName')) }}</p>
-              <p class="text-xs text-muted-foreground">SKU {{ staffStr(line, 'sku') }}</p>
-            </div>
+            <StaffProductIdentity
+              :name="staffProductName(line)"
+              :brand="staffProductBrand(line)"
+              :image-url="staffProductThumbUrl(line)"
+              :hint="staffStr(line, 'sku') !== '—' ? `SKU ${staffStr(line, 'sku')}` : ''"
+            />
             <p class="text-base font-bold">{{ staffNum(line, 'orderedQuantity') || staffNum(line, 'quantity') }}</p>
             <Input
               class="h-11 w-28 border-primary text-center text-base font-bold"

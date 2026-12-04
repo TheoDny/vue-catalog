@@ -1,5 +1,6 @@
 <script setup lang="ts">
 /** Our selections editor: description, ordered product slots, and catalog picker. */
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
 import { Button } from '@/components/ui/button'
 import {
   Combobox,
@@ -16,6 +17,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import type { StaffRow } from '@/lib/staff/_shared/staffRecord'
+import type { StaffProductPickerOption } from '@/lib/staff/product/staffProductIdentity'
 import {
   HOMEPAGE_SLOT_LIMIT,
   homepageDragShouldStart,
@@ -29,14 +31,15 @@ const description = defineModel<string>('description', { required: true })
 const selectedIds = defineModel<string[]>('selectedIds', { required: true })
 
 defineProps<{
-  pickerOptions: { value: string; label: string }[]
+  pickerOptions: StaffProductPickerOption[]
   warnings: StaffRow[]
   productName: (productId: string) => string
+  productBrand: (productId: string) => string
   productThumb: (productId: string) => string | undefined
   isProductDisplayable: (productId: string) => boolean
 }>()
 
-const addProduct = ref<{ value: string; label: string } | undefined>(undefined)
+const addProduct = ref<StaffProductPickerOption | undefined>(undefined)
 const productDragFrom = ref<number | null>(null)
 const productDragOver = ref<number | null>(null)
 
@@ -114,7 +117,12 @@ function dropProduct(to: number): void {
         <span class="size-8 shrink-0 overflow-hidden rounded bg-muted">
           <img v-if="productThumb(productId)" :src="productThumb(productId)" alt="" class="size-full object-cover" draggable="false" />
         </span>
-        <span class="truncate">{{ productName(productId) }}</span>
+        <span class="min-w-0 truncate">
+          <span class="block truncate">{{ productName(productId) }}</span>
+          <span v-if="productBrand(productId)" class="block truncate text-[10px] uppercase tracking-wide text-muted-foreground">
+            {{ productBrand(productId) }}
+          </span>
+        </span>
       </span>
       <span class="ml-2 flex shrink-0 items-center gap-2">
         <span v-if="!isProductDisplayable(productId)" class="text-[10px] font-bold">Not displayable</span>
@@ -161,8 +169,8 @@ function dropProduct(to: number): void {
             <ComboboxViewport>
               <ComboboxEmpty>No matches</ComboboxEmpty>
               <ComboboxGroup>
-                <ComboboxItem v-for="item in pickerOptions" :key="item.value" :value="item">
-                  <span class="truncate">{{ item.label }}</span>
+                <ComboboxItem v-for="item in pickerOptions" :key="item.value" :value="item" class="items-center py-1.5">
+                  <StaffProductIdentity :name="item.label" :brand="item.brand" :image-url="item.imageUrl" />
                   <ComboboxItemIndicator>
                     <RiCheckLine />
                   </ComboboxItemIndicator>

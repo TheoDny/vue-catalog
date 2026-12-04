@@ -2,6 +2,7 @@ import { DEFAULT_HOME_HERO, type CategorySummary, type HomeHero, type HomePayloa
 import { homepageSafeHref } from '@/lib/storefront/homepageHref'
 import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { HOMEPAGE_SLOT_LIMIT } from '@/lib/staff/homepage/staffHomepage'
+import { staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 
 /** Carousel slides for the storefront Home component. */
 export function homepagePreviewCarousel(slides: StaffRow[]): HomePayload['carousel'] {
@@ -27,25 +28,9 @@ export function homepageResolvedHero(hero: HomeHero | undefined): HomeHero {
   }
 }
 
-function optionalUrl(value: unknown): string | undefined {
-  return typeof value === 'string' && value && value !== '—' ? value : undefined
-}
-
 /** Catalog thumbnail from staff or published Home product JSON. */
 export function homepagePreviewImageUrl(row: StaffRow | undefined): string | undefined {
-  if (!row) return undefined
-  const direct =
-    optionalUrl(row.primaryImageUrl) ?? optionalUrl(row.imageUrl) ?? optionalUrl(row.thumbnailUrl) ?? optionalUrl(row.url)
-  if (direct) return direct
-  const images = row.images
-  if (!Array.isArray(images) || !images[0]) return undefined
-  const first = images[0]
-  if (typeof first === 'string') return optionalUrl(first)
-  if (first && typeof first === 'object') {
-    const item = first as StaffRow
-    return optionalUrl(item.url) ?? optionalUrl(item.imageUrl) ?? optionalUrl(item.primaryImageUrl)
-  }
-  return undefined
+  return staffProductThumbUrl(row)
 }
 
 /** Map a staff product row to the storefront card shape. */

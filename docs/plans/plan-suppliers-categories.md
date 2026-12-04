@@ -60,7 +60,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 1. Edit name/description (Manager+): `PATCH /staff/suppliers/{id}` `{ name, description, version }`. UI follows `manager-supplier-detail-desktop.html`.
 2. Linked products table with thumbnail, SKU, visibility, leaf path, exact stock. Empty: §21 **no products linked** — CTA to link. Rows overlay `GET /staff/products?supplier={id}` onto the thin `products[]` (`id`, `sku`, `name`) so images and stock appear.
-3. Link: `StaffSupplierLinkProductsDialog`, multi-select with thumbnails → one `PUT /staff/products/{productId}/suppliers/{supplierId}` per selected product.
+3. Link: `StaffProductPickerDialog`, multi-select with thumbnails → one `PUT /staff/products/{productId}/suppliers/{supplierId}` per selected product. The same dialog adds lines on a restock draft (`supplier` query, local lines until save).
 4. Unlink allowed even with restock history; show the mock unlink note (history snapshot stays).
 5. Restock history remains readable via restock screens (snapshots).
 

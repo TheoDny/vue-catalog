@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import ItemsAndTotals from '@/components/checkout/ItemsAndTotals.vue'
 import OrderProgress from '@/components/account/OrderProgress.vue'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 
 const props = defineProps<{ row: StaffRow }>()
 
@@ -10,8 +11,9 @@ const lines = computed(() => {
   const nested = staffList(props.row, 'lines').length ? staffList(props.row, 'lines') : staffList(props.row, 'items')
   return nested.map((line) => ({
     name: staffStr(line, 'name', staffStr(line, 'productName')),
+    brand: staffProductBrand(line),
     quantity: staffNum(line, 'quantity') || 1,
-    imageUrl: staffStr(line, 'imageUrl', ''),
+    imageUrl: staffProductThumbUrl(line) ?? '',
     lineTtc: staffNum(line, 'lineTtc') || staffNum(line, 'lineTotalTtc'),
     unitTtc: staffNum(line, 'unitTtc') || staffNum(line, 'unitPriceTtc') || staffNum(line, 'priceTtc'),
     vatPercentage: staffNum(line, 'vatPercentage'),

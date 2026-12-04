@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ApiError } from '@/api/errors'
 import { getStaffProducts, getStaffRestock, getStaffSupplier, staffMutate } from '@/api/staff'
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
+import StaffProductPickerDialog from '@/components/staff/StaffProductPickerDialog.vue'
 import { ConfirmActionDialog, PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StaffLayout from '@/layouts/StaffLayout.vue'
 import { staffList, staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
@@ -19,7 +20,7 @@ import {
   restockVersion,
   staffDateTime,
 } from '@/lib/staff/restock/restockDisplay'
-import { mergeSupplierProducts, supplierLinkedRows, supplierProductId } from '@/lib/staff/supplier/staffSupplierDetail'
+import { mergeSupplierProducts, supplierLinkedRows } from '@/lib/staff/supplier/staffSupplierDetail'
 import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { useSessionStore } from '@/stores/session'
 import { computed, reactive, ref, watch } from 'vue'
@@ -54,8 +55,7 @@ const linkedProducts = computed(() => {
   return mergeSupplierProducts(thin, staffRows(coverage.data?.items))
 })
 const draftLines = reactive<{ productId: string; orderedQuantity: number; comment: string }[]>([])
-const NONE = 'none' as const
-const addProductId = ref<string>(NONE)
+const addOpen = ref(false)
 const confirmSend = ref(false)
 const confirmDelete = ref(false)
 
@@ -96,11 +96,23 @@ const comments = computed(() =>
 )
 const terminal = computed(() => isRestockTerminal(status.value))
 
-function addLine(productId = addProductId.value): void {
-  if (!productId || productId === NONE) return
+function addLine(productId: string): void {
+  if (!productId) return
   if (draftLines.some((line) => line.productId === productId)) return
   draftLines.push({ productId, orderedQuantity: 1, comment: '' })
-  addProductId.value = NONE
+}
+
+async function addLines(ids: string[]): Promise<void> {
+  for (const productId of ids) addLine(productId)
+}
+
+const draftProductIds = computed(() => draftLines.map((line) => line.productId))
+
+function addProductHint(product: StaffRow): string {
+  const sku = staffStr(product, 'sku', '')
+  const stock = staffNum(product, 'stockQuantity') || staffNum(product, 'stock')
+  const skuPart = sku && sku !== '—' ? `SKU ${sku}` : ''
+  return skuPart ? `${skuPart} · ${stock} on hand` : `${stock} on hand`
 }
 
 function draftPatchBody(): { version: number; lines: { productId: string; orderedQuantity: number; comment?: string }[] } {
@@ -168,7 +180,7 @@ async function removeDraft(): Promise<void> {
   }
 }
 
-function productMeta(productId: string): { name: string; sku: string; stock: number } {
+function productMeta(productId: string) {
   return restockProductMeta(productId, linkedProducts.value, displayLines.value)
 }
 
@@ -206,12 +218,14 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
         </div>
         <template v-for="(line, index) in draftLines" :key="line.productId">
           <div class="mt-4 flex items-center px-5">
-            <p class="flex h-11 w-90 items-center rounded-md border px-4 text-sm">
-              {{ productMeta(line.productId).name }}
-              <span v-if="productMeta(line.productId).sku" class="text-muted-foreground">
-                · SKU {{ productMeta(line.productId).sku }}
-              </span>
-            </p>
+            <div class="w-90">
+              <StaffProductIdentity
+                :name="productMeta(line.productId).name"
+                :brand="productMeta(line.productId).brand"
+                :image-url="productMeta(line.productId).imageUrl"
+                :hint="productMeta(line.productId).sku ? `SKU ${productMeta(line.productId).sku}` : ''"
+              />
+            </div>
             <p class="w-30 text-center text-sm font-bold">{{ productMeta(line.productId).stock }}</p>
             <Input v-model.number="line.orderedQuantity" type="number" min="1" class="h-11 w-32.5 text-center font-bold" />
             <Input
@@ -227,26 +241,14 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
           <div v-if="index < draftLines.length - 1" class="mx-5 mt-4 h-px bg-border" />
         </template>
         <div class="mt-6 flex items-center gap-4 px-5">
-          <Select
-            :model-value="addProductId"
-            @update:model-value="(value) => addLine(String(value))"
+          <Button
+            class="h-10.5 rounded-md border-primary bg-card font-medium text-primary"
+            variant="outline"
+            type="button"
+            @click="addOpen = true"
           >
-            <SelectTrigger class="h-10.5 w-44 rounded-md border-primary bg-card text-sm font-medium text-primary">
-              <SelectValue placeholder="+ Add linked product" />
-            </SelectTrigger>
-            <SelectContent position="popper">
-              <SelectGroup>
-                <SelectItem :value="NONE">+ Add linked product</SelectItem>
-                <SelectItem
-                  v-for="product in linkedProducts.filter((item) => !draftLines.some((line) => line.productId === supplierProductId(item)))"
-                  :key="supplierProductId(product)"
-                  :value="supplierProductId(product)"
-                >
-                  {{ staffStr(product, 'name') }}
-                </SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+            + Add linked product
+          </Button>
           <span class="text-xs text-muted-foreground">
             Only products supplied by {{ staffStr(row, 'supplierName', staffStr(row, 'supplier')) }} are available.
           </span>
@@ -352,9 +354,13 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
         </div>
         <div v-for="(line, index) in displayLines" :key="index" class="flex items-center px-4 py-3">
           <div class="min-w-0 flex-1">
-            <p class="text-sm font-bold">{{ staffStr(line, 'name', staffStr(line, 'productName')) }}</p>
-            <p class="text-[10px] text-muted-foreground">SKU {{ staffStr(line, 'sku') }}</p>
-            <p v-if="staffStr(line, 'comment') && staffStr(line, 'comment') !== '—'" class="text-[10px] text-muted-foreground">
+            <StaffProductIdentity
+              :name="productMeta(staffStr(line, 'productId', staffStr(line, 'id'))).name"
+              :brand="productMeta(staffStr(line, 'productId', staffStr(line, 'id'))).brand"
+              :image-url="productMeta(staffStr(line, 'productId', staffStr(line, 'id'))).imageUrl"
+              :hint="staffStr(line, 'sku') !== '—' ? `SKU ${staffStr(line, 'sku')}` : ''"
+            />
+            <p v-if="staffStr(line, 'comment') && staffStr(line, 'comment') !== '—'" class="mt-1 text-[10px] text-muted-foreground">
               Line comment: {{ staffStr(line, 'comment') }}
             </p>
           </div>
@@ -400,6 +406,18 @@ function stepDone(step: 'DRAFT' | 'SENT' | 'DECISION'): boolean {
         </section>
       </div>
     </template>
+    <StaffProductPickerDialog
+      v-model:open="addOpen"
+      :excluded-ids="draftProductIds"
+      :supplier="supplierId === '—' ? undefined : supplierId"
+      title="Add linked products"
+      :description="`Only products supplied by ${staffStr(row, 'supplierName', staffStr(row, 'supplier'))} are available.`"
+      confirm-verb="Add"
+      empty-label="No products left to add"
+      submit-error-fallback="Unable to add products."
+      :hint="addProductHint"
+      :submit="addLines"
+    />
     <ConfirmActionDialog
       :open="confirmSend"
       title="Send restock"

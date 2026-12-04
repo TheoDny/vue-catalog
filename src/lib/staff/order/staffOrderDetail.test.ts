@@ -89,6 +89,8 @@ describe('staff order detail', () => {
     ).toBe('20% / EUR 12.50')
     expect(staffOrderLineViews(preparing)[0]).toEqual({
       name: 'Arden linen throw',
+      brand: '',
+      imageUrl: undefined,
       skuHint: 'SKU ARD-THROW / identity and name frozen',
       qtyUnitHt: '1 x EUR 62.50',
       vat: '20% / EUR 12.50',

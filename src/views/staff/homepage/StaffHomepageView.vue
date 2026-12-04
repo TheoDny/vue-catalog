@@ -9,7 +9,8 @@ import { Button } from '@/components/ui/button'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { isValidHomepageHref } from '@/lib/storefront/homepageHref'
 import { homepagePreviewHome, homepagePreviewImageUrl } from '@/lib/storefront/homepagePreview'
-import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductPickerOption } from '@/lib/staff/product/staffProductIdentity'
 import {
   HOMEPAGE_CTA_MAX,
   HOMEPAGE_KICKER_MAX,
@@ -51,9 +52,9 @@ const hrefError = ref<string | null>(null)
 const saving = ref(false)
 
 const pickerOptions = computed(() =>
-  (products.data?.items ?? [])
-    .filter((item) => !selectedIds.value.includes(String(item.id)))
-    .map((item) => ({ value: String(item.id), label: String(item.name ?? item.id) })),
+  staffRows(products.data?.items)
+    .filter((item) => !selectedIds.value.includes(staffStr(item, 'id')))
+    .map(staffProductPickerOption),
 )
 
 const orderedSlides = computed(() => {
@@ -98,6 +99,13 @@ function isProductDisplayable(productId: string): boolean {
 function productName(productId: string): string {
   const item = products.data?.items.find((row) => String(row.id) === productId)
   return String(item?.name ?? productId)
+}
+
+function productBrand(productId: string): string {
+  const fromPicker = products.data?.items.find((row) => String(row.id) === productId)
+  if (fromPicker?.brand) return String(fromPicker.brand)
+  const published = publicHome.data?.selections.products.find((product) => product.id === productId)
+  return published?.brand ?? ''
 }
 
 function productThumb(productId: string): string | undefined {
@@ -243,6 +251,7 @@ async function saveSelections(): Promise<void> {
           :picker-options="pickerOptions"
           :warnings="warnings"
           :product-name="productName"
+          :product-brand="productBrand"
           :product-thumb="productThumb"
           :is-product-displayable="isProductDisplayable"
         />
