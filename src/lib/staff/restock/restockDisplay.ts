@@ -146,3 +146,25 @@ export function restockDecidedMeta(item: StaffRow): string {
   if (!actor || actor === '—') return when
   return `Decided by ${actor} · ${when}`
 }
+
+/**
+ * Draft-line labels and current on-hand stock.
+ * Stock comes from merged catalog rows (`stockQuantity` / `stock`); supplier `products[]` is thin and has none.
+ */
+export function restockProductMeta(
+  productId: string,
+  linked: StaffRow[],
+  snapshotLines: StaffRow[],
+): { name: string; sku: string; stock: number } {
+  const snapshot = snapshotLines.find((line) => staffStr(line, 'productId', staffStr(line, 'id')) === productId)
+  const found = linked.find((item) => {
+    const id = staffStr(item, 'id', '')
+    return (id && id !== '—' ? id : staffStr(item, 'productId', '')) === productId
+  })
+  const row = found ?? snapshot ?? {}
+  return {
+    name: snapshot ? staffStr(snapshot, 'name', staffStr(snapshot, 'productName')) : found ? staffStr(found, 'name') : productId,
+    sku: snapshot ? staffStr(snapshot, 'sku', '') : found ? staffStr(found, 'sku', '') : '',
+    stock: staffNum(row, 'stockQuantity') || staffNum(row, 'stock') || staffNum(row, 'currentStock'),
+  }
+}
