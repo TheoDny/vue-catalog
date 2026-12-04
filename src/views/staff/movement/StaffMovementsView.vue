@@ -2,10 +2,12 @@
 import { getStaffMovements, getStaffProducts } from '@/api/staff'
 import MultiFilterCombobox from '@/components/staff/MultiFilterCombobox.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
 import { EmptyState, emptyCopy } from '@/components/states'
 import { Input } from '@/components/ui/input'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { staffCountBy, staffDay, staffNum, staffRows, staffStatusClass, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand, staffProductName, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 import { filterValuesSelected, toggleFilterValues } from '@/lib/staff/_shared/toggleFilterValues'
 import { staffMovementsQuery } from '@/lib/staff/movement/staffMovementsQuery'
 import StaffResourceView from '@/views/staff/_shared/StaffResourceView.vue'
@@ -120,6 +122,19 @@ const groups = computed(() => {
   return [...map.entries()]
 })
 
+const catalogById = computed(() => {
+  const map = new Map<string, StaffRow>()
+  for (const item of staffRows(products.data?.items)) {
+    map.set(staffStr(item, 'id'), item)
+  }
+  return map
+})
+
+function movementProduct(row: StaffRow): StaffRow {
+  const catalog = catalogById.value.get(staffStr(row, 'productId', ''))
+  return catalog ? { ...catalog, ...row } : row
+}
+
 function delta(row: StaffRow): number {
   const value = staffNum(row, 'delta')
   if (value) return value
@@ -177,8 +192,12 @@ function clearFilters(): void {
         <article v-for="item in rows" :key="staffStr(item, 'id')" class="border-b py-2">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="grow">
-              <p class="text-sm font-bold">{{ staffStr(item, 'productName') }}</p>
-              <p class="text-xs text-muted-foreground">SKU {{ staffStr(item, 'sku') }} · {{ staffStr(item, 'createdAt', staffStr(item, 'occurredAt')) }}</p>
+              <StaffProductIdentity
+                :name="staffProductName(movementProduct(item), staffStr(item, 'productName'))"
+                :brand="staffProductBrand(movementProduct(item))"
+                :image-url="staffProductThumbUrl(movementProduct(item))"
+                :hint="`SKU ${staffStr(item, 'sku')} · ${staffStr(item, 'createdAt', staffStr(item, 'occurredAt'))}`"
+              />
               <span class="mt-2 inline-flex h-5 items-center rounded-full px-2 text-[10px] font-bold" :class="staffStatusClass(staffStr(item, 'reason', staffStr(item, 'type')))">
                 {{ staffStr(item, 'reason', staffStr(item, 'type')) }}
               </span>
