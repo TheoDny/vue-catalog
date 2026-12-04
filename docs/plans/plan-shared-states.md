@@ -107,7 +107,7 @@ Admin PREORDER cancel must say the order will be **permanently erased** (§12.4)
 
 ### Toasts (`src/lib/toasts.ts`)
 
-Mutations that change data show a Sonner toast. Success copy is a named kind (`toastSuccess`). Failures call `toastFailure(cause, fallback)` so the API `message` wins when present. Cart merge still uses `toastAdjustments`.
+Mutations that change data show a Sonner toast. Success copy is a named kind (`toastSuccess`). Failures call `toastFailure(cause, fallback)` so the API `message` wins when present. Cart merge still uses `toastAdjustments`. `Sonner.vue` must import `vue-sonner/style.css` or the toaster stays `position: static` and the toast collapses.
 
 Staff invitations, products, restocks, sale-order steps, categories, suppliers, roles, VAT create/edit, and staff/customer profile, password, and session revoke use specific kinds instead of generic **Saved.**
 
