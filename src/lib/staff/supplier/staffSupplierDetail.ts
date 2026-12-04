@@ -1,6 +1,6 @@
 import { StaffKpiItem } from '@/components/staff/StaffKpiGrid.vue'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
-import { staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
+import { staffProductsExcluding, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 import { staffDateTime } from '@/lib/staff/restock/restockDisplay'
 
 /** Product UUID from a linked-product row (`id` or `productId`). */
@@ -105,11 +105,7 @@ export function supplierDetailKpis(products: StaffRow[]): StaffKpiItem[] {
 
 /** Products that can still be linked (not already on this supplier). */
 export function linkableProducts(catalog: StaffRow[], linkedIds: Iterable<string>): StaffRow[] {
-  const taken = new Set(linkedIds)
-  return catalog.filter((item) => {
-    const id = staffStr(item, 'id')
-    return id !== '—' && !taken.has(id)
-  })
+  return staffProductsExcluding(catalog, linkedIds)
 }
 
 /** Footer stamp; actor name is omitted when the API does not send it. */

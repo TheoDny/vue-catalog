@@ -3,7 +3,7 @@ import { ApiError } from '@/api/errors'
 import { getStaffProducts, getStaffSupplier, getStaffSuppliers, staffMutate } from '@/api/staff'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
 import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
-import StaffSupplierLinkProductsDialog from '@/components/staff/supplier/StaffSupplierLinkProductsDialog.vue'
+import StaffProductPickerDialog from '@/components/staff/StaffProductPickerDialog.vue'
 import { EmptyState, PageSkeleton, emptyCopy } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -85,7 +85,9 @@ function openLink(): void {
   linkOpen.value = true
 }
 
-async function onProductsLinked(): Promise<void> {
+async function linkProducts(ids: string[]): Promise<void> {
+  await Promise.all(ids.map((productId) => staffMutate(`/staff/products/${productId}/suppliers/${id.value}`, 'PUT')))
+  toastSuccess('products-linked')
   await Promise.all([query.refetch(), coverage.refetch()])
 }
 
@@ -235,11 +237,16 @@ async function unlink(productId: string): Promise<void> {
         </template>
       </section>
 
-      <StaffSupplierLinkProductsDialog
+      <StaffProductPickerDialog
         v-model:open="linkOpen"
-        :supplier-id="id"
-        :linked-ids="linkedIds"
-        @saved="onProductsLinked"
+        :excluded-ids="linkedIds"
+        title="Link products"
+        description="Select one or more catalog products. Each link is saved together."
+        confirm-verb="Link"
+        empty-label="No products to link"
+        submit-error-fallback="Unable to link products."
+        :hint="skuLine"
+        :submit="linkProducts"
       />
     </template>
   </StaffLayout>
