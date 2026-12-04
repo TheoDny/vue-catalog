@@ -2,6 +2,7 @@
 import { getStaffProducts } from '@/api/staff'
 import SearchBusyIcon from '@/components/staff/SearchBusyIcon.vue'
 import StaffKpiGrid from '@/components/staff/StaffKpiGrid.vue'
+import StaffProductIdentity from '@/components/staff/StaffProductIdentity.vue'
 import { PageSkeleton } from '@/components/states'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -11,6 +12,7 @@ import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StaffLayout from '@/layouts/StaffLayout.vue'
 import { staffDay, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductBrand, staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 import { toggleExclusiveValue } from '@/lib/staff/_shared/toggleFilterValues'
 import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
 import { keepPreviousData } from '@tanstack/vue-query'
@@ -180,19 +182,12 @@ function stockClass(qty: number): string {
           <TableBody>
             <TableRow v-for="item in items" :key="staffStr(item, 'id')">
               <TableCell>
-                <div class="flex items-center gap-3">
-                  <img
-                    v-if="item.primaryImageUrl"
-                    :src="String(item.primaryImageUrl)"
-                    alt=""
-                    class="size-10 rounded-md object-cover"
-                  />
-                  <span v-else class="size-10 rounded-md bg-soft" />
-                  <div>
-                    <p class="text-sm font-bold">{{ staffStr(item, 'name') }}</p>
-                    <p class="text-[10px] text-muted-foreground">SKU {{ staffStr(item, 'sku') }} · {{ staffStr(item, 'brand') }}</p>
-                  </div>
-                </div>
+                <StaffProductIdentity
+                  :name="staffStr(item, 'name')"
+                  :brand="staffProductBrand(item)"
+                  :image-url="staffProductThumbUrl(item)"
+                  :hint="`SKU ${staffStr(item, 'sku')}`"
+                />
               </TableCell>
               <TableCell class="text-xs">{{ staffStr(item, 'categoryPath') }}</TableCell>
               <TableCell>
