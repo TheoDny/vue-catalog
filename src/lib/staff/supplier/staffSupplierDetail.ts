@@ -1,5 +1,6 @@
 import { StaffKpiItem } from '@/components/staff/StaffKpiGrid.vue'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffProductThumbUrl } from '@/lib/staff/product/staffProductIdentity'
 import { staffDateTime } from '@/lib/staff/restock/restockDisplay'
 
 /** Product UUID from a linked-product row (`id` or `productId`). */
@@ -9,14 +10,9 @@ export function supplierProductId(row: StaffRow): string {
   return staffStr(row, 'productId', '')
 }
 
-function optionalUrl(row: StaffRow, key: string): string | undefined {
-  const value = row[key]
-  return typeof value === 'string' && value ? value : undefined
-}
-
 /** Catalog thumbnail from staff product JSON (`primaryImageUrl`, then `imageUrl` / `url`). */
 export function supplierProductImageUrl(row: StaffRow): string | undefined {
-  return optionalUrl(row, 'primaryImageUrl') ?? optionalUrl(row, 'imageUrl') ?? optionalUrl(row, 'url')
+  return staffProductThumbUrl(row)
 }
 
 /** Leaf/path label (`categoryPath`, else `leafCategory` / `categoryName`). */
