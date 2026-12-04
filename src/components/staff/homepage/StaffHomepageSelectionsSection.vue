@@ -32,6 +32,7 @@ defineProps<{
   pickerOptions: { value: string; label: string }[]
   warnings: StaffRow[]
   productName: (productId: string) => string
+  productBrand: (productId: string) => string
   productThumb: (productId: string) => string | undefined
   isProductDisplayable: (productId: string) => boolean
 }>()
@@ -114,7 +115,12 @@ function dropProduct(to: number): void {
         <span class="size-8 shrink-0 overflow-hidden rounded bg-muted">
           <img v-if="productThumb(productId)" :src="productThumb(productId)" alt="" class="size-full object-cover" draggable="false" />
         </span>
-        <span class="truncate">{{ productName(productId) }}</span>
+        <span class="min-w-0 truncate">
+          <span class="block truncate">{{ productName(productId) }}</span>
+          <span v-if="productBrand(productId)" class="block truncate text-[10px] uppercase tracking-wide text-muted-foreground">
+            {{ productBrand(productId) }}
+          </span>
+        </span>
       </span>
       <span class="ml-2 flex shrink-0 items-center gap-2">
         <span v-if="!isProductDisplayable(productId)" class="text-[10px] font-bold">Not displayable</span>

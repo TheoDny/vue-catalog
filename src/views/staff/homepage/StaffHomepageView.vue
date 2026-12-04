@@ -100,6 +100,13 @@ function productName(productId: string): string {
   return String(item?.name ?? productId)
 }
 
+function productBrand(productId: string): string {
+  const fromPicker = products.data?.items.find((row) => String(row.id) === productId)
+  if (fromPicker?.brand) return String(fromPicker.brand)
+  const published = publicHome.data?.selections.products.find((product) => product.id === productId)
+  return published?.brand ?? ''
+}
+
 function productThumb(productId: string): string | undefined {
   const fromPicker = products.data?.items.find((row) => String(row.id) === productId)
   const fromPickerUrl = homepagePreviewImageUrl(fromPicker)
@@ -243,6 +250,7 @@ async function saveSelections(): Promise<void> {
           :picker-options="pickerOptions"
           :warnings="warnings"
           :product-name="productName"
+          :product-brand="productBrand"
           :product-thumb="productThumb"
           :is-product-displayable="isProductDisplayable"
         />
