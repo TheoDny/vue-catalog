@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { computed, ref } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { cancelOrder, getAccountOrder, payOrder } from '@/api/account'
 import OrderSnapshot from '@/components/account/OrderSnapshot.vue'
 import AccountLayout from '@/layouts/AccountLayout.vue'
 import { LoadingButton } from '@/components/ui/button'
 import { PageSkeleton } from '@/components/states'
+import { paidOrderPath } from '@/lib/checkout/paidOrderPath'
 import { toastSuccess } from '@/lib/toasts'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
 import { staffOrderHasAction } from '@/lib/staff/order/staffOrderDetail'
@@ -15,6 +16,7 @@ import { useReservationClock } from '@/composables/useReservationClock'
 import { useSessionStore } from '@/stores/session'
 
 const route = useRoute()
+const router = useRouter()
 const session = useSessionStore()
 const orderId = computed(() => String(route.params.orderId))
 const order = useReactiveQuery({
@@ -43,6 +45,8 @@ async function pay(): Promise<void> {
   try {
     await payOrder(orderId.value)
     toastSuccess('saved')
+    const path = paidOrderPath({}, orderId.value)
+    if (path) await router.replace(path)
     await order.refetch()
   } finally {
     paying.value = false
