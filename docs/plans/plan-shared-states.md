@@ -52,10 +52,15 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 | No linked supplier | [plan-suppliers-categories.md](plan-suppliers-categories.md) |
 | No displayable Our selections | [plan-storefront.md](plan-storefront.md) / [plan-homepage.md](plan-homepage.md) |
 
+### LoadingButton
+
+Async actions (checkout confirm, pay, cancel) use `LoadingButton` — shadcn-vue `Button` plus `Spinner` (`data-icon="inline-start"`). `loading` disables the control; do not add `isLoading` to `Button`.
+
 ### Tests
 
 1. Skeleton component accepts a layout variant (table vs cards).
 2. Empty-state component requires specific copy + a next-action slot (no generic “nothing here”).
+3. `LoadingButton` shows `Spinner` and is disabled while `loading` is true; the slot label stays.
 
 ---
 
