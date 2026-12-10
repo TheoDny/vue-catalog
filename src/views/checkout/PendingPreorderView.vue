@@ -7,6 +7,7 @@ import { LoadingButton } from '@/components/ui/button'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { useReservationClock } from '@/composables/useReservationClock'
+import { paidOrderPath } from '@/lib/checkout/paidOrderPath'
 import { pendingContact } from '@/lib/checkout/pendingContact'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
 import { staffList, staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
@@ -59,8 +60,12 @@ async function pay(): Promise<void> {
   try {
     const paid = await payUnpaidPreorder(token.value)
     toastSuccess('saved')
-    const access = typeof paid.accessToken === 'string' ? paid.accessToken : null
-    await router.push(access ? `/orders/${access}` : '/catalog')
+    const path = paidOrderPath(paid)
+    if (!path) {
+      payError.value = 'Payment succeeded but this order cannot be opened yet.'
+      return
+    }
+    await router.push(path)
   } catch (error) {
     if (error instanceof ApiError && error.code === 'PRODUCT_HIDDEN') {
       payError.value = 'Pay is refused while a product on this order remains hidden.'
