@@ -7,7 +7,7 @@ import AddressFormFields from '@/components/account/AddressFormFields.vue'
 import CheckoutAddAddressDialog from '@/components/checkout/CheckoutAddAddressDialog.vue'
 import ItemsAndTotals from '@/components/checkout/ItemsAndTotals.vue'
 import { emptyCopy, EmptyState } from '@/components/states'
-import { Button } from '@/components/ui/button'
+import { Button, LoadingButton } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
@@ -268,14 +268,15 @@ async function confirmPreorder(): Promise<void> {
             <p class="mt-2 text-xs text-muted-foreground">Confirm creates a PREORDER, reserves stock, and freezes these lines.</p>
             <p class="mt-4 text-[10px] font-bold text-muted-foreground">ORDER EMAIL (READ-ONLY)</p>
             <div class="mt-2 flex h-10 items-center rounded border bg-page px-4 text-xs">{{ session.me?.email ?? email }}</div>
-            <Button
+            <LoadingButton
               class="mt-4 h-12 font-bold"
-              :disabled="!preview.data?.canConfirm || submitting"
+              :disabled="!preview.data?.canConfirm"
+              :loading="submitting"
               type="button"
               @click="confirmPreorder"
             >
               Confirm and create PREORDER
-            </Button>
+            </LoadingButton>
             <p v-if="session.isStaff" class="mt-2 text-[10px] text-muted-foreground">Staff variant: this control is disabled. A staff account cannot create a Customer order.</p>
             <Button class="mt-3 h-11 font-bold" variant="outline" as-child>
               <RouterLink to="/cart">Back to cart</RouterLink>

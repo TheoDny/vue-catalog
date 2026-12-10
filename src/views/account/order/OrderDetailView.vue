@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { cancelOrder, getAccountOrder, payOrder } from '@/api/account'
 import OrderSnapshot from '@/components/account/OrderSnapshot.vue'
 import AccountLayout from '@/layouts/AccountLayout.vue'
-import { Button } from '@/components/ui/button'
+import { LoadingButton } from '@/components/ui/button'
 import { PageSkeleton } from '@/components/states'
 import { toastSuccess } from '@/lib/toasts'
 import { canConfirmPreorder } from '@/lib/staff/_shared/staffCannotConfirm'
@@ -31,20 +31,32 @@ function allowed(name: string, fallback: boolean): boolean {
 const canPay = computed(() => allowed('PAY', status.value === 'PREORDER'))
 const canCancelPreorder = computed(() => allowed('CANCEL_PREORDER', status.value === 'PREORDER'))
 const canCancelPlaced = computed(() => allowed('CANCEL_PLACED', status.value === 'PLACED'))
+const paying = ref(false)
+const cancelling = ref(false)
 const clock = useReservationClock(
   () => row.value.expiresAt,
   () => staffNum(row.value, 'reservationSecondsLeft'),
 )
 
 async function pay(): Promise<void> {
-  await payOrder(orderId.value)
-  toastSuccess('saved')
-  await order.refetch()
+  paying.value = true
+  try {
+    await payOrder(orderId.value)
+    toastSuccess('saved')
+    await order.refetch()
+  } finally {
+    paying.value = false
+  }
 }
 
 async function cancel(): Promise<void> {
-  await cancelOrder(orderId.value)
-  await order.refetch()
+  cancelling.value = true
+  try {
+    await cancelOrder(orderId.value)
+    await order.refetch()
+  } finally {
+    cancelling.value = false
+  }
 }
 </script>
 
@@ -68,10 +80,27 @@ async function cancel(): Promise<void> {
         <OrderSnapshot :row="row" />
       </div>
       <div v-if="canPay || canCancelPreorder || canCancelPlaced" class="mt-6 flex gap-3">
-        <Button v-if="canPay" class="h-12 font-bold" type="button" @click="pay">Pay</Button>
-        <Button v-if="canCancelPreorder || canCancelPlaced" variant="outline" class="h-12 font-bold" type="button" @click="cancel">
+        <LoadingButton
+          v-if="canPay"
+          class="h-12 font-bold"
+          type="button"
+          :loading="paying"
+          :disabled="cancelling"
+          @click="pay"
+        >
+          Pay
+        </LoadingButton>
+        <LoadingButton
+          v-if="canCancelPreorder || canCancelPlaced"
+          variant="outline"
+          class="h-12 font-bold"
+          type="button"
+          :loading="cancelling"
+          :disabled="paying"
+          @click="cancel"
+        >
           {{ canCancelPlaced && !canCancelPreorder ? 'Cancel order' : 'Cancel PREORDER' }}
-        </Button>
+        </LoadingButton>
       </div>
     </template>
   </AccountLayout>
