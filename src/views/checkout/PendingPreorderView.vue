@@ -3,7 +3,7 @@ import { cancelUnpaidPreorder, getUnpaidPreorder, payUnpaidPreorder } from '@/ap
 import { ApiError } from '@/api/errors'
 import ItemsAndTotals from '@/components/checkout/ItemsAndTotals.vue'
 import { accessCopy, AccessState, PageSkeleton } from '@/components/states'
-import { Button } from '@/components/ui/button'
+import { LoadingButton } from '@/components/ui/button'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StorefrontLayout from '@/layouts/StorefrontLayout.vue'
 import { useReservationClock } from '@/composables/useReservationClock'
@@ -22,6 +22,8 @@ const router = useRouter()
 const session = useSessionStore()
 const guestCart = useGuestCartStore()
 const payError = ref<string | null>(null)
+const paying = ref(false)
+const cancelling = ref(false)
 const token = computed(() => String(route.params.token))
 const query = useReactiveQuery({
   queryKey: computed(() => ['unpaid', token.value]),
@@ -53,6 +55,7 @@ async function pay(): Promise<void> {
     payError.value = 'A staff account cannot pay for a Customer order.'
     return
   }
+  paying.value = true
   try {
     const paid = await payUnpaidPreorder(token.value)
     toastSuccess('saved')
@@ -64,11 +67,14 @@ async function pay(): Promise<void> {
       return
     }
     payError.value = error instanceof ApiError ? error.message : 'Unable to pay this PREORDER.'
+  } finally {
+    paying.value = false
   }
 }
 
 async function cancel(): Promise<void> {
   payError.value = null
+  cancelling.value = true
   try {
     const result = await cancelUnpaidPreorder(token.value)
     for (const line of result.restoredLines ?? []) {
@@ -77,6 +83,8 @@ async function cancel(): Promise<void> {
     await router.push('/cart')
   } catch (error) {
     payError.value = error instanceof ApiError ? error.message : 'Unable to cancel this PREORDER.'
+  } finally {
+    cancelling.value = false
   }
 }
 </script>
@@ -121,9 +129,27 @@ async function cancel(): Promise<void> {
           </section>
           <aside class="rounded-2xl border bg-card p-6">
             <p v-if="payError" class="mb-4 rounded-md border border-gold bg-[#fff1d7] px-4 py-3 text-sm">{{ payError }}</p>
-            <Button v-if="canPay" class="h-12 w-full font-bold" type="button" @click="pay">Pay</Button>
+            <LoadingButton
+              v-if="canPay"
+              class="h-12 w-full font-bold"
+              type="button"
+              :loading="paying"
+              :disabled="cancelling"
+              @click="pay"
+            >
+              Pay
+            </LoadingButton>
             <p v-else class="text-sm">A staff account cannot pay for a Customer order.</p>
-            <Button class="mt-3 h-12 w-full font-bold" variant="outline" type="button" @click="cancel">Cancel PREORDER</Button>
+            <LoadingButton
+              class="mt-3 h-12 w-full font-bold"
+              variant="outline"
+              type="button"
+              :loading="cancelling"
+              :disabled="paying"
+              @click="cancel"
+            >
+              Cancel PREORDER
+            </LoadingButton>
           </aside>
         </div>
       </div>
