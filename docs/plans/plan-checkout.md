@@ -150,8 +150,8 @@ Do not label as simulated.
 | --- | --- |
 | `EXPIRED` | Not-found / expired pending (§21); stock already released |
 | `PRODUCT_HIDDEN` | Pay refused; keep page; reservation remains |
-| Success Guest | No further storefront follow-up; show confirmation then home/catalog. Access is emailed `/orders/:token` only |
-| Success Customer | Order detail `PLACED` in account |
+| Success Guest | Redirect to `/orders/:token` using `accessToken` from POST pay (same paid detail as the emailed link). Do not send the shopper to catalog. |
+| Success Customer | Redirect to `/account/orders/:id` order detail (`PLACED`) |
 
 ### Cancel PREORDER
 

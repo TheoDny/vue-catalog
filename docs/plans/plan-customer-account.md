@@ -147,7 +147,7 @@ No reorder, no carrier code, no `/track/:token`.
 
 1. Render the **same** order-detail component (Items and totals, timelines, address & contact). `actions` empty — follow-up only.
 2. `404`: not-found (unknown/revoked/unpaid token).
-3. Guest after pay has **no** other storefront page; this is how they follow delivery.
+3. Guest after pay is redirected to this page with `accessToken` from POST pay; the emailed link uses the same route.
 
 ### Tests
 
