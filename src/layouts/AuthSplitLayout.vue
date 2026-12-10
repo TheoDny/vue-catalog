@@ -22,13 +22,18 @@ defineProps<{
         <img src="/logo.png" alt="" class="size-9.5 rounded-full" />
         <p class="text-[27px] font-bold">MyCatalog</p>
       </div>
-      <p v-if="asideKicker" class="relative mt-32 text-sm font-bold uppercase tracking-[2.4px] text-gold">{{ asideKicker }}</p>
-      <h1 class="relative mt-4 text-[42px] font-bold leading-tight" :class="asideKicker ? '' : 'mt-auto mb-24'">
-        <slot name="aside">{{ asideTitle ?? 'Welcome back' }}</slot>
-      </h1>
-      <p v-if="asideBody" class="relative mt-6 text-lg text-white/80">{{ asideBody }}</p>
-      <div v-if="$slots.asideCard" class="relative mt-12">
-        <slot name="asideCard" />
+      <div class="relative flex min-h-0 flex-1 flex-col" :class="asideKicker ? '' : $slots.asideCard ? 'justify-start pt-12' : ''">
+        <p v-if="asideKicker" class="mt-32 text-sm font-bold uppercase tracking-[2.4px] text-gold">{{ asideKicker }}</p>
+        <h1
+          class="relative mt-4 text-[42px] font-bold leading-tight"
+          :class="asideKicker || $slots.asideCard ? '' : 'mt-auto mb-24'"
+        >
+          <slot name="aside">{{ asideTitle ?? 'Welcome back' }}</slot>
+        </h1>
+        <p v-if="asideBody" class="relative mt-6 text-lg text-white/80">{{ asideBody }}</p>
+        <div v-if="$slots.asideCard" class="relative mt-6">
+          <slot name="asideCard" />
+        </div>
       </div>
       <p v-if="$slots.asideFoot" class="relative mt-auto pb-16 text-xs text-white/60">
         <slot name="asideFoot" />

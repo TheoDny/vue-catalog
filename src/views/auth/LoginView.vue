@@ -8,6 +8,7 @@ import { ApiError } from '@/api/errors'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import LoginSeedAccounts from '@/components/auth/LoginSeedAccounts.vue'
 import AuthSplitLayout from '@/layouts/AuthSplitLayout.vue'
 import { credentialsBanner } from '@/lib/auth/authErrors'
 import { postLoginPath } from '@/lib/auth/authRedirect'
@@ -57,6 +58,9 @@ const onSubmit = handleSubmit(async (values) => {
     subtitle="Use your email to continue securely."
     aside-title="Welcome back"
   >
+    <template #asideCard>
+      <LoginSeedAccounts />
+    </template>
       <p v-if="banner" class="flex items-start gap-3 rounded-lg border border-gold bg-[#fff1d7] px-4 py-3 text-sm">
         <span class="mt-0.5 flex size-5 items-center justify-center rounded-full border border-[#a45d12] text-xs font-bold text-[#a45d12]">!</span>
         <span>
