@@ -26,7 +26,7 @@ const row = computed(() => (query.data ?? {}) as StaffRow)
       <p class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Order follow-up</p>
       <h1 class="mt-2 text-3xl font-bold">Order {{ staffStr(row, 'reference') }}</h1>
       <p class="mt-2 text-muted-foreground">{{ staffStr(row, 'status') }} · no login required.</p>
-      <div class="mt-6 rounded-2xl border bg-card p-6">
+      <div class="mt-6">
         <OrderSnapshot :row="row" />
       </div>
     </main>

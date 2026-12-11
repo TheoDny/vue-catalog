@@ -8,7 +8,7 @@ function countryLabel(value: string): string {
   return value === 'FR' || !value || value === '—' ? 'France' : value
 }
 
-/** Frozen delivery address and order email on the pending PREORDER page. */
+/** Frozen delivery address and order email on shopper order pages. */
 export function pendingContact(row: StaffRow): {
   fullName: string
   line1: string
@@ -28,4 +28,11 @@ export function pendingContact(row: StaffRow): {
     country: countryLabel(staffStr(address, 'country', staffStr(row, 'country'))),
     email: staffStr(row, 'shopperEmail', staffStr(row, 'email', staffStr(address, 'email'))),
   }
+}
+
+/** Delivery status from nested `delivery` or a flat `deliveryStatus` field. */
+export function shopperDeliveryStatus(row: StaffRow): string {
+  const nested = staffStr(asRow(row.delivery), 'status', '')
+  if (nested && nested !== '—') return nested
+  return staffStr(row, 'deliveryStatus')
 }
