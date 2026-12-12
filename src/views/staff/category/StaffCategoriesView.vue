@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
-import { staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffNum, staffRows, staffStr, staffVersion, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import {
     canDeleteCategory,
     categoryMeta,
@@ -27,7 +27,7 @@ const selectedId = ref('')
 const creating = ref<{ parentId: string; depth: number } | null>(null)
 const editName = ref('')
 const editDescription = ref('')
-const editVersion = ref(1)
+const editVersion = ref(0)
 
 const roots = computed(() => staffRows(query.data?.items))
 
@@ -58,7 +58,7 @@ function selectNode(node: StaffRow): void {
   editName.value = staffStr(node, 'name', '')
   const description = staffStr(node, 'description', '')
   editDescription.value = description === '—' ? '' : description
-  editVersion.value = staffNum(node, 'version') || 1
+  editVersion.value = staffVersion(node)
 }
 
 function beginCreate(parentId: string, depth: number): void {
