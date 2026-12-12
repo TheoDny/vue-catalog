@@ -19,6 +19,7 @@ export const staffNav = {
     { label: 'Homepage', to: '/staff/homepage', minRole: 'MANAGER' },
   ],
   admin: [
+    { label: 'Logs', to: '/staff/logs', minRole: 'MANAGER' },
     { label: 'Invitations', to: '/staff/invitations', minRole: 'MANAGER' },
     { label: 'Staff roles', to: '/staff/roles', minRole: 'ADMIN' },
     { label: 'VAT', to: '/staff/vat', minRole: 'ADMIN' },

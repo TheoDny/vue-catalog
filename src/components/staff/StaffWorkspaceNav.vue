@@ -4,6 +4,7 @@ import { useSessionStore } from '@/stores/session'
 import {
   RiExternalLinkLine,
   RiFileList3Line,
+  RiHistoryLine,
   RiFolder3Line,
   RiHome8Line,
   RiInboxArchiveLine,
@@ -31,6 +32,7 @@ const navIcons: Record<string, Component> = {
   '/staff/categories': RiFolder3Line,
   '/staff/suppliers': RiTruckLine,
   '/staff/homepage': RiHome8Line,
+  '/staff/logs': RiHistoryLine,
   '/staff/invitations': RiMailSendLine,
   '/staff/roles': RiShieldUserLine,
   '/staff/vat': RiPercentLine,
