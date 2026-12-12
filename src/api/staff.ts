@@ -33,6 +33,10 @@ export function getStaffVatRates(): Promise<{ items: unknown[] }> {
   return api('/staff/vat-rates')
 }
 
+export function getStaffLogs(query = ''): Promise<Page<Record<string, unknown>>> {
+  return api(`/staff/logs${query}`)
+}
+
 export function getStaffMovements(query = ''): Promise<Page<Record<string, unknown>>> {
   return api(`/staff/stock/movements${query}`)
 }

@@ -12,7 +12,8 @@ export function requiredStaffRole(path: string): AccountRole | null {
     path.startsWith('/staff/categories') ||
     path.startsWith('/staff/suppliers') ||
     path.startsWith('/staff/homepage') ||
-    path.startsWith('/staff/invitations')
+    path.startsWith('/staff/invitations') ||
+    path.startsWith('/staff/logs')
   ) {
     return 'MANAGER'
   }
