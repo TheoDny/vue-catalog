@@ -57,6 +57,7 @@ describe('staffGuard', () => {
   })
 
   it('sends Employee on a Manager route to 403', async () => {
+    expect(requiredStaffRole('/staff/logs')).toBe('MANAGER')
     expect(requiredStaffRole('/staff/categories')).toBe('MANAGER')
     await expect(
       staffGuard(

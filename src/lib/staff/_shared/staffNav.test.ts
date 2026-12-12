@@ -12,11 +12,11 @@ describe('staff nav visibility', () => {
   it('Manager+ sees categories suppliers homepage invitations but not staff roles or VAT admin', () => {
     const nav = visibleNav('MANAGER')
     expect(nav.catalog.map((i) => i.label)).toEqual(['Categories', 'Suppliers', 'Homepage'])
-    expect(nav.admin.map((i) => i.label)).toEqual(['Invitations'])
+    expect(nav.admin.map((i) => i.label)).toEqual(['Logs', 'Invitations'])
   })
 
   it('Admin sees the full Admin section', () => {
-    expect(visibleNav('ADMIN').admin.map((i) => i.label)).toEqual(['Invitations', 'Staff roles', 'VAT'])
+    expect(visibleNav('ADMIN').admin.map((i) => i.label)).toEqual(['Logs', 'Invitations', 'Staff roles', 'VAT'])
   })
 
   it('enables catalog writes for Manager and Admin only', () => {

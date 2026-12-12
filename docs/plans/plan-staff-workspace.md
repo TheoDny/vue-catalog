@@ -50,7 +50,7 @@ Match `staff-stock-desktop.html`:
 2. **Open storefront ↗** — storefront remains browsable (§4) with cart; confirm PREORDER disabled.
 3. **OPERATIONS:** Stock, Restocks, Sale orders.
 4. **CATALOG:** Products; Manager+ also Categories, Suppliers, Homepage.
-5. **ADMIN** (role-gated): Invitations (Manager+), Staff roles (Admin), VAT (Admin; Employee+ may need VAT read-only on product form only).
+5. **ADMIN** (role-gated): Logs (Manager+), Invitations (Manager+), Staff roles (Admin), VAT (Admin; Employee+ may need VAT read-only on product form only).
 6. Top-right header (same pattern as the storefront): avatar, first name → `/staff/profile`, icon **Log out**.
 
 Show/hide items with §19. Manager demoted while a Manager page is open: next mutation/GET `403` → redirect to Stock + access-denied state (§2.4, §21).
@@ -58,7 +58,7 @@ Show/hide items with §19. Manager demoted while a Manager page is open: next mu
 ### Tests
 
 1. Employee: Operations + Products + profile; no Categories/Suppliers/Homepage/Admin.
-2. Manager+: Categories, Suppliers, Homepage, Invitations; no Staff roles / VAT admin.
+2. Manager+: Categories, Suppliers, Homepage, Logs, Invitations; no Staff roles / VAT admin.
 3. Admin: full Admin section.
 
 ---

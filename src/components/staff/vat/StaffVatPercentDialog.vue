@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffStr, staffVersion, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { vatPercentage } from '@/lib/staff/vat/staffVat'
 import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { ref, watch } from 'vue'
@@ -43,7 +43,7 @@ async function editPercentage(): Promise<void> {
   try {
     await staffMutate(`/staff/vat-rates/${staffStr(row, 'id')}`, 'PATCH', {
       percentage: percentage.value,
-      version: staffNum(row, 'version') || 1,
+      version: staffVersion(row),
     })
     toastSuccess('vat-updated')
     open.value = false

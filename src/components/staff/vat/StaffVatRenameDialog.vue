@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { staffNum, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffStr, staffVersion, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { toastFailure, toastSuccess } from '@/lib/toasts'
 import { ref, watch } from 'vue'
 
@@ -42,7 +42,7 @@ async function rename(): Promise<void> {
   try {
     await staffMutate(`/staff/vat-rates/${staffStr(row, 'id')}`, 'PATCH', {
       name: name.value.trim(),
-      version: staffNum(row, 'version') || 1,
+      version: staffVersion(row),
     })
     toastSuccess('vat-updated')
     open.value = false

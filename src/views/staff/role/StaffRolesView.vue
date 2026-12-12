@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useDebouncedSearch } from '@/composables/useDebouncedSearch'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
-import { staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffRows, staffStr, staffVersion, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import {
     defaultStaffAccount,
     filterStaffAccounts,
@@ -92,7 +92,7 @@ async function applyRole(): Promise<void> {
   try {
     await staffMutate(`/staff/accounts/${staffStr(row, 'id')}/role`, 'PATCH', {
       role: draftRole.value,
-      version: staffNum(row, 'version') || 1,
+      version: staffVersion(row),
     })
     toastSuccess('role-changed')
     acknowledged.value = false

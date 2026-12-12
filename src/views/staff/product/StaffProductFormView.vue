@@ -45,7 +45,7 @@ import {
     sanitizeDescriptionHtml,
 } from '@/lib/storefront/productHtml'
 import { canWriteStaffCatalog } from '@/lib/staff/_shared/staffNav'
-import { staffList, staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffList, staffNum, staffRows, staffStr, staffVersion, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { categoryLevelMeta, categoryPath } from '@/lib/staff/category/staffCategoryTree'
 import {
     categoryLeafGroups,
@@ -91,7 +91,7 @@ const form = reactive({
   descriptionHtml: '',
   vatRateId: '',
   categoryId: '',
-  version: 1,
+  version: 0,
 })
 const publishError = ref<string | null>(null)
 const descriptionError = ref<string | null>(null)
@@ -142,7 +142,7 @@ function hydrate(row: StaffRow): void {
   form.descriptionHtml = staffStr(row, 'descriptionHtml', '')
   form.vatRateId = staffStr(row, 'vatRateId', staffStr(row, 'vatId', ''))
   form.categoryId = staffStr(row, 'categoryId', '')
-  form.version = staffNum(row, 'version') || 1
+  form.version = staffVersion(row)
   const images = serverImagesToDraft(staffList(row, 'images'))
   draftImages.value = images
   originalImageIds.value = images.map((image) => image.id).filter((imageId): imageId is string => Boolean(imageId))
@@ -262,7 +262,7 @@ async function save(): Promise<void> {
       descriptionHtml,
       version: form.version,
     })
-    form.version = staffNum(patched, 'version') || form.version
+    form.version = staffVersion(patched)
     await persistSuppliers(id.value)
     try {
       await persistVisibility(id.value, form.version)
