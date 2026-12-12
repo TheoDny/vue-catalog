@@ -19,6 +19,15 @@ export function staffNum(row: StaffRow | undefined, key: string): number {
   return Number(row?.[key] ?? 0)
 }
 
+/**
+ * Optimistic-lock version from a staff row.
+ * JPA `@Version` starts at 0, so 0 is a real value — never coerce it with `|| 1`.
+ */
+export function staffVersion(row: StaffRow | undefined): number {
+  const value = Number(row?.version ?? 0)
+  return Number.isFinite(value) ? value : 0
+}
+
 /** Read a nested list field as staff rows. */
 export function staffList(row: StaffRow | undefined, key: string): StaffRow[] {
   const value = row?.[key]

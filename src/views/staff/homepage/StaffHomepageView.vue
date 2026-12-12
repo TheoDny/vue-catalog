@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import { isValidHomepageHref } from '@/lib/storefront/homepageHref'
 import { homepagePreviewHome, homepagePreviewImageUrl } from '@/lib/storefront/homepagePreview'
-import { staffNum, staffRows, staffStr, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffRows, staffStr, staffVersion, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { staffProductPickerOption } from '@/lib/staff/product/staffProductIdentity'
 import {
   HOMEPAGE_CTA_MAX,
@@ -36,7 +36,7 @@ const query = useReactiveQuery({ queryKey: ['staff-homepage'], queryFn: getStaff
 const products = useReactiveQuery({ queryKey: ['staff-products-picker'], queryFn: () => getStaffProducts('?page=1') })
 const publicHome = useReactiveQuery({ queryKey: ['home'], queryFn: getHome })
 const row = computed(() => (query.data ?? {}) as StaffRow)
-const version = computed(() => staffNum(row.value, 'version') || 1)
+const version = computed(() => staffVersion(row.value))
 const slides = computed(() => homepageCarouselItems(row.value))
 const selectionRows = computed(() => homepageSelectionItems(row.value))
 const warnings = computed(() => homepageWarnings(row.value))
@@ -205,7 +205,7 @@ async function saveSelections(): Promise<void> {
       },
     })
     await staffMutate('/staff/homepage/selections', 'PUT', {
-      version: staffNum(patched, 'version') || version.value,
+      version: staffVersion(patched),
       productIds: selectedIds.value.slice(0, HOMEPAGE_SLOT_LIMIT),
     })
     toastSuccess('saved')
