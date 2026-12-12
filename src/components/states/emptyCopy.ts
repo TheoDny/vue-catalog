@@ -40,6 +40,10 @@ export const emptyCopy = {
     title: 'Nothing needs attention',
     description: 'Drafts and sent restocks appear here. Clear filters if you narrowed the list.',
   },
+  applicationLogs: {
+    title: 'No application logs',
+    description: 'Nothing matches this kind, action, resource, actor, or date range.',
+  },
   invitations: {
     title: 'No invitations yet',
     description: 'Send an Employee invitation. The invitee sets password, names, and optional photo.',
