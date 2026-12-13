@@ -32,7 +32,7 @@ Do not commit on `develop` or `master`. Do not reuse a feature branch. Do not ad
 
 ## HTTP
 
-Native `fetch`, `credentials: 'include'`. Mutations send `X-Catalog-Request: 1`. Pinia persist is the **Guest cart only**. Session identity comes from `GET /me` and the HTTP-only cookie.
+Native `fetch`, `credentials: 'include'`. Mutations send `X-Catalog-Request: 1`. Pinia persist is the **Guest cart only**. Session identity comes from `GET /me` and the HTTP-only cookie. Until that call settles (success or Guest `401`), the SPA waits without showing a spinner; after 3 seconds still pending it shows a full-viewport spinner with the copy “En attente de la réponse du serveur”. Transient failures retry so a cold-started API does not abort the first navigation.
 
 ## Suggested `src/` layout
 

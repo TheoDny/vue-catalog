@@ -31,7 +31,7 @@ export async function staffGuard(
   session = useSessionStore(),
 ): Promise<void | RouteLocationRaw> {
   if (!session.loaded) {
-    await session.load()
+    await session.loadUntilReady()
   }
   if (isCustomerAccountPath(to.path)) {
     if (session.isGuest) {

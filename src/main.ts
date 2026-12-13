@@ -18,6 +18,6 @@ app.use(router)
 app.use(VueQueryPlugin, { queryClient })
 
 const session = useSessionStore()
-void session.load().catch(() => undefined)
+void session.loadUntilReady()
 
 app.mount('#app')
