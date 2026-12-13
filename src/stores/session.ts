@@ -4,12 +4,16 @@ import { getMe } from '@/api/me'
 import { ApiError } from '@/api/errors'
 import type { AccountRole, Me } from '@/api/types'
 
+/** Pause between `GET /me` retries while the API is still waking up. */
+export const SESSION_BOOT_RETRY_MS = 2000
+
 /**
  * Signed-in identity from `GET /me`. Not persisted; cookie is HttpOnly.
  */
 export const useSessionStore = defineStore('session', () => {
   const me = ref<Me | null>(null)
   const loaded = ref(false)
+  let inflight: Promise<void> | null = null
 
   const isGuest = computed(() => loaded.value && me.value === null)
   const role = computed<AccountRole | null>(() => me.value?.role ?? null)
@@ -20,16 +24,33 @@ export const useSessionStore = defineStore('session', () => {
   })
 
   async function load(): Promise<void> {
-    try {
-      me.value = await getMe()
-      loaded.value = true
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) {
-        me.value = null
+    if (inflight) return inflight
+    inflight = (async () => {
+      try {
+        me.value = await getMe()
         loaded.value = true
-        return
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          me.value = null
+          loaded.value = true
+          return
+        }
+        throw error
+      } finally {
+        inflight = null
       }
-      throw error
+    })()
+    return inflight
+  }
+
+  /** Boot: retry `GET /me` until success or Guest `401`. */
+  async function loadUntilReady(): Promise<void> {
+    while (!loaded.value) {
+      try {
+        await load()
+      } catch {
+        await new Promise((resolve) => setTimeout(resolve, SESSION_BOOT_RETRY_MS))
+      }
     }
   }
 
@@ -42,5 +63,5 @@ export const useSessionStore = defineStore('session', () => {
     me.value = null
   }
 
-  return { me, loaded, isGuest, role, isCustomer, isStaff, load, setMe, clear }
+  return { me, loaded, isGuest, role, isCustomer, isStaff, load, loadUntilReady, setMe, clear }
 })

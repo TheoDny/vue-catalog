@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { useReactiveQuery } from '@/composables/useReactiveQuery'
 import StaffLayout from '@/layouts/StaffLayout.vue'
-import { staffNum, staffRows, staffStr, staffVersion, type StaffRow } from '@/lib/staff/_shared/staffRecord'
+import { staffRows, staffStr, staffVersion, type StaffRow } from '@/lib/staff/_shared/staffRecord'
 import { staffProductBrand } from '@/lib/staff/product/staffProductIdentity'
 import { staffProductsQuery } from '@/lib/staff/product/staffProductQuery'
 import {

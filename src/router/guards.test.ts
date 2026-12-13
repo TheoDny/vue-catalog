@@ -56,6 +56,24 @@ describe('staffGuard', () => {
     ).resolves.toEqual({ name: 'access-denied' })
   })
 
+  it('waits for loadUntilReady when the session is not loaded yet', async () => {
+    const loadUntilReady = vi.fn().mockResolvedValue(undefined)
+    await expect(
+      staffGuard(
+        { path: '/', fullPath: '/' } as never,
+        {} as never,
+        {
+          loaded: false,
+          isGuest: false,
+          isCustomer: false,
+          me: null,
+          loadUntilReady,
+        } as never,
+      ),
+    ).resolves.toBeUndefined()
+    expect(loadUntilReady).toHaveBeenCalledTimes(1)
+  })
+
   it('sends Employee on a Manager route to 403', async () => {
     expect(requiredStaffRole('/staff/logs')).toBe('MANAGER')
     expect(requiredStaffRole('/staff/categories')).toBe('MANAGER')
