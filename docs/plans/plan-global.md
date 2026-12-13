@@ -24,7 +24,7 @@ Do not commit on `develop` or `master`. Do not reuse a feature branch. Do not ad
 ## Visual rules
 
 - Public, auth, customer: implement **desktop and mobile** mockups.
-- Staff / manager / admin: **desktop only**; same sidebar stacked if the viewport is narrow.
+- Staff / manager / admin: **desktop first**; below 768px the same nav opens in a left Sheet so the page stays usable.
 - Match English copy and tokens from [`html-mockup.css`](../visuals/html-mockup.css) (`--ink`, `--primary` `#0b6b4f`, `--gold`, `--page`, Inter).
 - Gallery: [`visuals/index.html`](../visuals/index.html). Implement against HTML mockups, not missing SVG files.
 - Do not add screens that are out of spec (§1.5).
@@ -36,7 +36,9 @@ Native `fetch`, `credentials: 'include'`. Mutations send `X-Catalog-Request: 1`.
 
 ## Suggested `src/` layout
 
-`src/api/`, `src/stores/`, `src/composables/`, `src/components/ui/` (shadcn), `src/components/states/`, `src/layouts/`, `src/views/`, `src/router/`.
+`src/api/`, `src/stores/`, `src/composables/`, `src/components/ui/` (shadcn), `src/components/states/`, `src/components/staff/<domain>/` (staff dialogs and widgets), `src/layouts/`, `src/views/`, `src/router/`.
+
+Page `Dialog` markup is not inlined in views: each screen dialog is its own component next to that domain (`StaffInvitationCreateDialog`, VAT/supplier/account/checkout dialogs). The view only toggles `open` and refetches on `saved`. `ConfirmActionDialog` stays the shared confirm host.
 
 ---
 

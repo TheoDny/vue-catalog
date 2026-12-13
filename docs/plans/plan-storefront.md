@@ -42,7 +42,8 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 ## Sub-feature A — Shared storefront navigation
 
 **Spec:** §4  
-**Visuals:** topbar + `dept-nav` on all public mockups
+**Visuals:** topbar + `dept-nav` on all public mockups  
+**Layout:** wrap storefront pages in `StorefrontLayout` (header + default slot), same pattern as `StaffLayout`. Account pages nest `AccountLayout` inside it. Staff homepage preview uses `<StorefrontLayout desktop preview>`.
 
 ### Steps
 
@@ -75,8 +76,8 @@ Mobile: collapse search/nav per `public-*-mobile.html` and `states-mobile-overla
 
 1. Global nav + search.
 2. Direct links to selected top-level categories (`topLevelCategories`).
-3. Header **Carousel** (shadcn-vue Carousel / Embla): each slide image + click navigates to `href` (internal path only).
-4. **Our selections**: heading always that string; description from `selections.description`; up to 8 product cards from `selections.products` in API order.
+3. Header **Carousel** (shadcn-vue Carousel / Embla): each slide image + optional overlay copy + click navigates to `href` (internal path only). Empty carousel uses `hero` copy (SPA fallbacks if blank).
+4. **Our selections**: heading always that string; description from `selections.description`; up to 8 equal product cards from `selections.products` in API order.
 5. Route to complete catalog.
 
 ### Product cards (same as catalog, §6.6)
@@ -107,14 +108,14 @@ If `selections.products` empty: keep heading, CTA to catalog (§5.3, §21). Out 
 1. Title **Catalog**; subtitle per mockup.
 2. In-catalog search + **Sort** control: Name A-Z (default `NAME_ASC`), Name Z-A, Price ascending, Price descending. No relevance.
 3. Sidebar (desktop) / overlay (mobile):
-   - Category tree from `GET /categories`; **All products**. Query `category={slug}` matches **that category only** (not descendants).
-   - Brand: repeatable query `brand` (OR). The list payload has **no** `facets`; checkbox options are the unique `brand` values on the current page `items`.
+   - Category tree from `GET /categories`; **All products**. Query `category={slug}` includes descendants of that node. Repeatable; OR across selected categories.
+   - Brand: repeatable query `brand` (OR). Checkbox options come from `facets.brands` on `GET /catalog/products` (all matching products, not only the current page). The facet list ignores the `brand` query so other brands stay available.
    - Availability: single **In stock** (`availability=IN_STOCK`). Helper: out-of-stock stay listed unless this filter is on.
    - Price Min € / Max € inclusive. Invalid range: show validation, do not send.
 4. Applied filters as removable chips; **Clear all filters** keeps `q`.
 5. Any change of search/category/filter/sort resets `page` to 1.
-6. Grid of 24 `ProductSummary` cards.
-7. Pagination: previous, next, first, last, visible page numbers. Keep query params.
+6. Grid of `ProductSummary` cards (spec default 27 per page from the API).
+7. Pagination: previous, next, first, last, visible page numbers. Keep query params. “Showing X–Y” uses `catalogShowingRange` from the page payload, not a hardcoded client size.
 8. Empty: §21 empty catalog — explain no match, offer clear search/filters (`states-loading-empty-desktop.html`).
 9. Loading skeletons from the same states mockup.
 
@@ -130,7 +131,7 @@ Nobody shows exact stock in filter counts.
 
 ### Tests
 
-1. Query builder: default `sort=NAME_ASC`; `category` is a slug (exact match); `brand` is repeatable; filter/sort/search reset `page` to 1; `Clear all` keeps `q`. No `facets` object.
+1. Query builder: default `sort=NAME_ASC`; `category` is a repeatable slug; `brand` is repeatable; filter/sort/search reset `page` to 1; `Clear all` keeps `q`. Brand checkboxes use `facets.brands`.
 2. Invalid price range is rejected client-side and not sent.
 3. Stock helper: 0 → `Out of stock` + disabled add; 1–5 → `Only N left`; omitted → no message.
 4. Empty result uses the catalog empty state.
@@ -147,7 +148,7 @@ Nobody shows exact stock in filter counts.
 
 1. `404` (unknown or hidden) → not-found storefront state; **Return home** / **Open catalog** (`states-errors-access-desktop.html`). Do not reveal that a hidden SKU exists.
 2. Gallery in `sortOrder`; brand, name, TTC.
-3. Render `descriptionHtml` as HTML for allowed TipTap tags only (paragraphs, heading, bold, italic, lists, links). **Not** escaped plain text.
+3. Render `descriptionHtml` as HTML for the staff editor schema (paragraphs, headings, bold, italic, underline, lists, blockquote, text alignment, links). **Not** escaped plain text.
 4. Category path breadcrumbs → catalog with that slug.
 5. Stock message same table as cards.
 6. Quantity selector + Add to cart **only when buyable**. If stock hits 0 while open, next add fails and refresh detail.

@@ -15,6 +15,12 @@ Shared chrome for every staff screen. Individual features have their own plans. 
 
 Default landing after Employee+ login: **Stock list** `/staff/stock` (§1.2, §2.2).
 
+Staff (and account) screens keep the `views/` vs `lib/` split, nested by domain: `src/views/staff/<domain>/` for pages (`_shared` for `StaffResourceView.vue`), `src/lib/staff/<domain>/` for helpers and tests (`_shared` for nav, record parsers, viewport). Customer account uses the same pattern under `src/views/account/` and `src/lib/account/`. URLs are unchanged.
+
+List search fields use `useDebouncedSearch` (`src/composables/useDebouncedSearch.ts`): the input updates on each keystroke, and the applied term waits **500ms** after typing stops. Server lists (stock `q`, supplier product picker) put that delayed term in the Vue Query key so a six-letter word is one GET, not six. Client-filtered lists (invitations, orders, restocks, suppliers, roles, VAT) use the same pause so the behaviour matches. Select filters stay immediate. Storefront header and catalog search still submit on Enter.
+
+`isSearching` is true from the **first keystroke** until the delayed term matches (and, on server lists, until `trackFetching` sees the GET finish). Show `SearchBusyIcon` (`RiLoader4Line` + `animate-spin`) in the field; do not swap the page for `PageSkeleton` on a search refetch.
+
 ---
 
 ## Git branches
@@ -44,22 +50,22 @@ Match `staff-stock-desktop.html`:
 2. **Open storefront ↗** — storefront remains browsable (§4) with cart; confirm PREORDER disabled.
 3. **OPERATIONS:** Stock, Restocks, Sale orders.
 4. **CATALOG:** Products; Manager+ also Categories, Suppliers, Homepage.
-5. **ADMIN** (role-gated): Invitations (Manager+), Staff roles (Admin), VAT (Admin; Employee+ may need VAT read-only on product form only).
-6. Footer: avatar, name, role, **Log out**.
+5. **ADMIN** (role-gated): Logs (Manager+), Invitations (Manager+), Staff roles (Admin), VAT (Admin; Employee+ may need VAT read-only on product form only).
+6. Top-right header (same pattern as the storefront): avatar, first name → `/staff/profile`, icon **Log out**.
 
 Show/hide items with §19. Manager demoted while a Manager page is open: next mutation/GET `403` → redirect to Stock + access-denied state (§2.4, §21).
 
 ### Tests
 
 1. Employee: Operations + Products + profile; no Categories/Suppliers/Homepage/Admin.
-2. Manager+: Categories, Suppliers, Homepage, Invitations; no Staff roles / VAT admin.
+2. Manager+: Categories, Suppliers, Homepage, Logs, Invitations; no Staff roles / VAT admin.
 3. Admin: full Admin section.
 
 ---
 
 ## Sub-feature B — Router guards
 
-1. Boot: `GET /me` with cookie.
+1. Boot: `GET /me` with cookie. `401` is Guest. Any other failure leaves the session unknown (`loaded` stays false) so chrome must not switch to the Guest cart.
 2. Unauthenticated staff URL → login with `redirect` back (then Employee+ still land stock if no redirect? If they requested a protected staff URL, return there after login).
 3. Customer hitting `/staff/*` → **You cannot open this area** (`states-errors-access-desktop.html`) + **Go to allowed area** (catalog/account). Do not leak staff data.
 4. Employee hitting Manager+/Admin routes → same 403 page, no resource names/ids from the forbidden payload.
@@ -88,11 +94,16 @@ Show/hide items with §19. Manager demoted while a Manager page is open: next mu
 
 ## Sub-feature D — Viewport
 
-Staff mockups are **desktop**. Do not invent a separate mobile staff visual unless later specified; use the same sidebar/content, stacked if needed. Storefront/customer have explicit mobile mockups.
+Staff mockups are **desktop**. Storefront/customer have explicit mobile mockups.
+
+On viewports below **768px** (`staffSidebarStacked`), do not stack the sidebar above the page: it takes the whole screen. Hide the persistent aside, put a hamburger + **MyCatalog** in the content header, and open the **same** nav in a left shadcn **Sheet**. Close the sheet on route change. From 768px the sidebar stays beside content.
+
+Profile and **Log out** stay in the top-right header on every width.
 
 ### Tests
 
-1. Shell renders the same nav items when a narrow viewport is mocked; no extra staff-mobile routes.
+1. Shell renders the same nav items in the mobile sheet as in the desktop aside; no extra staff-mobile routes.
+2. Narrow chrome exposes **Open navigation**; the aside is `hidden` until `md`.
 
 ---
 

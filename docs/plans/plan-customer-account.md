@@ -71,7 +71,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 1. `GET /account/addresses` `{ items }`. Empty: §21 empty + add CTA. List rows use `default` (boolean), not `defaultAddress`.
 2. List: full name, lines, city, postal, **France**, default badge.
-3. **Add** / **Edit** opens a **modal** (desktop) or sheet (mobile) — **no standalone address-form route**.
+3. **Add** / **Edit** opens `AddressEditDialog` (desktop modal) or a sheet (mobile) — **no standalone address-form route**.
 4. Create: `POST /account/addresses` `{ fullName, line1, line2, city, postalCode, country: "FR", defaultAddress }`. Edit: `PATCH .../{addressId}` same address fields + `version` (no `defaultAddress` on PATCH). Country label France disabled; send `"FR"`.
 5. Set default: `POST /account/addresses/{addressId}/default`.
 6. Delete: `DELETE /account/addresses/{addressId}` — block with API `DEFAULT_ADDRESS` / `LAST_ADDRESS` — show why.
@@ -121,7 +121,7 @@ Checkout preview reuses this modal ([plan-checkout.md](plan-checkout.md)).
 3. Shared **Items and totals**.
 4. **Delivery address & Contact** (snapshot + frozen email).
 5. Cancellation motive when present.
-6. Only actions in `actions[]`: Pay, Cancel PREORDER, Cancel PLACED.
+6. Only actions in `actions[]` (exact code match, same as staff): Pay, Cancel PREORDER, Cancel PLACED.
 
 `PREORDER`: countdown + Pay/Cancel as pending page.  
 `PLACED`: Customer cancel without motive.  
@@ -147,7 +147,7 @@ No reorder, no carrier code, no `/track/:token`.
 
 1. Render the **same** order-detail component (Items and totals, timelines, address & contact). `actions` empty — follow-up only.
 2. `404`: not-found (unknown/revoked/unpaid token).
-3. Guest after pay has **no** other storefront page; this is how they follow delivery.
+3. Guest after pay is redirected to this page with `accessToken` from POST pay; the emailed link uses the same route.
 
 ### Tests
 

@@ -46,7 +46,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 1. Page title **Stock** / subtitle **Exact quantities and catalog publication**.
 2. KPI cards if the mockup includes them (total products, low stock 1–5, out of stock, unpublished) — derive from list filters or extra counts if the API list `totalItems` under those query combos.
-3. Search SKU/name/brand (`q`).
+3. Search SKU/name/brand (`q`). Apply `q` **500ms** after the last keystroke (`useDebouncedSearch`); do not GET on every letter. Show `SearchBusyIcon` from the first letter until that GET finishes. Publication / stock / supplier selects stay immediate.
 4. Filters: `category` (UUID or slug, exact match), `published=true|false`, `stock=OUT|LOW`, `supplier=NONE|ANY|{uuid}`.
 5. Columns: primary image, SKU, name, brand, category, **exact** stock, publication, TTC + VAT, supplier count, last update.
 6. Row actions: edit product, open movements **preselected** for that product (`?productId=`), start restock (if supplier linked).
@@ -74,7 +74,7 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 1. SKU: editable **only on create**; show immutable after. Client regex `^[A-Za-z0-9._-]{1,64}$`, trim; `SKU_TAKEN`.
 2. Name, brand, TTC > 0, active VAT select (`GET /staff/vat-rates` — include inactive if current product still uses it, but new assignment active-only).
 3. Leaf category only (tree from `GET /staff/categories`).
-4. TipTap (`@tiptap/vue-3` StarterKit): paragraphs, headings, bold, italic, lists, links. No images/embeds/tables. Plain-text length 1–1000 after strip.
+4. TipTap in `ProductDescriptionEditor` (`@tiptap/vue-3` StarterKit + `@tiptap/extension-text-align`): headings, bold, italic, underline, lists, blockquote, text alignment. No images/embeds/tables/code. Plain-text length 1–1000 after strip.
 5. Images: 0–3; crop UI then `POST .../images` multipart `file`; reorder `PUT .../images/order` `{ imageIds }`; delete. JPEG/PNG/WebP.
 6. `version` on every save. Publish/unpublish: `POST .../publish` and `.../unpublish` `{ version }`.
 

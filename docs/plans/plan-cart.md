@@ -44,8 +44,8 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 
 ### Steps
 
-1. Guest: `POST /api/v1/cart/validate` `{ lines: [{ productId, quantity }] }`; replace local quantities with returned caps; drop removed products.
-2. Session: `GET /api/v1/cart` (server already persisted sanitization).
+1. Guest: wait until the session store is loaded, then `POST /api/v1/cart/validate` `{ lines: [{ productId, quantity }] }` (skip the call when local lines are empty). Replace local quantities with returned caps; drop removed products. A failed validate must not look like an empty cart.
+2. Session: `GET /api/v1/cart` (server already persisted sanitization). Only after `session.loaded` — before that `isGuest` is false and `GET /cart` is 401.
 3. For every `adjustments[]` item, Sonner:
    - `REMOVED_HIDDEN` / `REMOVED_UNAVAILABLE` — product removed, explained.
    - `CAPPED` — requested vs resulting quantity.
@@ -76,6 +76,8 @@ Do not show checkout.
 ## Sub-feature C — Line rows
 
 **Visuals:** cart mockups
+
+Use shadcn-vue `Checkbox`, `Card`, `Badge`, `Separator`, and `Button` for rows and the summary. Do not use a native `<input type="checkbox">`.
 
 Per line:
 
@@ -111,7 +113,7 @@ Per line:
 
 ## Sub-feature E — Header badge
 
-Any successful add (Home, catalog, detail) updates **Cart · N**. Guest N = sum of local quantities (or line count — match mockup **Cart · 2** as item count from API `itemCount`; use API `itemCount` / sum of line quantities consistently with backend `itemCount`).
+Any successful add (Home, catalog, detail) updates **Cart · N**. Guest N = sum of local Pinia quantities. Session: write the `POST /cart/lines` `CartResponse` onto Vue Query `['cart']` (`setSessionCartQueryData`) so `StorefrontLayout` does not wait for a remount. Use API `itemCount` / sum of line quantities consistently with backend `itemCount`.
 
 ### Tests
 

@@ -56,7 +56,7 @@ Mobile: same destinations, stacked per `customer-*-mobile.html`.
 1. Load `GET /me`.
 2. First name, last name — `PATCH /me` `{ firstName, lastName, version }`.
 3. Email change: new email + **current password** + `version` — `PATCH /me/email` `{ email, currentPassword, version }`.
-4. Map errors: `INVALID_CREDENTIALS`, `EMAIL_TAKEN`, `GUEST_PREORDER_EMAIL`, `VERSION_CONFLICT` (reload `me`).
+4. Map errors: `INVALID_CREDENTIALS`, `EMAIL_TAKEN`, `GUEST_PREORDER_EMAIL`, `VERSION_CONFLICT` (reload `me` on both name and email saves).
 5. Success toast (`states-confirmations-feedback-desktop.html`).
 6. No profile photo, no phone (§2.5).
 

@@ -14,7 +14,7 @@ Backend: [plan-checkout.md](../../../java-spring-catalog/docs/plans/plan-checkou
 | Visuals | `public-order-preview-desktop.html`, `public-order-preview-mobile.html`, `public-preorder-desktop.html`, `public-preorder-mobile.html` |
 | Shared | **Items and totals** also used on `customer-order-detail-*.html` |
 
-Routes: `/checkout/preview` (state: selected lines), Guest pending `/preorders/:token`, Customer pending `/account/orders/:orderId`.
+Routes: `/checkout` (review + create PREORDER), Guest pending `/preorders/:token`, Customer pending `/account/orders/:orderId`. There is no `/checkout/confirm` screen.
 
 ---
 
@@ -44,6 +44,7 @@ Left column (stacked on mobile):
 
 - Per line: image, name, unit TTC, quantity, VAT rate, line TTC.
 - Subtotal, delivery **€0.00**, VAT included, total TTC.
+- Items HT, VAT, and delivery do **not** wait for Guest email/address or Customer `addressId`. Delivery is always €0. HT/VAT are split from live TTC using each line’s `vatPercentage` (from `POST /cart/validate` or `GET /cart`) until `POST /checkout/preview` replaces them.
 
 Reuse on preview, pending `PREORDER`, and paid order detail. Preview uses **current** prices; pending/paid use **frozen** snapshots.
 
@@ -61,7 +62,7 @@ Reuse on preview, pending `PREORDER`, and paid order detail. Preview uses **curr
 
 ### Steps
 
-1. Same body shape for preview and confirm (`CheckoutRequest`): `{ lines: [{ productId, quantity }], addressId?, address?, email? }`. Guest: `lines` + `email` + `address` (no `addressId`). Customer: `lines` matching selected cart lines; `addressId` **or** new `address`; omit `email`.
+1. Same body shape for preview and confirm (`CheckoutRequest`): `{ lines: [{ productId, quantity }], addressId?, address?, email? }`. Guest: `lines` + `email` + `address` (no `addressId`). Customer: `lines` matching selected cart lines; `addressId` **or** new `address`; omit `email`. Selected lines render from the hydrated cart as soon as the page opens; `POST /checkout/preview` still waits until Guest email+address (or Customer `addressId`) are ready, then replaces prices with live HT/VAT.
 2. Opening preview **does not** reserve stock — do not decrement UI stock except from API adjustments.
 3. `422` with adjustments: return to cart messaging; do not show a confirmable preview.
 4. Right column:
@@ -74,7 +75,7 @@ Reuse on preview, pending `PREORDER`, and paid order detail. Preview uses **curr
 
 ### Customer address
 
-Select existing (`GET /account/addresses`) or create new (same modal as [plan-customer-account.md](plan-customer-account.md)). Email read-only.
+Select existing (`GET /account/addresses`) or create new (`CheckoutAddAddressDialog`; add-only, no default checkbox). Email read-only.
 
 ### Guest address
 
@@ -87,7 +88,7 @@ Required full address, country **France** displayed not selectable. Email requir
 ### Tests
 
 1. `422` with adjustments does not render a confirmable preview.
-2. Guest form requires email + address; Customer email is read-only.
+2. Guest form requires a Zod-valid email + address; Customer email is read-only.
 3. Staff `canConfirm === false` disables confirm and shows the staff-cannot-order helper.
 
 ---
@@ -95,7 +96,7 @@ Required full address, country **France** displayed not selectable. Email requir
 ## Sub-feature B — Confirm
 
 **API:** `POST /api/v1/checkout/preorders` (`201`; Guest body includes `unpaidToken` once)  
-Revalidate immediately before confirm (§10.3). Same `CheckoutRequest` as preview.
+Same `/checkout` review page: revalidate immediately, then create (§10.3). Same `CheckoutRequest` as preview. No separate confirm route.
 
 ### Guest errors
 
@@ -113,7 +114,7 @@ Revalidate immediately before confirm (§10.3). Same `CheckoutRequest` as previe
 
 - Customer: go to `/account/orders/{id}` pending view (Pay / cancel).
 - Guest: go to `/preorders/{unpaidToken}` (token returned **once** — persist in the URL; losing it loses access, §10.4).
-- Remove selected lines from Guest cart locally; server already removed session selected lines.
+- Remove selected lines from Guest cart locally; server already removed session selected lines. Invalidate Vue Query `cart`, `checkout-cart`, and `cart-page`.
 
 ### Tests
 
@@ -149,13 +150,13 @@ Do not label as simulated.
 | --- | --- |
 | `EXPIRED` | Not-found / expired pending (§21); stock already released |
 | `PRODUCT_HIDDEN` | Pay refused; keep page; reservation remains |
-| Success Guest | No further storefront follow-up; show confirmation then home/catalog. Access is emailed `/orders/:token` only |
-| Success Customer | Order detail `PLACED` in account |
+| Success Guest | Redirect to `/orders/:token` using `accessToken` from POST pay (same paid detail as the emailed link). Do not send the shopper to catalog. |
+| Success Customer | Redirect to `/account/orders/:id` order detail (`PLACED`) |
 
 ### Cancel PREORDER
 
 Confirm dialog (optional, not required by spec except staff).  
-Guest: `POST /preorders/unpaid/{token}/cancel` (empty body) — merge `restoredLines` into local cart (cap). Customer: `POST /account/orders/{id}/cancel` (empty body) — replace cart from `{ deleted, cart }`. Navigate to `/cart`. No email. Order disappears.
+Guest: `POST /preorders/unpaid/{token}/cancel` (empty body) — merge `restoredLines` into local cart (cap). Customer: `POST /account/orders/{id}/cancel` (empty body) — replace cart from `{ deleted, cart }`. Navigate to `/cart`. Show an inline error if cancel fails; do not merge lines or leave. No email. Order disappears.
 
 ### Token 404
 

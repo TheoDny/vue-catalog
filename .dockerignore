@@ -1,0 +1,12 @@
+.git
+.cursor
+.trail
+.vscode
+coverage
+dist
+docs
+node_modules
+.env
+.env.*
+*.md
+AGENTS.md

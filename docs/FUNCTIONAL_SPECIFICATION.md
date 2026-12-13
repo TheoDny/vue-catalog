@@ -291,11 +291,13 @@ SKU is immutable after product creation.
 The product description:
 
 - is required;
-- is edited in a TipTap rich-text editor (`@tiptap/vue-3` with StarterKit);
+- is edited in a TipTap rich-text editor (`@tiptap/vue-3` with StarterKit and
+  `@tiptap/extension-text-align`);
 - is stored as HTML produced by that editor;
-- allows paragraphs, headings, bold, italic, bullet lists, ordered lists, and
-  links;
-- does not allow images, embeds, tables, or custom HTML outside the schema;
+- allows paragraphs, headings, bold, italic, underline, bullet lists, ordered
+  lists, blockquote, text alignment, and links;
+- does not allow images, embeds, tables, code blocks, or custom HTML outside
+  the schema;
 - has a plain-text length of 1–1000 characters after tags are stripped;
 - is rendered as HTML on product detail and as plain text in search.
 
@@ -443,7 +445,10 @@ There is no manual stock correction in this version.
 There is one homepage configuration with two Manager+-editable areas:
 
 - **Header carousel**: at most eight ordered images, each linked to an internal
-  application route that Manager+ can edit with an explicit **Edit link** control;
+  application route that Manager+ can edit with an explicit **Edit link** control,
+  plus optional overlay kicker, title, and button label;
+- **Empty-carousel hero**: optional kicker, title, button label, and internal
+  link shown only when the carousel has no slides;
 - **Our selections**: at most eight ordered products and an optional
   description of 0–64 characters.
 
@@ -586,7 +591,7 @@ Price sorting uses current TTC price.
 ### 6.5 Pagination
 
 - The catalog is paginated.
-- Each page contains 24 products.
+- Each page contains 27 products.
 - The shopper can move to previous, next, first, last, or a displayed page number.
 - The current search, filters, and sort remain applied while changing page.
 - If catalog changes make the current page invalid, the last valid page is shown.
@@ -643,9 +648,10 @@ The product detail page shows:
 The storefront must render the allowed TipTap schema faithfully:
 
 - paragraphs;
-- heading level used by StarterKit (shown as a section heading);
-- bold and italic;
+- headings;
+- bold, italic, and underline;
 - ordered and unordered lists;
+- blockquote and text alignment;
 - links.
 
 Catalog cards, Home cards, and search snippets use the stripped plain-text
@@ -1078,7 +1084,8 @@ not an email address. It is resent in every parcel-status email (`PLACED`,
 
 An unpaid Guest `PREORDER` remains on the pending page with its unpaid-access
 token. That unpaid token does not open paid-order detail. After payment, the
-Guest follows the order through the emailed order-access link.
+SPA redirects the Guest to `/orders/:token` using `accessToken` from pay; the
+same link is emailed.
 
 ---
 
@@ -1151,7 +1158,7 @@ All follow-up information is on this page.
   unpaid-access token.
 - Order email alone, and order email plus order reference, are never
   sufficient to open any order.
-- After payment, the unpaid-access token does not open paid-order detail.
+- After payment, the unpaid-access token does not open paid-order detail; the SPA uses `accessToken` from pay to open `/orders/:token`.
 - Paid-order access is either Customer **My orders** or the secret link in
   simulated emails (`/orders/:token`).
 - That link is included and resent in every parcel-status email.
@@ -1530,7 +1537,7 @@ Access denial must not expose private order, account, or staff data.
 5. Guest confirms; a `PREORDER` is created and stock is reserved.
 6. Guest pays through the unpaid-`PREORDER` pending page.
 7. Sale order becomes `PLACED`; delivery becomes `PENDING`; confirmation email is simulated.
-8. The Guest has no further storefront page for that order.
+8. The Guest is redirected to paid order detail at `/orders/:token`.
 9. Staff starts preparation, dispatches, and marks delivery complete.
 10. Staff order detail shows completion; the shopper follow-up page exists only for Customers.
 

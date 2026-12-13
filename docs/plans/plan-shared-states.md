@@ -52,10 +52,15 @@ Write tests on the **same feature branch** as the UI. Use **Vitest** and **Vue T
 | No linked supplier | [plan-suppliers-categories.md](plan-suppliers-categories.md) |
 | No displayable Our selections | [plan-storefront.md](plan-storefront.md) / [plan-homepage.md](plan-homepage.md) |
 
+### LoadingButton
+
+Async actions (checkout confirm, pay, cancel) use `LoadingButton` — shadcn-vue `Button` plus `Spinner` (`data-icon="inline-start"`). `loading` disables the control; do not add `isLoading` to `Button`.
+
 ### Tests
 
 1. Skeleton component accepts a layout variant (table vs cards).
 2. Empty-state component requires specific copy + a next-action slot (no generic “nothing here”).
+3. `LoadingButton` shows `Spinner` and is disabled while `loading` is true; the slot label stays.
 
 ---
 
@@ -89,9 +94,9 @@ Access denial must not expose private order, account, or staff data (§21).
 **Visual:** `states-confirmations-feedback-desktop.html`  
 **Spec:** §18.3 for staff status changes
 
-### Toasts (Sonner)
+### Generic confirmation (`confirm()`)
 
-Cart merge/caps, save/publish, restock accepted, role change, session revoked.
+Use `confirm()` from `@/lib/confirm` for yes/no prompts (like `window.confirm`). `App.vue` mounts `ConfirmDialogHost`. Title defaults to **Are you sure?**; omit `description` to skip that element. Optional `confirmLabel` / `cancelLabel` replace **Confirm** / **Cancel**. Staff status changes still use `ConfirmActionDialog` (five checklist facts).
 
 ### Modal confirmations (staff)
 
@@ -105,11 +110,17 @@ Before start-preparation, dispatch, mark-delivered, cancel PLACED, Admin cancel 
 
 Admin PREORDER cancel must say the order will be **permanently erased** (§12.4).
 
+### Toasts (`src/lib/toasts.ts`)
+
+Mutations that change data show a Sonner toast (`richColors`, close button, 6 s auto-dismiss). Success copy is a named kind (`toastSuccess`) plus an optional hint. Failures call `toastFailure(cause, fallback)`: the title names the action, the description is `failureCopy` (why it failed, then what to do). Known API codes (`VERSION_CONFLICT`, `INVALID_CREDENTIALS`, `EMAIL_TAKEN`, …) map to recovery lines; otherwise the API `message` is used. Cart merge still uses `toastAdjustments`. `Sonner.vue` must import `vue-sonner/style.css` or the toaster stays `position: static` and the toast collapses.
+
+Staff invitations, products, restocks, sale-order steps, categories, suppliers, roles, VAT create/edit, and staff/customer profile, password, and session revoke use specific kinds instead of generic **Saved.**
+
 ### Tests
 
 1. Confirmation dialog requires the five checklist facts as props (current, resulting, email, stock, irreversible).
 2. Admin PREORDER cancel variant includes **permanently erased**.
-3. Toast helper maps known adjustment/success types to Sonner calls.
+3. Toast helper maps known adjustment/success types to Sonner calls, and `toastFailure` shows reason plus recovery (`VERSION_CONFLICT` → refresh).
 
 ---
 
